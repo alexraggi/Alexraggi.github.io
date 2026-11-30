@@ -3,12 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Test Radar Vocacional</title>
-<meta name="description" content="Test Radar Vocacional, sesión única: intereses, estilo, valores y carreras de todo Chile con datos oficiales. Orientación vocacional para estudiantes de 3° y 4° medio y sus familias, con datos oficiales de Chile. Un proyecto de Armonía & Bienestar Global SpA.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Test Radar Vocacional · ¿No sabes qué estudiar?</title>
+<meta name="description" content="¿No sabes qué estudiar? Arma tu radar vocacional en unos 20 minutos, sin registrarte. Carreras de todo Chile con datos de empleabilidad, sueldo y puntaje. Orientación, no diagnóstico.">
+<meta property="og:title" content="¿No sabes qué estudiar? Arma tu radar vocacional">
+<meta property="og:description" content="Sin registrarte, unos 20 minutos desde el celular. Carreras de todo Chile con datos de empleabilidad, sueldo y puntaje.">
+<meta property="og:image" content="https://alexraggi.github.io/radar-vocacional/test/og-radar.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://alexraggi.github.io/radar-vocacional/test/">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
 <style>
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/fraunces-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fraunces-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/fraunces-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2")}
 :root{--navy:#1B3A5C;--navy2:#24507d;--gold:#C9A84C;--goldsoft:#f3e9cc;--bg:#F7F4ED;--card:#fff;--ink:#18222f;--muted:#5d6876;--line:#e4ded0;--ok:#2f6b4f;--okbg:#dcebe2;--alert:#9b2c2c;--r:18px}
 *{box-sizing:border-box}html,body{margin:0}
 body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -267,29 +279,40 @@ table.cmp td.tx{font-size:.84rem;color:var(--ink)}
 .vrow{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.vrow .nb{flex:0 0 26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.82rem}
 .inf-h{font-size:1.35rem;margin:26px 0 10px}
 .inf-acc{display:grid;gap:10px;margin-top:20px}
+.opsug{display:grid;gap:6px;margin-top:8px}.opsug button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:600 .92rem "Plus Jakarta Sans",sans-serif;color:var(--ink);cursor:pointer}
+.opsel{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.opchip{display:inline-flex;align-items:center;gap:6px;background:#eef3f8;border:1.5px solid var(--navy);border-radius:999px;padding:6px 6px 6px 12px;font-weight:600;font-size:.9rem}.opchip button{border:0;background:var(--navy);color:#fff;border-radius:50%;width:26px;height:26px;font-size:1rem;cursor:pointer}
+.oppts{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.oppts summary{font-weight:700;cursor:pointer;color:var(--navy)}
+.oprow{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.oprow>span{flex:0 0 14px;line-height:1.5}.ok-a{color:#1B3A5C}.ok-m{color:#6b86a3}.ok-b{color:#b9c3cf}.ok-s{color:#9aa3ae}
+
 @media print{header.top,footer,.tprog,.noprint{display:none!important}body{background:#fff}.rc,.route,.fact{break-inside:avoid;box-shadow:none}.rc.dark{background:#1B3A5C!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ibar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}a.route,button.route{border-color:#ddd}}
 
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;padding:3px 0;border-bottom:1px dashed var(--line)}.kv span{color:var(--muted)}.kv b{text-align:right}
+details.infd{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin:10px 0}details.infd>summary{cursor:pointer;font-weight:700;color:var(--navy);list-style-position:outside}details.infd[open]>summary{margin-bottom:10px}details.infd .rc{border:0;padding:0;box-shadow:none;margin:0}
+#heroRadar svg{width:140px;height:140px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="./" aria-label="Test Radar Vocacional, inicio">
     <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#1B3A5C" stroke-width="2"/><circle cx="20" cy="20" r="11" fill="none" stroke="#1B3A5C" stroke-width="1.5" opacity=".55"/><circle cx="20" cy="20" r="4" fill="none" stroke="#1B3A5C" stroke-width="1.5" opacity=".35"/><path d="M20 20 L34 9" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round"/></svg>
-    <span><b>Test Radar Vocacional</b><small>por Armonía &amp; Bienestar Global SpA</small></span>
+    <span><b>Test Radar Vocacional</b><small>Hecho en el Maule</small></span>
   </a>
-  <nav class="topnav"><a href="../#explorar">Carreras</a></nav>
+  
 </div></header>
 
 <main class="view"><div class="narrow" style="padding-top:22px">
-  <div id="prog" class="tprog hidden"><div class="nit"><div class="bar"><i id="progBar"></i></div><span id="progTxt"></span></div></div>
+  <div id="prog" class="tprog hidden"><div class="nit"><div class="bar" role="progressbar" aria-label="Avance del test"><i id="progBar"></i></div><span id="progTxt"></span></div></div>
 
   <!-- 0 · inicio -->
   <section class="tstep" data-t="0">
-    <div class="eyebrow">Sesión única · 25 a 35 minutos</div>
-    <h1 style="font-size:clamp(1.9rem,6vw,2.6rem)">Tu test vocacional, de una sola vez</h1>
-    <p class="lead">Respondes en un solo rato y al final recibes un informe completo: tu radar de intereses, tu estilo para estudiar y trabajar, lo que más te importa, y carreras de todo Chile con datos reales de empleabilidad, ingresos, duración y aranceles.</p>
-    <div class="rc">
-      <h3>Lo que vas a responder</h3>
+    <div id="resumeBox"></div>
+    <div class="eyebrow">Sin registrarte · Unos 20 minutos · Desde el celu</div>
+    <h1 style="font-size:clamp(1.9rem,6vw,2.6rem)">¿No sabes qué estudiar? Arma tu radar vocacional</h1>
+    <p class="lead">Respondes 30 cosas que te gustaría (o no) hacer y al final ves qué carreras se acercan a lo que te atrae, cuánto se gana y cómo se compara tu puntaje.</p>
+    <div id="heroRadar" style="text-align:center;margin:4px 0 10px"></div>
+    <button class="btn gold block" id="t0a">Empezar mi radar</button>
+    <p class="small muted" style="text-align:center;margin:8px 0 0">Sin nombre ni correo. Orientación, no diagnóstico.</p>
+    <details class="rc" style="margin-top:14px"><summary><b>¿Qué me van a preguntar? (7 partes)</b></summary>
       <ol class="tlist">
         <li><b>Tu punto de partida</b> · 1 min</li>
         <li><b>30 actividades</b>: cuánto te gustaría hacer cada una · 5 min</li>
@@ -297,32 +320,34 @@ table.cmp td.tx{font-size:.84rem;color:var(--ink)}
         <li><b>Tu estilo</b>: cómo eres al estudiar y trabajar · 3 min</li>
         <li><b>Lo que más te importa</b> en un trabajo · 1 min</li>
         <li><b>Tu «para qué»</b> y <b>cómo vas decidiendo</b> · 4 min</li>
-        <li><b>Lo que te frena</b> y 3 preguntas para pensar · 5 min</li>
+        <li><b>Lo que te frena</b>, tus opciones si ya tienes, y 3 preguntas para pensar · 6 min</li>
       </ol>
-      <p class="small muted" style="margin:0">Puedes hacer una pausa: tus respuestas quedan guardadas en este dispositivo y retomas donde quedaste.</p>
-    </div>
-    <div id="resumeBox"></div>
+      <p class="small muted" style="margin:0">Puedes hacer una pausa: tus respuestas quedan guardadas en este navegador y retomas donde quedaste.</p>
+    </details>
+    <div id="form0" class="hidden">
+    <h2 style="margin-top:22px">Antes de partir</h2>
     <label class="field" for="nivel">¿En qué estás?</label>
     <select id="nivel"><option value="">Elige una opción</option><option value="3medio">3° medio</option><option value="4medio">4° medio</option><option value="egresado">Ya salí del colegio</option><option value="otro">Otro</option></select>
     <label class="field" for="region">¿En qué región vives?</label>
     <select id="region"></select>
     <label class="field" for="edad">¿Cuántos años tienes?</label>
     <select id="edad"><option value="">Elige una opción</option><option value="<14">Menos de 14</option><option value="14-15">14 o 15</option><option value="16-17">16 o 17</option><option value="18+">18 o más</option></select>
-    <p id="menor14" class="hint hidden" style="color:var(--alert)">Si tienes menos de 14 años, hazlo junto a tu mamá, papá o apoderado.</p>
+    <p id="menor14" class="hint hidden" style="color:var(--alert)">Si tienes menos de 14 años, hazlo junto a tu mamá, papá, apoderado o un profesor u orientador.</p>
     <label class="check"><input type="checkbox" id="acepto"> <span>Entiendo que es <b>orientación, no un diagnóstico</b>, y que no me piden mi nombre.</span></label>
-    <label class="check" id="ayudarBox"><input type="checkbox" id="ayudar"> <span><b>Opcional, desde los 16 años: ayudar a mejorar el test.</b> Mis respuestas se envían sin nombre, con un código al azar. <b>Lo que escriba en las preguntas abiertas no se envía.</b> <a href="privacidad.html" target="_blank" rel="noopener">Cómo se usan los datos</a>. Si no lo marco, todo queda solo en este dispositivo.</span></label>
-    <button class="btn gold block" id="t0b" disabled>Comenzar</button>
+    <label class="check" id="ayudarBox"><input type="checkbox" id="ayudar"> <span><b>Opcional, desde los 16 años: ayudar a mejorar el test.</b> Mis respuestas se envían sin nombre, con un código al azar. <b>Lo que escriba en las preguntas abiertas no se envía.</b> <a href="privacidad.html" target="_blank" rel="noopener">Cómo se usan los datos</a>. Puedo retirarlo cuando quiera escribiendo con mi código. Si no lo marco, mis respuestas quedan solo en este dispositivo.</span></label>
+    <button class="btn gold block" id="t0b" disabled>Seguir</button>
+    </div>
   </section>
 
   <!-- 1 · punto de partida -->
   <section class="tstep" data-t="1">
     <div class="eyebrow">Tu punto de partida</div>
     <p class="q">¿Qué tan claro tienes lo que harás después del colegio?</p>
-    <div class="slider"><div class="sv" id="clarV">–</div><input type="range" id="clar" min="0" max="10" value="5" aria-label="Claridad de 0 a 10"><div class="sl"><span>Niebla total</span><span>Lo tengo muy claro</span></div></div>
+    <div class="slider"><div class="sv" id="clarV">5</div><input type="range" id="clar" min="0" max="10" value="5" aria-label="Claridad de 0 a 10"><div class="sl"><span>Niebla total</span><span>Lo tengo muy claro</span></div></div>
     <label class="field" for="idExp">¿Cuánto has averiguado o probado distintas opciones de estudio o trabajo?</label>
-    <div class="slider"><div class="sv" id="idExpV">–</div><input type="range" id="idExp" min="0" max="10" value="5" aria-label="Exploración de 0 a 10"><div class="sl"><span>Casi nada</span><span>Muchísimo</span></div></div>
-    <label class="field" for="idCom">¿Qué tan comprometido o comprometida te sientes con una opción?</label>
-    <div class="slider"><div class="sv" id="idComV">–</div><input type="range" id="idCom" min="0" max="10" value="5" aria-label="Compromiso de 0 a 10"><div class="sl"><span>Con ninguna</span><span>Totalmente con una</span></div></div>
+    <div class="slider"><div class="sv" id="idExpV">5</div><input type="range" id="idExp" min="0" max="10" value="5" aria-label="Exploración de 0 a 10"><div class="sl"><span>Casi nada</span><span>Muchísimo</span></div></div>
+    <label class="field" for="idCom">¿Qué tan decidido o decidida estás por una opción?</label>
+    <div class="slider"><div class="sv" id="idComV">5</div><input type="range" id="idCom" min="0" max="10" value="5" aria-label="Compromiso de 0 a 10"><div class="sl"><span>Con ninguna</span><span>Totalmente con una</span></div></div>
     <p class="hint">Mueve las tres barras. No hay respuesta correcta.</p>
     <div class="nav"><button class="btn ghost" data-tback>Atrás</button><button class="btn primary" id="t1b" disabled>Seguir</button></div>
   </section>
@@ -389,13 +414,28 @@ table.cmp td.tx{font-size:.84rem;color:var(--ink)}
     <p class="q">¿Qué te frena hoy para decidir?</p>
     <p class="hint">Marca todo lo que te pase.</p>
     <div class="chips" id="difs"></div>
-    <p class="q" style="font-size:1.12rem;margin-top:20px">¿Vas a rendir la PAES (este año o el próximo)?</p>
+    <p class="q" style="font-size:1.12rem;margin-top:20px">¿Rendiste o vas a rendir la PAES?</p>
     <div class="opts" id="paes"></div>
     <div class="nav"><button class="btn ghost" data-tback>Atrás</button><button class="btn primary" id="t9b" disabled>Seguir</button></div>
   </section>
 
-  <!-- 10 · reflexiones -->
+  <!-- 10 · opciones -->
   <section class="tstep" data-t="10">
+    <div class="eyebrow">Tus opciones</div>
+    <p class="q">¿Ya tienes carreras en mente?</p>
+    <p class="hint">Si estás pensando en algunas, agrégalas (hasta 4). En tu informe vas a ver cómo calza cada una contigo, cómo se compara tu puntaje y qué te ofrece cada una y qué te falta averiguar. Si todavía no tienes, sigue sin problema.</p>
+    <input id="opBus" type="search" placeholder="Ej: enfermería, mecánica, párvulos" autocomplete="off" aria-label="Buscar carrera">
+    <div id="opSug" class="opsug"></div>
+    <div id="opSel" class="opsel"></div>
+    <details id="opPts" class="oppts"><summary>¿Cómo se compara tu puntaje? Ingresa tus puntajes (opcional)</summary>
+      <p class="hint">Usa puntajes de 100 a 1.000 (NEM y Ranking ya convertidos a puntaje). El NEM está en tu certificado de notas o en demre.cl; si no lo sabes, déjalo vacío. Si no tienes ranking, usamos tu NEM. Si usas un ensayo, el resultado es solo una referencia.</p>
+      <div class="sim" id="opSim"></div>
+    </details>
+    <div class="nav"><button class="btn ghost" data-tback>Atrás</button><button class="btn primary" id="t10b">Seguir</button></div>
+  </section>
+
+  <!-- 11 · reflexiones -->
+  <section class="tstep" data-t="11">
     <div class="eyebrow">Tres preguntas para pensar</div>
     <p class="hint">Son opcionales, pero son las que más le dan sentido a tu informe. Lo que escribas aquí <b>nunca se envía</b>: queda solo en este dispositivo.</p>
     <label class="field" for="r1">¿En qué actividad se te pasa el tiempo volando, y en cuál miras el reloj?</label>
@@ -404,25 +444,26 @@ table.cmp td.tx{font-size:.84rem;color:var(--ink)}
     <textarea id="r2" maxlength="500"></textarea>
     <label class="field" for="r3">¿Para qué te buscan tus amigos o tu familia?</label>
     <textarea id="r3" maxlength="500"></textarea>
-    <div class="nav"><button class="btn ghost" data-tback>Atrás</button><button class="btn gold" id="t10b">Ver mi informe</button></div>
+    <div id="apoyoLive" role="status" aria-live="polite"></div>
+    <div class="nav"><button class="btn ghost" data-tback>Atrás</button><button class="btn gold" id="t11b">Ver mi informe</button></div>
   </section>
 
   <!-- 11 · informe -->
-  <section class="tstep" data-t="11"><div id="informe"></div></section>
+  <section class="tstep" data-t="12"><div id="informe"></div></section>
 </div></main>
 
 <footer><div class="wrap">
   <strong style="color:var(--navy)">Radar Vocacional</strong> · Un proyecto de Armonía &amp; Bienestar Global SpA (A&amp;B SpA) · RUT 78.090.123-3 · Curicó, Chile<br>
   Orientación exploratoria: no es una evaluación ni un diagnóstico psicológico. Instrumentos en adaptación y validación, versión 2026.<br>
   Datos de carreras: elaboración propia a partir de www.mifuturo.cl, Mineduc. Asignación de perfiles de intereses a carreras: preliminar.<br>
-  Si necesitas hablar con alguien: <strong>*4141</strong> (prevención del suicidio, gratuita, 24 horas) · Salud Responde <strong>600 360 7777</strong>.
+  Si necesitas hablar con alguien: <strong>*4141</strong> desde celular (prevención del suicidio, gratuita, 24 horas) · Fono Niños <strong>147</strong> · Emergencias <strong>133</strong> · Salud Responde <strong>600 360 7777</strong>.
 </div></footer>
 
 <script>
 const SUPABASE_URL="https://kbvfqooclspbugfiehma.supabase.co";
 const SUPABASE_KEY="sb_publishable_SsVm__pDUG6PfxW-k0yzYQ_OBT1sqFW";
-const KEY="radar_test_v1";
-const APP_V="test-v1",INST_V="t1-v1";
+const KEY="radar_test_v2";
+const APP_V="test-v2",INST_V="t2-v1";
 const CARRERAS_RESPALDO=[{"n":"Medicina","t":"U","c":"ISR","np":22,"emp":91,"ret":96,"dr":15.1,"ing":3500000,"ar":9980000,"df":14,"m":[{"i":"U. Autónoma De Chile","s":"Talca","ar":10621000,"paes":899,"p":[10,20,35,25,0,0,10]},{"i":"U. Católica del Maule","s":"Talca","ar":10453000,"paes":884,"p":[20,30,10,25,0,0,15]},{"i":"U. de Talca","s":"Talca","ar":10324000,"paes":864,"p":[20,30,10,25,0,0,15]}]},{"n":"Enfermería","t":"U","c":"SIC","np":43,"emp":79,"ret":89,"dr":12.1,"ing":1750000,"ar":5580000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":6058000,"paes":680,"p":[10,40,15,20,0,0,15]},{"i":"U. de Talca","s":"Talca","ar":5983000,"paes":669,"p":[20,30,10,25,0,0,15]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5279000,"paes":667,"p":[10,20,35,25,0,10,10]},{"i":"U. Santo Tomás","s":"Talca","ar":5616000,"paes":632,"p":[10,10,35,35,0,10,10]}]},{"n":"Kinesiología","t":"U","c":"SIR","np":38,"emp":53,"ret":88,"dr":12.3,"ing":1350000,"ar":5550000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":5983000,"paes":649,"p":[20,30,10,25,0,0,15]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5324000,"paes":648,"p":[10,20,30,30,0,10,10]},{"i":"U. Católica del Maule","s":"Talca","ar":6058000,"paes":644,"p":[10,40,15,20,0,0,15]},{"i":"U. Santo Tomás","s":"Talca","ar":5347000,"paes":630,"p":[10,10,35,35,0,10,10]}]},{"n":"Psicología","t":"U","c":"SIA","np":44,"emp":62,"ret":90,"dr":11.5,"ing":1150000,"ar":5110000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":6222000,"paes":689,"p":[20,30,20,20,0,10,10]},{"i":"U. Católica del Maule","s":"Talca","ar":5822000,"paes":648,"p":[10,40,20,20,0,10,10]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5097000,"paes":647,"p":[10,30,40,10,0,10,10]},{"i":"U. Católica del Maule","s":"Curicó","ar":5822000,"paes":640,"p":[10,40,20,20,0,10,10]}]},{"n":"Odontología","t":"U","c":"IRS","np":20,"emp":65,"ret":90,"dr":14.9,"ing":1750000,"ar":9520000,"df":12,"m":[{"i":"U. de Talca","s":"Talca","ar":9384000,"paes":null,"p":[20,30,15,20,0,0,15]}]},{"n":"Química y Farmacia","t":"U","c":"ICS","np":11,"emp":99,"ret":91,"dr":14.1,"ing":2350000,"ar":5790000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":5372000,"paes":762,"p":[20,30,10,25,0,0,15]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5258000,"paes":705,"p":[10,25,25,30,0,10,10]},{"i":"U. de Talca","s":"Talca","ar":6990000,"paes":null,"p":[20,30,10,25,0,0,15]}]},{"n":"Nutrición y Dietética","t":"U","c":"ISE","np":27,"emp":46,"ret":81,"dr":12.3,"ing":1150000,"ar":5090000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":5342000,"paes":610,"p":[20,30,10,20,0,0,20]},{"i":"U. Santo Tomás","s":"Talca","ar":4822000,"paes":594,"p":[10,10,35,35,0,10,10]},{"i":"U. Católica del Maule","s":"Curicó","ar":5196000,"paes":588,"p":[10,40,15,20,0,0,15]}]},{"n":"Obstetricia y Puericultura","t":"U","c":"SIR","np":15,"emp":73,"ret":93,"dr":12.4,"ing":1650000,"ar":5800000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":5397000,"paes":702,"p":[20,30,10,25,0,0,15]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5793000,"paes":694,"p":[10,20,35,25,0,10,10]},{"i":"U. Católica del Maule","s":"Curicó","ar":5089000,"paes":645,"p":[10,40,15,20,0,0,15]}]},{"n":"Tecnología Médica","t":"U","c":"IRC","np":21,"emp":73,"ret":87,"dr":12.7,"ing":1750000,"ar":5910000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":6032000,"paes":701,"p":[10,40,15,20,0,0,15]},{"i":"U. de Talca","s":"Talca","ar":5958000,"paes":697,"p":[20,30,10,20,0,0,20]}]},{"n":"Fonoaudiología","t":"U","c":"SIA","np":25,"emp":43,"ret":83,"dr":12.1,"ing":1050000,"ar":5500000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":5983000,"paes":571,"p":[20,30,20,20,0,0,10]},{"i":"U. Autónoma De Chile","s":"Talca","ar":4940000,"paes":564,"p":[10,30,30,20,0,10,10]},{"i":"U. Santo Tomás","s":"Talca","ar":4840000,"paes":559,"p":[10,10,35,35,0,10,10]}]},{"n":"Terapia Ocupacional","t":"U","c":"SIR","np":18,"emp":50,"ret":90,"dr":11.6,"ing":1250000,"ar":5020000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":5642000,"paes":619,"p":[20,30,15,25,0,10,10]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5089000,"paes":597,"p":[10,30,35,15,0,10,10]},{"i":"U. Católica del Maule","s":"Curicó","ar":5409000,"paes":587,"p":[10,40,20,20,0,10,10]}]},{"n":"Medicina Veterinaria","t":"U","c":"IRS","np":11,"emp":66,"ret":88,"dr":15,"ing":1350000,"ar":6430000,"df":10,"m":[{"i":"U. Santo Tomás","s":"Talca","ar":6495000,"paes":680,"p":[10,10,30,40,0,10,10]},{"i":"U. Católica del Maule","s":"Curicó","ar":6209000,"paes":651,"p":[10,40,15,15,0,0,20]}]},{"n":"Derecho","t":"U","c":"EIS","np":31,"emp":69,"ret":85,"dr":16.3,"ing":1850000,"ar":5420000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":6628000,"paes":698,"p":[20,30,25,10,0,15,0]},{"i":"U. Católica del Maule","s":"Talca","ar":5762000,"paes":646,"p":[10,40,25,10,0,15,0]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5334000,"paes":621,"p":[10,30,40,10,0,10,10]},{"i":"U. Santo Tomás","s":"Talca","ar":5430000,"paes":551,"p":[10,10,40,20,0,20,20]}]},{"n":"Trabajo Social","t":"U","c":"SEI","np":32,"emp":63,"ret":81,"dr":11.3,"ing":1050000,"ar":3680000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":4436000,"paes":580,"p":[10,40,25,10,0,15,0]},{"i":"U. Católica del Maule","s":"Curicó","ar":4436000,"paes":562,"p":[10,40,25,10,0,15,0]},{"i":"U. Autónoma De Chile","s":"Talca","ar":3772000,"paes":536,"p":[10,30,40,10,0,10,10]}]},{"n":"Periodismo","t":"U","c":"AES","np":24,"emp":65,"ret":87,"dr":11.6,"ing":1350000,"ar":5050000,"df":9,"m":[{"i":"U. Autónoma De Chile","s":"Talca","ar":5257000,"paes":573,"p":[10,30,40,10,0,10,10]}]},{"n":"Publicidad","t":"U","c":"EAS","np":10,"emp":72,"ret":91,"dr":9.6,"ing":1250000,"ar":5250000,"df":8,"m":[]},{"n":"Sociología","t":"U","c":"ISA","np":11,"emp":57,"ret":77,"dr":12.9,"ing":1350000,"ar":4870000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":5100000,"paes":null,"p":[10,40,15,25,0,10,0]}]},{"n":"Ciencias Políticas","t":"U","c":"IES","np":7,"emp":56,"ret":83,"dr":11.5,"ing":1550000,"ar":4740000,"df":10,"m":[]},{"n":"Arquitectura","t":"U","c":"AIR","np":22,"emp":59,"ret":85,"dr":15.1,"ing":1350000,"ar":5840000,"df":11,"m":[{"i":"U. de Talca","s":"Talca","ar":6845000,"paes":688,"p":[20,30,15,25,0,10,0]},{"i":"U. Católica del Maule","s":"Talca","ar":6183000,"paes":661,"p":[10,40,15,25,0,10,10]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5409000,"paes":620,"p":[10,25,25,30,0,10,10]}]},{"n":"Diseño","t":"U","c":"ARE","np":9,"emp":54,"ret":89,"dr":12.2,"ing":1450000,"ar":5710000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":5887000,"paes":null,"p":[20,30,20,20,0,10,10]}]},{"n":"Diseño Gráfico","t":"IP","c":"ARE","np":5,"emp":40,"ret":70,"dr":10.2,"ing":950000,"ar":3110000,"df":8,"m":[{"i":"IP Inacap","s":"Curicó","ar":3288000,"paes":null,"p":null},{"i":"IP Santo Tomás","s":"Talca","ar":2944000,"paes":null,"p":null}]},{"n":"Comunicación Audiovisual y/o Multimedia","t":"U","c":"AER","np":4,"emp":48,"ret":84,"dr":11.3,"ing":1300000,"ar":4590000,"df":9,"m":[]},{"n":"Ingeniería Civil en Computación e Informática","t":"U","c":"ICR","np":21,"emp":88,"ret":85,"dr":14.2,"ing":2750000,"ar":5650000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":6183000,"paes":727,"p":[10,40,10,25,5,0,10]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5193000,"paes":623,"p":[10,30,20,25,5,10,10]},{"i":"U. de Talca","s":"Curicó","ar":6222000,"paes":null,"p":[20,30,10,20,10,0,10]}]},{"n":"Ingeniería en Computación e Informática","t":"IP","c":"ICR","np":6,"emp":78,"ret":75,"dr":10.1,"ing":1550000,"ar":3260000,"df":8,"m":[{"i":"IP Inacap","s":"Talca","ar":3352000,"paes":null,"p":null},{"i":"IP Inacap","s":"Curicó","ar":3352000,"paes":null,"p":null},{"i":"IP Santo Tomás","s":"Talca","ar":2954000,"paes":null,"p":null}]},{"n":"Técnico en Computación e Informática","t":"CFT","c":"RIC","np":5,"emp":52,"ret":69,"dr":6.2,"ing":1200000,"ar":2360000,"df":5,"m":[{"i":"CFT San Agustín","s":"Talca","ar":2910000,"paes":null,"p":null},{"i":"CFT San Agustín","s":"Cauquenes","ar":2910000,"paes":null,"p":null},{"i":"CFT San Agustín","s":"Linares","ar":2910000,"paes":null,"p":null},{"i":"CFT San Agustín","s":"Constitución","ar":2910000,"paes":null,"p":null}]},{"n":"Ingeniería Civil Industrial","t":"U","c":"EIC","np":34,"emp":85,"ret":88,"dr":14.4,"ing":2150000,"ar":5660000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":6058000,"paes":725,"p":[10,40,10,25,5,0,10]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5193000,"paes":646,"p":[10,30,20,25,5,10,10]},{"i":"U. de Talca","s":"Talca","ar":6222000,"paes":null,"p":[20,30,10,20,10,0,10]},{"i":"U. de Talca","s":"Curicó","ar":6222000,"paes":null,"p":[20,30,10,20,10,0,10]}]},{"n":"Ingeniería Comercial","t":"U","c":"ECI","np":40,"emp":76,"ret":82,"dr":12.6,"ing":1750000,"ar":5170000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":5820000,"paes":674,"p":[20,30,10,30,0,10,10]},{"i":"U. Católica del Maule","s":"Talca","ar":5327000,"paes":628,"p":[10,40,15,25,0,10,0]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5201000,"paes":584,"p":[10,30,20,30,0,10,10]},{"i":"U. Santo Tomás","s":"Talca","ar":4929000,"paes":569,"p":[10,10,30,40,0,10,10]}]},{"n":"Contador Auditor","t":"U","c":"CEI","np":25,"emp":84,"ret":84,"dr":11.6,"ing":1450000,"ar":4390000,"df":8,"m":[{"i":"U. de Talca","s":"Talca","ar":5293000,"paes":686,"p":[20,30,10,30,0,10,10]},{"i":"U. Católica del Maule","s":"Curicó","ar":4794000,"paes":632,"p":[10,40,15,25,0,10,0]},{"i":"U. Católica del Maule","s":"Talca","ar":4794000,"paes":612,"p":[10,40,15,25,0,10,0]}]},{"n":"Técnico en Contabilidad General","t":"IP","c":"CEI","np":8,"emp":70,"ret":66,"dr":6.9,"ing":1150000,"ar":2410000,"df":5,"m":[{"i":"IP Inacap","s":"Talca","ar":2796000,"paes":null,"p":null},{"i":"IP Aiep","s":"Curicó","ar":2280000,"paes":null,"p":null},{"i":"IP Aiep","s":"Talca","ar":2190000,"paes":null,"p":null}]},{"n":"Ingeniería Civil Eléctrica","t":"U","c":"RIC","np":10,"emp":92,"ret":83,"dr":15.5,"ing":2750000,"ar":6630000,"df":10.5,"m":[{"i":"U. de Talca","s":"Curicó","ar":6493000,"paes":null,"p":[20,30,10,20,10,0,10]}]},{"n":"Ingeniería en Electricidad","t":"IP","c":"RIC","np":6,"emp":87,"ret":76,"dr":10.9,"ing":1650000,"ar":2820000,"df":8,"m":[{"i":"IP Inacap","s":"Talca","ar":3312000,"paes":null,"p":null},{"i":"IP Aiep","s":"Curicó","ar":2590000,"paes":null,"p":null},{"i":"IP Aiep","s":"Talca","ar":2320000,"paes":null,"p":null}]},{"n":"Técnico en Electricidad y Electricidad Industrial","t":"CFT","c":"RIC","np":5,"emp":77,"ret":68,"dr":6.3,"ing":1250000,"ar":2320000,"df":5,"m":[{"i":"CFT San Agustín","s":"Talca","ar":2910000,"paes":null,"p":null},{"i":"CFT San Agustín","s":"Linares","ar":2910000,"paes":null,"p":null},{"i":"CFT San Agustín","s":"Constitución","ar":2910000,"paes":null,"p":null},{"i":"CFT de la Región del Maule","s":"Linares","ar":2413000,"paes":null,"p":null}]},{"n":"Ingeniería Civil en Minas","t":"U","c":"RIE","np":13,"emp":80,"ret":81,"dr":15.3,"ing":3250000,"ar":6110000,"df":10,"m":[{"i":"U. de Talca","s":"Curicó","ar":6493000,"paes":null,"p":[20,30,10,20,10,0,10]}]},{"n":"Técnico en Minería","t":"CFT","c":"RCI","np":3,"emp":78,"ret":68,"dr":6.9,"ing":1650000,"ar":2390000,"df":5,"m":[]},{"n":"Ingeniería Civil Mecánica","t":"U","c":"RIC","np":12,"emp":84,"ret":77,"dr":16.1,"ing":2750000,"ar":6420000,"df":10,"m":[{"i":"U. de Talca","s":"Curicó","ar":6493000,"paes":null,"p":[20,30,10,20,10,0,10]}]},{"n":"Técnico en Mecánica Automotriz","t":"IP","c":"RCI","np":4,"emp":64,"ret":68,"dr":6.1,"ing":1050000,"ar":2960000,"df":4,"m":[{"i":"IP Inacap","s":"Talca","ar":3019000,"paes":null,"p":null},{"i":"IP Inacap","s":"Curicó","ar":3019000,"paes":null,"p":null}]},{"n":"Construcción Civil","t":"U","c":"REC","np":7,"emp":80,"ret":82,"dr":12,"ing":1850000,"ar":3850000,"df":5,"m":[]},{"n":"Agronomía","t":"U","c":"IRE","np":12,"emp":64,"ret":81,"dr":14.3,"ing":1550000,"ar":5440000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":6465000,"paes":624,"p":[20,30,10,30,0,0,10]},{"i":"U. Católica del Maule","s":"Curicó","ar":5848000,"paes":606,"p":[10,40,15,20,0,0,15]},{"i":"U. Santo Tomás","s":"Talca","ar":5633000,"paes":null,"p":[10,10,30,40,0,10,10]}]},{"n":"Técnico Agropecuario","t":"IP","c":"RIC","np":3,"emp":49,"ret":76,"dr":6.6,"ing":950000,"ar":2950000,"df":4,"m":[{"i":"IP Inacap","s":"Talca","ar":2952000,"paes":null,"p":null},{"i":"IP Inacap","s":"Curicó","ar":2952000,"paes":null,"p":null},{"i":"IP Aiep","s":"Curicó","ar":2400000,"paes":null,"p":null},{"i":"IP Aiep","s":"Talca","ar":2220000,"paes":null,"p":null}]},{"n":"Ingeniería Forestal","t":"U","c":"RIE","np":2,"emp":82,"ret":73,"dr":12.8,"ing":1650000,"ar":6920000,"df":10,"m":[]},{"n":"Geología","t":"U","c":"IRE","np":9,"emp":69,"ret":83,"dr":16.8,"ing":2750000,"ar":5770000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":5664000,"paes":678,"p":[10,40,10,25,0,0,15]}]},{"n":"Bioquímica","t":"U","c":"IRC","np":7,"emp":63,"ret":82,"dr":14.8,"ing":1450000,"ar":6470000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":6825000,"paes":710,"p":[20,30,10,25,0,0,15]}]},{"n":"Pedagogía en Educación Básica","t":"U","c":"SAC","np":27,"emp":90,"ret":89,"dr":10.6,"ing":1150000,"ar":4120000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":4442000,"paes":616,"p":[10,40,20,20,0,10,10]},{"i":"U. Católica del Maule","s":"Curicó","ar":4442000,"paes":613,"p":[10,40,20,20,0,10,10]},{"i":"U. Autónoma De Chile","s":"Talca","ar":3894000,"paes":576,"p":[10,30,25,25,0,10,10]},{"i":"U. de Talca","s":"Linares","ar":4559000,"paes":568,"p":[20,30,30,10,0,10,10]}]},{"n":"Pedagogía en Matemáticas y Computación","t":"U","c":"SIC","np":12,"emp":91,"ret":76,"dr":11.7,"ing":1350000,"ar":4030000,"df":10,"m":[{"i":"U. de Talca","s":"Linares","ar":4559000,"paes":null,"p":[20,30,10,25,5,0,10]},{"i":"U. Católica del Maule","s":"Talca","ar":4356000,"paes":null,"p":[10,40,10,25,5,0,10]}]},{"n":"Pedagogía en Educación Física","t":"U","c":"SRE","np":26,"emp":57,"ret":86,"dr":11.1,"ing":1050000,"ar":4240000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":4356000,"paes":611,"p":[10,40,20,20,0,0,10]},{"i":"U. Autónoma De Chile","s":"Talca","ar":3803000,"paes":588,"p":[10,30,35,15,0,10,10]}]},{"n":"Pedagogía en Historia, Geografía y Ciencias Sociales","t":"U","c":"SAI","np":14,"emp":74,"ret":84,"dr":11.5,"ing":1100000,"ar":3980000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":4278000,"paes":632,"p":[10,40,20,10,0,20,0]},{"i":"U. Autónoma De Chile","s":"Talca","ar":3894000,"paes":null,"p":[10,30,40,10,0,10,10]}]},{"n":"Pedagogía en Educación de Párvulos","t":"U","c":"SAC","np":30,"emp":69,"ret":87,"dr":10.1,"ing":1050000,"ar":3960000,"df":9,"m":[{"i":"U. Católica del Maule","s":"Curicó","ar":4278000,"paes":562,"p":[10,40,20,20,0,10,10]},{"i":"U. Católica del Maule","s":"Talca","ar":4278000,"paes":553,"p":[10,40,20,20,0,10,10]},{"i":"U. Autónoma De Chile","s":"Talca","ar":3926000,"paes":551,"p":[10,30,35,15,0,10,10]}]},{"n":"Pedagogía en Idiomas","t":"U","c":"SAE","np":26,"emp":63,"ret":86,"dr":11.7,"ing":1050000,"ar":4280000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":4377000,"paes":639,"p":[10,40,25,15,0,10,0]},{"i":"U. Autónoma De Chile","s":"Talca","ar":3897000,"paes":579,"p":[10,30,40,10,0,10,10]},{"i":"U. de Talca","s":"Linares","ar":4559000,"paes":null,"p":[20,30,30,10,0,10,0]}]},{"n":"Técnico en Enfermería","t":"IP","c":"SRC","np":9,"emp":65,"ret":70,"dr":5.9,"ing":850000,"ar":2870000,"df":5,"m":[{"i":"IP Inacap","s":"Talca","ar":2948000,"paes":null,"p":null},{"i":"IP Aiep","s":"Curicó","ar":2860000,"paes":null,"p":null},{"i":"IP Aiep","s":"Talca","ar":2900000,"paes":null,"p":null}]},{"n":"Técnico en Gastronomía y Cocina","t":"IP","c":"RAE","np":3,"emp":45,"ret":75,"dr":6,"ing":750000,"ar":3910000,"df":4,"m":[{"i":"IP Inacap","s":"Talca","ar":3911000,"paes":null,"p":null},{"i":"IP Inacap","s":"Curicó","ar":3911000,"paes":null,"p":null}]},{"n":"Ingeniería en Prevención de Riesgos","t":"IP","c":"RCE","np":7,"emp":79,"ret":62,"dr":11.2,"ing":1250000,"ar":2460000,"df":8,"m":[{"i":"IP Aiep","s":"Curicó","ar":2560000,"paes":null,"p":null},{"i":"IP Aiep","s":"Talca","ar":2280000,"paes":null,"p":null}]},{"n":"Técnico en Logística","t":"IP","c":"CRE","np":5,"emp":78,"ret":68,"dr":5.8,"ing":1150000,"ar":2580000,"df":5,"m":[{"i":"IP Inacap","s":"Talca","ar":2916000,"paes":null,"p":null},{"i":"IP Aiep","s":"Curicó","ar":2410000,"paes":null,"p":null},{"i":"IP Aiep","s":"Talca","ar":2120000,"paes":null,"p":null}]},{"n":"Animación Digital","t":"IP","c":"AIR","np":3,"emp":31,"ret":68,"dr":9.9,"ing":950000,"ar":3880000,"df":8,"m":[]},{"n":"Ingeniería en Marketing","t":"IP","c":"EAC","np":1,"emp":60,"ret":80,"dr":9.4,"ing":1250000,"ar":3260000,"df":8,"m":[]},{"n":"Administración Pública","t":"U","c":"ECS","np":15,"emp":70,"ret":85,"dr":11.3,"ing":1450000,"ar":4550000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":5198000,"paes":642,"p":[20,30,20,20,0,10,0]},{"i":"U. Católica del Maule","s":"Curicó","ar":4854000,"paes":585,"p":[10,40,20,20,0,10,0]},{"i":"U. Autónoma De Chile","s":"Talca","ar":4927000,"paes":550,"p":[10,30,30,20,0,10,10]}]},{"n":"Actuación y Teatro","t":"U","c":"AES","np":4,"emp":25,"ret":86,"dr":11.5,"ing":null,"ar":5360000,"df":9,"m":[]},{"n":"Música, Canto o Danza","t":"U","c":"ASE","np":5,"emp":48,"ret":88,"dr":12.9,"ing":null,"ar":5290000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":5887000,"paes":649,"p":[10,10,10,10,0,10,0]}]},{"n":"Ingeniería en Recursos Humanos","t":"IP","c":"ESC","np":3,"emp":81,"ret":78,"dr":9.7,"ing":1250000,"ar":2730000,"df":8,"m":[]},{"n":"Técnico en Deporte, Recreación y Preparación Física","t":"IP","c":"SRE","np":4,"emp":43,"ret":74,"dr":6.5,"ing":850000,"ar":2460000,"df":4,"m":[{"i":"IP Aiep","s":"Curicó","ar":2480000,"paes":null,"p":null},{"i":"IP Aiep","s":"Talca","ar":2520000,"paes":null,"p":null}]},{"n":"Técnico Veterinario","t":"IP","c":"RSI","np":1,"emp":43,"ret":83,"dr":6.3,"ing":750000,"ar":3060000,"df":5,"m":[]},{"n":"Ingeniería en Sonido","t":"IP","c":"RAI","np":2,"emp":45,"ret":73,"dr":10,"ing":1000000,"ar":3190000,"df":8,"m":[]},{"n":"Técnico en Instrumentación, Automatización y Control Industrial","t":"CFT","c":"RIC","np":5,"emp":78,"ret":57,"dr":7,"ing":1450000,"ar":2480000,"df":5,"m":[{"i":"CFT San Agustín","s":"Linares","ar":2910000,"paes":null,"p":null}]},{"n":"Técnico en Laboratorio Clínico","t":"IP","c":"IRC","np":3,"emp":51,"ret":79,"dr":5.6,"ing":850000,"ar":2820000,"df":5,"m":[]},{"n":"Ingeniería en Comercio Exterior","t":"IP","c":"ECI","np":3,"emp":82,"ret":75,"dr":10,"ing":1300000,"ar":2630000,"df":8,"m":[]}];
 let CARRERAS=CARRERAS_RESPALDO, CATALOGO="respaldo";
 const REGIONES=["Arica y Parinacota","Tarapacá","Antofagasta","Atacama","Coquimbo","Valparaíso","Metropolitana","Lib. Gral. B. O'Higgins","Maule","Ñuble","Biobío","La Araucanía","Los Ríos","Los Lagos","Aysén","Magallanes"];
@@ -455,7 +496,7 @@ const FACT_DIF={
  4:["Equivocarse tiene arreglo, pero sale caro","Casi 1 de cada 4 estudiantes no sigue en su institución al segundo año. Explorar ahora, antes de matricularte, es la forma más barata de reducir ese riesgo.","SIES: retención de primer año 77,9%, cohorte 2025"],
  1:["Hay más caminos de los que crees","Un técnico en electricidad de un CFT estudia 5 semestres y tiene 77% de empleabilidad al primer año. No todo pasa por una carrera universitaria de 5 años.","mifuturo.cl 2025–2026"]
 };
-const ALERTA=/(suicid|matarme|quitarme la vida|no quiero vivir|quiero morir|morirme|hacerme dano|cortarme|me pegan|me golpean|abus|violac)/;
+const ALERTA=/(suicid|matarme|me mato|me (voy a|quiero) matar|quitarme la vida|no quiero (vivir|seguir)|quiero morir|morirme|estar muert|mejor muert|dejar de existir|desaparecer|ir(me)? de este mundo|bullying|no despertar|me odio|no quiero estar aqui|me (amenaza|acosa|hostiga)\w*|acabar con todo|no aguanto mas|hacerme dano|me (hago|hice) dano|danarme|autolesion|cortarme|me cort(o|aba|e)\b|me (pega|golpea|maltrata|toca|viol)\w*|me pegan|me golpean|me tocan|abus|violac)/;
 /* ===== Especificación de contenido Semanas 3 y 4 (spec_semanas34.js v0.1, 16-oct-2026, tal cual) ===== */
 /* ---------- anclas nuevas ---------- */
 const FREC_ANCLAS = ["Nunca", "Pocas veces", "A veces", "Seguido", "Siempre"];   // FAM
@@ -506,8 +547,8 @@ function radarSVG(p,size){const keys=["I","A","S","E","C","R"],big=!size,W=big?3
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Radar de intereses">${g}</svg>`}
 
 function routeCard(c,opts={}){return `<button class="route" data-car="${esc(c.n)}|${c.t}">
- <div class="top"><div class="nm">${esc(c.n)}<span class="badge b-${c.t}">${c.t}</span>${opts.short?'<span class="badge b-short">RUTA CORTA</span>':''}</div>${c.af!=null&&opts.af!==false?`<div class="af">${c.af}%</div>`:''}</div>
- ${opts.why?`<div class="why">${esc(opts.why)}</div>`:""}<div class="meta"><span>Empleabilidad <b>${c.emp!=null?c.emp+"%":"sin datos aún"}</b></span><span>Ingreso 4° año <b>${mill(c.ing)}</b></span><span>Duración real <b>${c.dr!=null?dec(c.dr)+" sem.":"s/i"}</b></span><span>Arancel <b>${mill(c.ar)}/año</b></span></div></button>`}
+ <div class="top"><div class="nm">${esc(c.n)}<span class="badge b-${c.t}">${c.t}</span>${opts.short?'<span class="badge b-short">RUTA CORTA</span>':''}</div>${c.af!=null&&opts.af===true?`<div class="af">${c.af}%</div>`:''}</div>
+ ${opts.why?`<div class="why">${esc(opts.why)}</div>`:""}<div class="meta"><span>Con trabajo al año <b>${c.emp!=null?c.emp+"%":"sin datos aún"}</b></span><span>Sueldo 4° año <b>${mill(c.ing)}</b></span><span>Dura <b>${c.dr!=null?(c.dr/2).toFixed(1).replace(".",",")+" años":"s/i"}</b></span><span>Arancel <b>${mill(c.ar)}/año</b></span></div></button>`}
 
 /* ---- rutas ---- */
 const BLK={};let NE=new Set();
@@ -565,58 +606,67 @@ const zNorm=s=>(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 function zCalza(c,subs){const n=zNorm(c.n);return subs.filter(id=>ZSUB[id]&&ZSUB[id].m.some(f=>f[0]==="="?n===f.slice(1):n.includes(f)))}
 function zMezcla(a,seed){const r=a.slice();let x=seed||1;for(let i=r.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
 const ZS={areas:[],subs:[],ninguna:[],abiertas:[],t0:0,seed:0,orden:{}};
-const SUPPORT_HTML=`<div class="support"><h3>Gracias por contarlo</h3><p>Algo de lo que escribiste nos hace pensar que podrías estar pasando por un momento difícil. No tienes que pasarlo solo o sola: habla con alguien de confianza en tu casa o en tu colegio.</p><p style="margin:0">Puedes llamar gratis las 24 horas al <strong>*4141</strong> o a Salud Responde <strong>600 360 7777</strong>.</p></div>`;
+const SUPPORT_HTML=`<div class="support"><h3>Si algo de esto te está pasando a ti</h3><p>No tienes que pasarlo solo o sola. Habla hoy con un adulto de confianza de tu casa o de tu colegio.</p><p>Si piensas en hacerte daño o en no seguir viviendo: llama gratis las 24 horas al <strong>*4141</strong> (desde celular) o a Salud Responde <strong>600 360 7777</strong>.</p><p>Si alguien te está haciendo daño: llama gratis al <strong>147</strong> (Fono Niños de Carabineros, 24 horas). En una emergencia, llama al <strong>133</strong>.</p><p class="small" style="margin:0">Lo que escribes no lo lee ninguna persona. Si escribiste sobre un problema del mundo y no sobre ti, puedes ignorar este mensaje.</p></div>`;
+const PK=[["nem","NEM"],["rank","Ranking"],["len","Competencia Lectora"],["m1","Matemática 1"],["m2","Matemática 2"],["his","Historia"],["cie","Ciencias"]];
+function ponderado(pond,s){if(!pond)return null;const[nem,rk,l,m1,m2,h,c]=pond;const v=k=>{const x=+s[k];return x>=100&&x<=1000?x:0};const vr=()=>v("rank")||v("nem");
+ let tot=nem*v("nem")+rk*vr()+l*v("len")+m1*v("m1")+m2*v("m2");const el=Math.max(h,c);if(el){const sc=Math.max(h?v("his"):0,c?v("cie"):0);tot+=el*sc}
+ const need=["nem","len","m1"].every(k=>v(k)>0)&&(!m2||v("m2")>0)&&(!el||Math.max(h?v("his"):0,c?v("cie"):0)>0);return need?Math.round(tot/100):null}
+const MIN=new Set(["de","del","la","las","los","y","en","e"]);
+function tc(s){return (s||"").toLowerCase().split(/\s+/).map((w,i)=>(i&&MIN.has(w))?w:w.charAt(0).toUpperCase()+w.slice(1)).join(" ").replace(/\b(Cft|Ip|Inacap|Aiep|Duoc|Uc|Ucsc|Usach|Utem)\b/g,m=>m.toUpperCase()).replace(/^Universidad /,"U. ").replace(/Centro de Formacion Tecnica|Centro de Formación Técnica/,"CFT").replace(/Instituto Profesional/,"IP")}
 /* ===================== Test Radar Vocacional · sesión única (test-v1) ===================== */
-const TEST_V="test-v1";
+const TEST_V="test-v2";
 const DESC_DIM={R:"Te atraen actividades prácticas: construir, reparar, usar herramientas o máquinas, trabajar con cosas concretas o al aire libre.",I:"Te atrae investigar: entender por qué pasan las cosas, experimentar, analizar datos o resolver problemas complejos.",A:"Te atrae crear: escribir, diseñar, hacer música, imágenes o historias, con libertad para expresar ideas propias.",S:"Te atrae trabajar con personas: enseñar, acompañar, cuidar, orientar o ayudar a que otros estén mejor.",E:"Te atrae emprender e influir: liderar, convencer, vender, negociar o sacar adelante proyectos.",C:"Te atrae organizar: ordenar información, manejar datos o registros y hacer que los procesos funcionen con precisión."};
 /* Estilo: adaptación al español de Chile de 16 ítems del Mini-IPIP (Donnellan et al., 2006; IPIP, dominio público). Se omite neuroticismo. */
 const BF_ITEMS=[["BF_E1","En una junta, suelo ser quien anima el ambiente.","E"],["BF_A1","Me pongo en el lugar de los demás cuando lo están pasando mal.","A"],["BF_C1","Hago mis deberes y tareas apenas puedo, sin dejarlos para después.","C"],["BF_O1","Tengo una imaginación muy viva.","O"],
  ["BF_E2","Converso con mucha gente distinta cuando estoy en un grupo.","E"],["BF_A2","Siento lo que sienten las personas que me rodean.","A"],["BF_C2","Me gusta el orden.","C"],["BF_O2","Me cuesta entender ideas abstractas.","O",1],
- ["BF_E3","Hablo poco.","E",1],["BF_A3","No me interesan los problemas de otras personas.","A",1],["BF_C3","Seguido se me olvida dejar las cosas en su lugar.","C",1],["BF_O3","No me interesan las ideas abstractas.","O",1],
+ ["BF_E3","Hablo poco.","E",1],["BF_A3","No me interesan los problemas de otras personas.","A",1],["BF_C3","Seguido se me olvida dejar las cosas en su lugar.","C",1],["BF_O3","Me aburren las conversaciones sobre ideas o teorías.","O",1],
  ["BF_E4","Prefiero quedarme en segundo plano.","E",1],["BF_A4","En realidad, los demás no me interesan mucho.","A",1],["BF_C4","Tiendo a desordenar las cosas.","C",1],["BF_O4","No tengo mucha imaginación.","O",1]];
 const BF_ANCLAS=["Nada parecido a mí","Poco parecido a mí","Más o menos","Bastante parecido a mí","Muy parecido a mí"];
 const BF_TXT={
- E:{n:"Energía social",a:"Te energiza estar con gente: trabajos con público, equipos grandes o contacto constante te pueden calzar.",m:"Te acomodas tanto a estar con gente como a trabajar con calma: eso te da flexibilidad.",b:"Recargas energía en espacios tranquilos: trabajos con concentración, equipos pequeños o tareas propias te pueden calzar."},
- A:{n:"Conexión con otros",a:"Te importa cómo están los demás: puedes brillar en trabajos de cuidado y colaboración. Ojo con no olvidarte de ti.",m:"Equilibras la empatía con la objetividad: puedes cuidar y también poner límites.",b:"Tiendes a ser directo o directa y a mirar los problemas con la cabeza fría: útil para evaluar, negociar o decidir."},
- C:{n:"Orden y constancia",a:"Te organizas y cumples: es el rasgo de personalidad que más se asocia al buen rendimiento en los estudios.",m:"Te organizas cuando hace falta. En carreras largas, una agenda simple te va a ayudar.",b:"La rutina te cuesta. Agendas, recordatorios y metas cortas te ayudan, sobre todo en carreras largas."},
- O:{n:"Curiosidad por las ideas",a:"Te atraen las ideas nuevas y la imaginación: carreras con creación, investigación o problemas abiertos te pueden calzar.",m:"Combinas curiosidad con sentido práctico.",b:"Prefieres lo concreto y lo práctico: aprender haciendo te funciona mejor que la teoría."}};
-const PAES_OPC=[["si","✍️","Sí"],["no","🚫","No, no la voy a rendir"],["nose","🤷","Todavía no sé"]];
-const PASOS=11;const MIN_REST=[30,29,24,23,22,19,18,15,12,10,4,0];
+ E:{n:"Energía social",a:"Te energiza estar con gente y conversar con muchas personas.",m:"Te acomodas tanto a estar con gente como a trabajar con calma: eso te da flexibilidad.",b:"Recargas energía en espacios tranquilos y te concentras bien trabajando por tu cuenta."},
+ A:{n:"Conexión con otros",a:"Te importa cómo están los demás y lo notas rápido. Ojo con no olvidarte de ti.",m:"Equilibras la empatía con la objetividad: puedes cuidar y también poner límites.",b:"Tiendes a ser directo o directa y a mirar los problemas con la cabeza fría."},
+ C:{n:"Orden y constancia",a:"Te organizas y cumples lo que te propones: eso ayuda en cualquier carrera.",m:"Te organizas cuando hace falta. En carreras largas, una agenda simple te va a ayudar.",b:"Prefieres la flexibilidad a la rutina. Si eliges una carrera larga, agendas y metas cortas te pueden servir."},
+ O:{n:"Curiosidad por las ideas",a:"Te atraen las ideas nuevas, imaginar y preguntarte por qué pasan las cosas.",m:"Combinas curiosidad con sentido práctico.",b:"Prefieres lo concreto y lo práctico: aprender haciendo te funciona mejor que la teoría."}};
+const PAES_OPC=[["si","✍️","Sí, ya la di o la daré"],["no","🚫","No, no la voy a rendir"],["nose","🤷","Todavía no sé"]];
+const PASOS=12;const MIN_REST=[21,21,20,15,14,13,10,9,7,5,4,3,0];const PARTE=[0,1,2,2,3,4,5,6,6,7,7,7,7];
 
 const T={step:0};
 function tLoad(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
 function tSave(){try{T.ip=S.acts;T.ne=[...NE];localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}}
 function show(n){T.step=n;document.querySelectorAll(".tstep").forEach(s=>s.classList.toggle("on",+s.dataset.t===n));
- $("prog").classList.toggle("hidden",n===0||n===11);$("progBar").style.width=Math.round(n/PASOS*100)+"%";$("progTxt").textContent=`Paso ${n} de ${PASOS-1} · ~${MIN_REST[n]} min`;
- tSave();window.scrollTo(0,0);RENDER[n]&&RENDER[n]();if(n>0)tEv("step_viewed",{paso:n,test:true},n);if(n===11)tEnviar()}
+ $("prog").classList.toggle("hidden",n===0||n===12);$("progBar").style.width=Math.round((MIN_REST[1]-MIN_REST[n])/MIN_REST[1]*100)+"%";$("progBar").parentNode.setAttribute("aria-valuenow",PARTE[n]);$("progBar").parentNode.setAttribute("aria-valuemax",7);$("progTxt").textContent=`Parte ${PARTE[n]} de 7 · quedan ~${MIN_REST[n]} min`;
+ tSave();window.scrollTo(0,0);RENDER[n]&&RENDER[n]();if(n>0)tEv("step_viewed",{paso:n,test:true},n);if(n===12)tEnviar()}
 document.querySelectorAll("[data-tback]").forEach(b=>b.onclick=()=>show(T.step-1));
 
 /* ---- 0 inicio ---- */
-$("region").innerHTML=`<option value="">Elige tu región</option>`+REGIONES.map(r=>`<option${r==="Maule"?"":""}>${r}</option>`).join("");
+$("region").innerHTML=`<option value="">Elige tu región</option>`+REGIONES.map(r=>`<option value="${r}">${r.replace("Lib. Gral. B. O'Higgins","O'Higgins")}</option>`).join("");
 function puedeAyudar(){return ["16-17","18+"].includes($("edad").value)}
-function chk0(){const e=$("edad").value;$("t0b").disabled=!($("acepto").checked&&e&&$("nivel").value&&$("region").value);$("menor14").classList.toggle("hidden",e!=="<14");
- $("ayudar").disabled=!puedeAyudar();if(!puedeAyudar())$("ayudar").checked=false;$("ayudarBox").style.opacity=puedeAyudar()?1:.5}
+function chk0(){const e=$("edad").value;if(T.step>0||T.ayuda!=null){T.ayuda=puedeAyudar()&&$("ayudar").checked;if(T.edad)T.edad=e||T.edad;tSave()}$("t0b").disabled=!($("acepto").checked&&e&&$("nivel").value&&$("region").value);$("menor14").classList.toggle("hidden",e!=="<14");
+ $("ayudar").disabled=!puedeAyudar();if(!puedeAyudar())$("ayudar").checked=false;$("ayudarBox").classList.toggle("hidden",!puedeAyudar())}
+$("heroRadar").innerHTML=radarSVG({R:45,I:72,A:58,S:86,E:40,C:30},"s");
+$("t0a").onclick=()=>{$("form0").classList.remove("hidden");$("t0a").classList.add("hidden");$("nivel").scrollIntoView({behavior:"smooth",block:"center"})};
 ["acepto","edad","nivel","region","ayudar"].forEach(id=>$(id).addEventListener("change",chk0));chk0();
 $("t0b").onclick=async()=>{T.nivel=$("nivel").value;T.region=$("region").value;T.edad=$("edad").value;T.ayuda=puedeAyudar()&&$("ayudar").checked;T.inicio=T.inicio||new Date().toISOString();T.codigo=T.codigo||codigo();
  if(T.ayuda){await tSesion();tEv("consent_accepted",{test:true,edad:T.edad})}show(1)};
 /* ---- envío anónimo opcional (solo con la casilla, 16+; nunca texto libre) ---- */
-async function tSesion(){if(!T.ayuda)return null;if(T.ses&&T.sesT&&Date.now()-T.sesT<36e5*36)return T.ses;
+async function tSesion(){if(!okEnvio())return null;if(T.ses&&T.sesT&&Date.now()-T.sesT<36e5*36)return T.ses;
  const r=await rpc("atlas_iniciar",{p_codigo:T.codigo,p_curso:null,p_app_version:APP_V,p_instrument_version:INST_V});
  if(r&&r.session_id){T.ses=r.session_id;T.sesT=Date.now();tSave()}return T.ses||null}
-async function tEv(evento,props,paso){if(!T.ayuda)return;const s=await tSesion();if(!s)return;
+function okEnvio(){return !!T.ayuda&&["16-17","18+"].includes(T.edad)}
+async function tEv(evento,props,paso){if(!okEnvio())return;const s=await tSesion();if(!s)return;
  rpc("atlas_evento",{p_session:s,p_evento:evento,p_props:props||null,p_step:paso!=null?"test-"+paso:null,p_duration_ms:null,p_ts_cliente:new Date().toISOString()})}
-async function tEnviar(){if(!T.ayuda||T.enviado)return;const s=await tSesion();if(!s)return;const p=perfil();
+async function tEnviar(){if(!okEnvio()||T.enviado)return;const s=await tSesion();if(!s)return;const p=perfil();
  const est=T.idExp>=5?(T.idCom>=5?"logro":"moratoria"):(T.idCom>=5?"hipoteca":"difusion");
  const min=T.inicio?Math.round((Date.now()-new Date(T.inicio).getTime())/60000):null;
- const r=await rpc("atlas_respuesta",{p_session:s,p_datos:{rol:"estudiante",semana:1,momento:"TEST",nivel:T.nivel,edad_14_o_mas:true,consentimiento:true,version:APP_V,claridad:T.clar,estado:est,
-  dificultades:(T.difs||[]).map(i=>DIFS[i]),intereses:p,
-  datos:{ip:Object.fromEntries(ACTS.map((a,i)=>[a[2],S.acts[i]??null])),bf:T.bf||{},sen:T.sen||{},aut:T.aut||{},val:T.val||[],zoom:T.zoom||[],zno:T.zno||[],paes:T.paes||null,exp:T.idExp,com:T.idCom,edad:T.edad,region:T.region,ne:[...NE],min,plano:esPlano(p)}}});
+ const r=await rpc("atlas_respuesta",{p_session:s,p_datos:{rol:"estudiante",semana:1,momento:"TEST",nivel:T.nivel,edad_14_o_mas:true,consentimiento:true,version:APP_V,claridad:T.clar,estado:null,
+  dificultades:(T.difs||[]).map(i=>DIFS[i]),intereses:null,
+  datos:{ip:Object.fromEntries(ACTS.map((a,i)=>[a[2],S.acts[i]??null])),bf:T.bf||{},sen:T.sen||{},aut:T.aut||{},val:T.val||[],zoom:T.zoom||[],zno:T.zno||[],paes:T.paes||null,exp:T.idExp,com:T.idCom,edad:T.edad,region:T.region,ne:[...NE],min,op:T.op||[],simUso:Object.values(T.sim||{}).some(v=>+v>0)}}});
  if(r&&r.ok){T.enviado=true;tSave();const n=$("envOk");if(n)n.classList.remove("hidden")}}
 
 /* ---- 1 punto de partida ---- */
 const SL={clar:"clarV",idExp:"idExpV",idCom:"idComV"};
-Object.entries(SL).forEach(([id,v])=>$(id).oninput=e=>{T[id]=+e.target.value;$(v).textContent=T[id];$("t1b").disabled=["clar","idExp","idCom"].some(k=>T[k]==null)});
-$("t1b").onclick=()=>show(2);
+Object.entries(SL).forEach(([id,v])=>$(id).oninput=e=>{T[id]=+e.target.value;$(v).textContent=T[id]});
+$("t1b").disabled=false;$("t1b").onclick=()=>{["clar","idExp","idCom"].forEach(k=>{if(T[k]==null)T[k]=+$(k).value});show(2)};
 
 /* ---- 2 intereses ---- */
 function runIP(){bloque($("ipBox"),{key:"ip",items:IP_ITEMS,anclas:IP_ANCLAS,icon:true,ans:S.acts,pauseAt:[10,20],
@@ -644,7 +694,7 @@ $("zBox").onclick=e=>{const b=e.target.closest("[data-zs],[data-zn]");if(!b)retu
  else{const k=b.dataset.zn;if(T.zno.includes(k))T.zno=T.zno.filter(x=>x!==k);else{T.zno.push(k);T.zoom=T.zoom.filter(id=>ZSUB[id].k!==k)}}
  tSave();renderZoomT()};
 $("zMas").onclick=()=>{zTodas=true;renderZoomT()};
-$("t4b").onclick=()=>show(5);
+$("t4b").onclick=()=>{if(T.volverInf){T.volverInf=false;show(12)}else show(5)};
 
 /* ---- 5 estilo ---- */
 function bfScores(ans){const o={};["E","A","C","O"].forEach(f=>{let t=0,n=0;BF_ITEMS.filter(x=>x[2]===f).forEach(([id,_t,_f,inv])=>{const v=ans[id];if(v!=null){t+=inv?6-v:v;n++}});o[f]=n>=3?t/n:null});return o}
@@ -674,10 +724,29 @@ $("paes").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;T.paes=b
 $("t9b").onclick=()=>show(10);
 
 /* ---- 10 reflexiones ---- */
-["r1","r2","r3"].forEach(id=>$(id).addEventListener("input",()=>{T.refl=T.refl||{};T.refl[id]=$(id).value;tSave()}));
-$("t10b").onclick=()=>{T.fin=new Date().toISOString();show(11)};
+let _alT,_alV=false;function chkAlerta(id){const a=ALERTA.test(norm(["r1","r2","r3"].map(k=>$(k).value).join(" ")));const box=$("apoyoLive");if(a&&id){$(id).insertAdjacentElement("afterend",box)}box.innerHTML=a?SUPPORT_HTML:"";if(a&&!_alV){_alV=true;box.scrollIntoView({behavior:"smooth",block:"nearest"})}if(!a)_alV=false}
+["r1","r2","r3"].forEach(id=>$(id).addEventListener("input",()=>{T.refl=T.refl||{};T.refl[id]=$(id).value;tSave();clearTimeout(_alT);_alT=setTimeout(()=>chkAlerta(id),400)}));
+$("t11b").onclick=()=>{T.fin=new Date().toISOString();show(12)};
+/* ---- 10 opciones ---- */
+const nrm=x=>norm(x).replace(/[^a-z0-9 ]/g," ");
+function renderOp(){T.op=T.op||[];T.sim=T.sim||{};
+ $("opSel").innerHTML=T.op.length?T.op.map(k=>{const[n,t]=k.split("|");return `<span class="opchip">${esc(n)} <span class="badge b-${t}">${t}</span><button aria-label="Quitar ${esc(n)}" data-opx="${esc(k)}">×</button></span>`}).join(""):`<p class="small muted" style="margin:6px 0 0">Aún no agregas opciones.</p>`;
+ $("opSim").innerHTML=PK.map(([k,l])=>`<div><label for="o_${k}">${l}</label><input type="number" min="100" max="1000" id="o_${k}" data-k="${k}" value="${T.sim[k]||""}"></div>`).join("");
+ $("opBus").disabled=T.op.length>=4;$("opBus").placeholder=T.op.length>=4?"Ya tienes 4 opciones":"Escribe una carrera, por ejemplo: enfermería"}
+const ALIAS={medic:"medicina",doctor:"medicina",abogad:"derecho",tens:"tecnico enfermeria",profe:"pedagogia",parvularia:"parvulos",mecanic:"mecanica",dentista:"odontologia",auditor:"contador auditor",kinesiolog:"kinesiologia",enfermer:"enfermeria",psicolog:"psicologia",vet:"veterinari",ingenier:"ingenieria",contad:"contador",nutricion:"nutricion",periodist:"periodismo",arquitect:"arquitectura",diseñador:"diseno",disenador:"diseno",chef:"gastronomia",cocin:"gastronomia",programad:"informatica",computacion:"informatica"};
+function sugerir(){const raw=nrm($("opBus").value).trim();if(raw.length<3){$("opSug").innerHTML="";return}
+ if(/carabiner|pdi|militar|ejercito|armada|fuerza aerea|gendarm/.test(raw)){$("opSug").innerHTML=`<p class="small muted" style="margin:6px 0">Las escuelas de Carabineros, PDI, Gendarmería y Fuerzas Armadas no están en esta base. Revisa su sitio oficial.</p>`;return}
+ let q=raw;Object.entries(ALIAS).forEach(([k,v])=>{q=q.split(/\s+/).map(x=>x.startsWith(k)?v:x).join(" ")});
+ const w=q.split(/\s+/).filter(x=>x.length>1&&!["de","en","la","el","y"].includes(x)).map(x=>x.length>5?x.replace(/[aeo]s?$/,""):x);const r=CARRERAS.filter(c=>{const n=nrm(c.n);return w.every(x=>n.includes(x))&&!T.op.includes(c.n+"|"+c.t)}).sort((a,b)=>(b.np||0)-(a.np||0)).slice(0,8);
+ $("opSug").innerHTML=r.length?r.map(c=>`<button data-opa="${esc(c.n)}|${c.t}"><span>${esc(c.n)}</span><span class="badge b-${c.t}">${TIPO[c.t]}</span></button>`).join(""):`<p class="small muted" style="margin:6px 0">No encontramos esa carrera. Prueba con otra palabra (por ejemplo «párvulos» o «mecánica»).</p>`}
+$("opBus").addEventListener("input",sugerir);
+$("opSug").onclick=e=>{const b=e.target.closest("[data-opa]");if(!b||T.op.length>=4)return;T.op.push(b.dataset.opa);$("opBus").value="";$("opSug").innerHTML="";tSave();renderOp()};
+$("opSel").onclick=e=>{const b=e.target.closest("[data-opx]");if(!b)return;T.op=T.op.filter(x=>x!==b.dataset.opx);tSave();renderOp()};
+$("opSim").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;T.sim[k]=e.target.value;tSave()});
+$("t10b").onclick=()=>show(11);
 
 /* ---- 11 informe ---- */
+function muestraAreas(){return ["R","I","A","S","E","C"].map(d=>CARRERAS.filter(c=>c.c&&c.c[0]===d&&(T.paes!=="no"||c.t!=="U")).sort((a,b)=>(b.emp??0)-(a.emp??0))[0]).filter(Boolean)}
 function rutasInforme(p){const pl=esPlano(p);const subs=T.zoom||[];
  if(pl){const base=CARRERAS.filter(c=>c.c).map(c=>({...c,af:null,zc:zCalza(c,subs)})).filter(c=>c.zc.length).sort((a,b)=>b.zc.length-a.zc.length||((b.emp??0)-(a.emp??0)));
   const principal=[],tipos=new Set();base.forEach(c=>{if(principal.length<5&&!tipos.has(c.t)){principal.push(c);tipos.add(c.t)}});base.forEach(c=>{if(principal.length<5&&!principal.includes(c))principal.push(c)});
@@ -698,81 +767,170 @@ function renderInforme(){const p=perfil(),t=top2(p);const {pl,principal,otras,zo
  const est=T.idExp>=5?(T.idCom>=5?"logro":"moratoria"):(T.idCom>=5?"hipoteca":"difusion");
  const val=(T.val||[]).map(id=>VALORES.find(v=>v[0]===id));
  const zl=(T.zoom||[]).map(id=>ZSUB[id].lb);
- const facts=(T.difs||[]).filter(i=>FACT_DIF[i]).slice(0,3).map(i=>FACT_DIF[i]);
- const rCard=c=>routeCard(c,{af:!pl,why:porQue(c,p)});
+ const fIdx=[...new Set([...(T.difs||[]),...((T.op||[]).length?[6]:[])])];const facts=fIdx.filter(i=>FACT_DIF[i]).slice(0,3).map(i=>FACT_DIF[i]);
+ const rCard=c=>routeCard(c,{why:porQue(c,p)});
  const mision=principal[0]?encodeURIComponent(`Hola, estoy explorando qué estudiar y me interesa ${principal[0].n}. ¿Te puedo hacer 5 preguntas sobre cómo es estudiar o trabajar en eso? Son 15 minutos.`):"";
  const plan=[
   principal[0]?`<b>Esta semana:</b> conversa 15 minutos con alguien que estudie o trabaje en <b>${esc(principal[0].n)}</b> o en otra de tus rutas. Pregúntale cómo es un día normal, qué le gusta y qué no, y qué te recomendaría hacer ahora.`:`<b>Esta semana:</b> elige un área que te dé curiosidad y conversa 15 minutos con alguien que trabaje en ella.`,
   `<b>Compara dos rutas</b> en el explorador de carreras: empleabilidad, duración real, arancel y dónde estudiarlas en ${esc(T.region||"tu región")}.`,
   (T.difs||[]).includes(6)?`<b>Revisa el financiamiento:</b> antes de matricularte, confirma en gratuidad.cl si la institución está adscrita a Gratuidad.`:(T.difs||[]).includes(5)?`<b>Calcula tu puntaje ponderado</b> en la ficha de cada carrera: cada una pondera distinto tus notas, tu ranking y cada prueba.`:`<b>Conversa este informe con tu familia</b> o con alguien de confianza: no para que decidan por ti, sino para que te ayuden a abrir puertas.`];
- const share=encodeURIComponent(`Hice el Test Radar Vocacional. Me atrae ${pl?"un poco de todo":DIMS[t[0]].toLowerCase()+" y "+DIMS[t[1]].toLowerCase()}. Rutas para explorar: ${principal.slice(0,3).map(c=>c.n).join(", ")}. ${location.origin+location.pathname}`);
+ const share=encodeURIComponent(`${pl?"Hice el Test Radar Vocacional 🎯":`Me salió ${DSHORT[t[0]].toLowerCase()} + ${DSHORT[t[1]].toLowerCase()} en el Test Radar Vocacional 🎯`} Son unos 20 minutos, no pide nombre. ¿Y a ti qué te sale? ${location.origin+location.pathname}`);
  $("informe").innerHTML=`${alerta?SUPPORT_HTML:""}
  <div class="inf-head"><div class="eyebrow">Informe · Test Radar Vocacional</div><h1 style="font-size:clamp(1.8rem,6vw,2.4rem)">Tu radar vocacional</h1>
- <p class="small muted" style="margin:0">${fechaHoy()} · Código ${esc(T.codigo||"")} · ${{"3medio":"3° medio","4medio":"4° medio",egresado:"Egresado/a",otro:""}[T.nivel]||""} · ${esc(T.region||"")}</p></div>
+ <p class="small muted" style="margin:0">${fechaHoy()} · Código <b>${esc(T.codigo||"")}</b> ${[{"3medio":"3° medio","4medio":"4° medio",egresado:"Egresado/a"}[T.nivel],T.region].filter(Boolean).map(x=>" · "+esc(x)).join("")}</p></div>
 
  <div class="rc dark"><div class="eyebrow">En corto</div>
- <p style="margin:0 0 6px">${pl?"Hoy te atraen varias áreas casi por igual.":`Lo que más te atrae hoy es <b>${DIMS[t[0]].toLowerCase()}</b> y <b>${DIMS[t[1]].toLowerCase()}</b>.`}${zl.length?` Dentro de eso marcaste: <b>${esc(zl.slice(0,4).join(", ").toLowerCase())}</b>.`:""}</p>
+ <p style="margin:0 0 6px">${pl?"Hoy te atraen varias áreas casi por igual.":`Lo que más te atrae hoy es <b>${DIMS[t[0]].toLowerCase()}</b>, además de <b>${DIMS[t[1]].toLowerCase()}</b>.`}${zl.length?` Dentro de eso marcaste: <b>${esc(zl.slice(0,4).join(", ").toLowerCase())}</b>.`:""}</p>
  ${val.length?`<p style="margin:0 0 6px">En un trabajo, lo que más te importa es <b>${val[0][1].toLowerCase()}</b> y <b>${val[1][1].toLowerCase()}</b>.</p>`:""}
  <p style="margin:0">Tu claridad de partida es <b>${T.clar}/10</b>. ${ID_TXT[est]}</p></div>
+ <a class="btn ghost block noprint" style="margin-top:-4px" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">Compartir mi radar por WhatsApp</a>
 
- <h2 class="inf-h">1. Tus intereses</h2>
+ <h2 class="inf-h">Rutas para explorar</h2>
+ <p class="small muted">${pl?"Salen de lo que marcaste dentro de cada área, no de un puntaje: úsalas para explorar.":T.paes==="no"?"Como no piensas rendir la PAES, priorizamos institutos profesionales y CFT, que en general no la exigen. Más abajo, dos opciones universitarias por si cambias de idea.":"Ordenadas por cercanía con tu radar de intereses de hoy: es un punto de partida para explorar, no una predicción."}</p>
+ <p class="small muted">Ninguna carrera es de hombres o de mujeres, ni para un tipo de colegio. Si una opción no sale arriba, no significa que no puedas o no debas estudiarla.</p>
+ ${principal.length?principal.slice(0,3).map(rCard).join(""):`<div class="rc"><p style="margin:0 0 10px">Tu radar salió parejo y no marcaste sub-áreas, así que no te armamos un listado: sería adivinar. Marcar lo que te atrae dentro de cada área toma un minuto.</p><button class="btn primary block noprint" id="btnZoom">Marcar lo que me atrae (1 min)</button></div><h3 style="margin-top:16px">Para empezar a explorar: una carrera de cada área</h3>${muestraAreas().map(c=>routeCard(c,{why:`Del área ${DIMS[c.c[0]].toLowerCase()}.`})).join("")}`}
+ ${(principal.slice(3).length+otras.length+zoomR.length)?`<details class="infd"><summary>Más rutas para explorar (${principal.slice(3).length+otras.length+zoomR.length})</summary>
+ ${principal.slice(3).map(rCard).join("")}
+ ${otras.length?`<h3 style="margin-top:16px">${T.paes==="no"?"Si más adelante rindes la PAES":"Rutas más cortas (IP y CFT)"}</h3>${otras.map(c=>routeCard(c,{short:c.t!=="U",why:porQue(c,p)})).join("")}`:""}
+ ${zoomR.length?`<h3 style="margin-top:16px">Porque marcaste ${esc(ZSUB[T.zoom[0]].lb.toLowerCase())}${T.zoom.length>1?" y más":""}</h3><p class="small muted">Salen de tus 25 rutas más cercanas según el radar y calzan con lo que marcaste. No cambian la lista de arriba.</p>${zoomR.map(rCard).join("")}`:""}
+ </details>`:""}
+
+ ${opcionesHTML(p,{principal,otras,zoomR})}
+
+ <h2 class="inf-h">Tu plan para las próximas 2 semanas</h2>
+ <div class="rc"><ol class="tlist">${plan.map(x=>`<li>${x}</li>`).join("")}</ol>
+ ${mision?`<a class="btn primary block noprint" href="https://wa.me/?text=${mision}" target="_blank" rel="noopener">Escribirle a alguien que estudie ${esc(principal[0]?principal[0].n:"")}</a><p class="small muted noprint" style="margin:6px 0 0;text-align:center">Te dejamos el mensaje listo; tú eliges a quién mandárselo.</p>`:""}</div>
+
+ <h2 class="inf-h">Tu radar de intereses</h2>
  <div class="rc" style="text-align:center">${radarSVG(p)}</div>
  <div class="rc">${["R","I","A","S","E","C"].sort((a,b)=>p[b]-p[a]).map(k=>`<div class="irow"><span>${DIMS[k]}</span>${barra(p[k])}<b>${p[k]}</b></div>`).join("")}
  <p class="small muted" style="margin:10px 0 0">Basado en 30 actividades del O*NET Mini Interest Profiler (adaptación al español de Chile en validación). ${pl?"":esc(DESC_DIM[t[0]])}</p></div>
  ${zl.length?`<div class="rc"><h3>Lo que te atrae dentro de tus áreas</h3><p style="margin:0">${esc(zl.join(" · "))}</p></div>`:""}
 
- <h2 class="inf-h">2. Tu estilo para estudiar y trabajar</h2>
+ <details class="infd"><summary>Tu estilo para estudiar y trabajar</summary>
  <div class="rc">${["E","A","C","O"].filter(k=>sc[k]!=null).map(k=>`<div class="bfrow"><div class="irow"><span>${BF_TXT[k].n}</span>${barra((sc[k]-1)/4*100)}</div><p class="small" style="margin:2px 0 12px">${BF_TXT[k][banda(sc[k])]}</p></div>`).join("")}
- <p class="small muted" style="margin:0">Basado en 16 frases del Mini-IPIP (IPIP, dominio público; adaptación al español de Chile en validación). Describe tendencias, no capacidades, y no se usa para elegir carreras.</p></div>
-
- <h2 class="inf-h">3. Lo que más te importa</h2>
+ <p class="small muted" style="margin:0">Basado en 16 frases del Mini-IPIP (IPIP, dominio público; adaptación al español de Chile en validación). Describe tendencias según tus respuestas de hoy, no capacidades, y no se usa para elegir carreras.</p></div>
+ </details>
+ <details class="infd"><summary>Lo que más te importa</summary>
  <div class="rc">${val.map((v,i)=>`<div class="vrow"><span class="nb">${i+1}</span><span><b>${v[1]}:</b> ${v[2]}</span></div>`).join("")}
  ${val.length?`<p class="small" style="margin:10px 0 0">Cuando compares carreras, pregunta si en ese trabajo hay <b>${val[0][1].toLowerCase()}</b> y <b>${val[1][1].toLowerCase()}</b>. Los valores cambian con la experiencia: es tu foto de hoy.</p>`:""}</div>
-
- <h2 class="inf-h">4. Tu «para qué» y cómo vas decidiendo</h2>
+ </details>
+ <details class="infd"><summary>Tu «para qué» y cómo vas decidiendo</summary>
  <div class="rc"><p style="margin:0 0 8px">${SEN_FB[rango3(senM)]}</p><p style="margin:0 0 8px">${AUT_FB[rango3(autM)]}</p>${((T.aut||{}).AUT10||0)>=4?`<p style="margin:0 0 8px">${AUT_RUM}</p>`:""}
  <p class="small muted" style="margin:0">${PIE_NORTEA}</p></div>
-
- <h2 class="inf-h">5. Rutas para explorar</h2>
- <p class="small muted">${pl?"Salen de lo que marcaste dentro de cada área, no de un puntaje: úsalas para explorar.":T.paes==="no"?"Como no piensas rendir la PAES, priorizamos institutos profesionales y CFT, que en general no la exigen. Más abajo, dos opciones universitarias por si cambias de idea.":"Ordenadas por afinidad con tu radar de intereses. El % es afinidad, no probabilidad de éxito."}</p>
- ${principal.length?principal.map(rCard).join(""):`<div class="rc"><p style="margin:0">No marcaste sub-áreas, así que no te mostramos un listado: sería adivinar. Recorre el explorador de carreras por área.</p></div>`}
- ${otras.length?`<h3 style="margin-top:16px">${T.paes==="no"?"Si más adelante rindes la PAES":"Rutas más cortas (IP y CFT)"}</h3>${otras.map(c=>routeCard(c,{af:!pl,short:c.t!=="U",why:porQue(c,p)})).join("")}`:""}
-
- ${zoomR.length?`<h3 style="margin-top:16px">Porque marcaste ${esc(ZSUB[T.zoom[0]].lb.toLowerCase())}${T.zoom.length>1?" y más":""}</h3><p class="small muted">Salen de tus 25 rutas más cercanas según el radar y calzan con lo que marcaste. No cambian la lista de arriba.</p>${zoomR.map(rCard).join("")}`:""}
-
- ${facts.length?`<h2 class="inf-h">6. Sobre lo que te frena</h2>${facts.map(f=>`<div class="fact"><b class="t">${f[0]}</b>${f[1]}<div class="src">Fuente: ${f[2]}</div></div>`).join("")}`:""}
-
- <h2 class="inf-h">${facts.length?7:6}. Tu plan para las próximas 2 semanas</h2>
- <div class="rc"><ol class="tlist">${plan.map(x=>`<li>${x}</li>`).join("")}</ol>
- ${mision?`<a class="btn primary block noprint" href="https://wa.me/?text=${mision}" target="_blank" rel="noopener">Pedir la conversación por WhatsApp</a>`:""}</div>
+ </details>
+ ${facts.length?` <details class="infd"><summary>Sobre lo que te frena, y datos útiles</summary>
+${facts.map(f=>`<div class="fact"><b class="t">${f[0]}</b>${f[1]}<div class="src">Fuente: ${f[2]}</div></div>`).join("")}
+ </details>`:""}
  ${(refl.r1||refl.r2||refl.r3)?`<div class="rc"><h3>Tus palabras</h3>${["r1","r2","r3"].filter(k=>refl[k]).map(k=>`<p class="quote">"${esc(refl[k].slice(0,240))}"</p>`).join("")}<p class="small muted" style="margin:0">Léelas junto a tus rutas: a veces la mejor pista está aquí.</p></div>`:""}
-
+ <details class="infd"><summary>Cómo se hizo este informe</summary>
  <div class="rc"><h3>Lo que este informe es, y lo que no es</h3><p class="small" style="margin:0">Es una herramienta de <b>orientación exploratoria</b> para ayudarte a pensar, no un diagnóstico ni una prueba de capacidades. Los cuestionarios están en adaptación y validación para Chile, y la relación entre intereses y carreras es preliminar. Ninguna carrera queda descartada por este informe: si algo no te representa, confía en tu criterio y conversa con alguien de confianza.</p></div>
+ </details>
 
+ ${T.ayuda?`<p class="small muted noprint">Guarda tu código (<b>${esc(T.codigo||"")}</b>): es la única forma de pedir que borremos tus respuestas, porque no sabemos quién eres.</p>`:""}
  ${T.ayuda?`<p class="small muted noprint${T.enviado?"":" hidden"}" id="envOk">Gracias: tus respuestas, sin nombre y sin lo que escribiste, se enviaron para mejorar el test.</p>`:""}
  <div class="noprint inf-acc">
   <button class="btn gold block" id="btnPdf">Guardar como PDF</button>
-  <a class="btn ghost block" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">Compartir el resumen por WhatsApp</a>
+  <a class="btn ghost block" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">Invitar a alguien por WhatsApp</a>
   <a class="btn ghost block" href="../#explorar">Explorar las carreras en detalle</a>
   <button class="lnk" id="btnNuevo" style="margin-top:8px">Hacer el test de nuevo</button>
  </div>`;
- $("btnPdf").onclick=()=>window.print();
+ const inApp=/FBAN|FBAV|Instagram|FB_IAB/.test(navigator.userAgent||"");
+ if(inApp){$("btnPdf").outerHTML=`<p class="small" style="text-align:center;margin:0 0 6px">Para guardar tu informe en PDF, abre esta página en Chrome o Safari (menú ⋯ → «Abrir en el navegador»). Tus respuestas siguen guardadas.</p>`}else $("btnPdf").onclick=()=>{document.querySelectorAll("#informe details").forEach(d=>d.open=true);setTimeout(()=>window.print(),50)};
+ if($("btnZoom"))$("btnZoom").onclick=()=>{T.volverInf=true;show(4)};
+ llenarPuntajes();
  $("btnNuevo").onclick=()=>{if(!$("btnNuevo").dataset.ok){$("btnNuevo").dataset.ok=1;$("btnNuevo").textContent="Toca de nuevo para borrar tus respuestas y empezar de cero";return}try{localStorage.removeItem(KEY)}catch(e){}location.reload()}}
 
-const RENDER={2:runIP,3:renderRadar,4:renderZoomT,5:runBF,6:renderVal,7:runSen,8:runAut,9:renderDifs,11:renderInforme};
+/* ---- comparador de opciones (calce por dimensión, sin ganador) ---- */
+const PROGS={};
+/* Programas: se descargan todos los de la región del joven (sin enviar qué carreras está considerando) y se filtran aquí. */
+let PREG=null;
+async function progsRegion(){if(PREG)return PREG;
+ try{const rows=await sb(`programas?region=eq.${encodeURIComponent(T.region)}&select=generica,tipo,institucion,sede,region,paes_promedio,p_nem,p_ranking,p_lenguaje,p_m1,p_m2,p_historia,p_ciencias&limit=5000`);
+  PREG=rows.map(r=>({g:r.generica,t:r.tipo,i:tc(r.institucion),s:tc((r.sede||"").replace(/^SEDE\s*/i,"")),re:r.region,paes:r.paes_promedio!=null?+r.paes_promedio:null,p:[r.p_nem,r.p_ranking,r.p_lenguaje,r.p_m1,r.p_m2,r.p_historia,r.p_ciencias].some(x=>x>0)?[r.p_nem||0,r.p_ranking||0,r.p_lenguaje||0,r.p_m1||0,r.p_m2||0,r.p_historia||0,r.p_ciencias||0]:null}));return PREG}
+ catch(e){return null}}
+async function progsDe(c){const k=c.n+"|"+c.t;if(PROGS[k])return PROGS[k];
+ if(c.m){PROGS[k]=c.m.map(m=>({i:m.i,s:m.s,re:"Maule",paes:m.paes,p:m.p})).filter(m=>m.re===T.region);return PROGS[k]}
+ const R=await progsRegion();if(!R)return null;PROGS[k]=R.filter(m=>m.g===c.n&&m.t===c.t);return PROGS[k]}
+const DORD=p=>["R","I","A","S","E","C"].slice().sort((a,b)=>p[b]-p[a]);
+function corrCode(p,code){const D=["R","I","A","S","E","C"],w={R:0,I:0,A:0,S:0,E:0,C:0};[3,2,1].forEach((v,i)=>{if(code[i])w[code[i]]=v});
+ const mp=D.reduce((s,k)=>s+p[k],0)/6,mw=D.reduce((s,k)=>s+w[k],0)/6;let d=0,a=0,b=0;
+ D.forEach(k=>{d+=(p[k]-mp)*(w[k]-mw);a+=(p[k]-mp)**2;b+=(w[k]-mw)**2});return a?d/Math.sqrt(a*b):0}
+/* Calce por letras compartidas + correlación centrada (ORIENTA r1). Sin %, escala de un solo color, sin veredictos (ÉTICA r1). */
+function calce(p,code){
+ if(!code)return {b:"s",t:"Esta carrera aún no tiene perfil de intereses",x:""};
+ if(esPlano(p))return {b:"s",t:"Tu radar salió parejo: con eso no podemos distinguir entre carreras",x:"Lo que marcaste dentro de cada área y conversar con gente que estudia esto te va a dar más pistas."};
+ if(Math.max(...Object.values(p))<50)return {b:"s",t:"Tus intereses salieron bajos en general: este calce dice poco",x:"Probar actividades concretas te va a dar más pistas que este test."};
+ const o=DORD(p),t2=o.slice(0,2),t3=o.slice(0,3),r=corrCode(p,code),c1=code[0],c2=code[1]||"";
+ const x=`Esta carrera es sobre todo ${DSHORT[c1].toLowerCase()}${c2?" y "+DSHORT[c2].toLowerCase():""}; lo que más te atrae hoy es ${DSHORT[o[0]].toLowerCase()} y ${DSHORT[o[1]].toLowerCase()}.`;
+ if(t2.includes(c1)&&(!c2||t3.includes(c2))&&r>=.6)return {b:"a",t:"Muy cerca de lo que más te atrae hoy",x};
+ if(t3.includes(c1)||(t2.includes(c2)&&r>=.3))return {b:"m",t:"Comparte parte de lo que te atrae hoy",x};
+ return {b:"b",t:"Se acerca más a otras áreas que a las que más marcaste hoy",x}}
+const VAL_Q={VAL_LOG:"¿Ves el resultado de tu trabajo al final del día?",VAL_IND:"¿Cuánto decides tú cómo hacer tu trabajo?",VAL_REC:"¿Cómo se avanza o se asciende en esta área?",VAL_REL:"¿Trabajas en equipo? ¿Ayudas directamente a personas?",VAL_APO:"Cuando recién entras, ¿quién te enseña?",VAL_CON:"Mira abajo la empleabilidad y el ingreso, y pregunta qué tan estable es el trabajo."};
+function opcionParecida(p,cs,rutas){
+ const K=c=>c.n+"|"+c.t;const no=new Set([...T.op,...[...rutas.principal,...rutas.otras,...rutas.zoomR].map(K)]);
+ const ok=c=>c.c&&!no.has(K(c))&&(T.paes!=="no"||c.t!=="U");const ord={a:0,m:1,b:2,s:3};
+ const pal=n=>nrm(n).split(/\s+/).filter(w=>w.length>=5&&!["tecnico","tecnica","ingenieria","ingeniero","pedagogia","educacion","nivel","superior","licenciatura","administracion"].includes(w)).map(w=>w.slice(0,6));
+ for(const o of cs.filter(x=>x.c)){const zs=Object.keys(ZSUB).filter(id=>zCalza(o,[id]).length);const pw=pal(o.n);
+  const cand=CARRERAS.filter(c=>ok(c)&&c.t!==o.t&&(pal(c.n).some(w=>pw.includes(w))||(zs.length&&zCalza(c,zs).length)))
+   .map(c=>({...c,k:calce(p,c.c)})).filter(c=>c.k.b!=="b").sort((a,b)=>ord[a.k.b]-ord[b.k.b]||(b.emp??0)-(a.emp??0));
+  if(cand.length)return {c:cand[0],base:o}}
+ const r=esPlano(p)?null:ranking(p).find(ok);return r?{c:r,base:null}:null}
+function pensar(c,p,sc){const o=[];const val=T.val||[];
+ if(c.ret!=null&&c.ret<80)o.push(`${100-c.ret} de cada 100 estudiantes no siguen en su institución al segundo año. Pregunta por qué y qué apoyos da la institución.`);
+ if(val.slice(0,2).includes("VAL_CON")&&c.emp!=null&&c.emp<60)o.push(`Te importan la estabilidad y las condiciones, y su empleabilidad al primer año es ${c.emp}%: averigua cómo encuentran trabajo sus titulados.`);
+ if(T.paes==="no"&&c.t==="U")o.push("Las universidades piden PAES. Si no la vas a rendir, mira las rutas en institutos y CFT de tu informe.");
+ return o.slice(0,2)}
+function opcionesHTML(p,rutas){if(!(T.op||[]).length)return "";const sc=bfScores(T.bf||{});const val=(T.val||[]).map(id=>VALORES.find(v=>v[0]===id));
+ const cs=T.op.map(k=>CARRERAS.find(x=>x.n+"|"+x.t===k)).filter(Boolean);
+ const cards=cs.map((c,ix)=>{const k=calce(p,c.c);const pz=pensar(c,p,sc);
+  return `<div class="rc opcard"><div class="eyebrow">Opción ${ix+1} · ${TIPO[c.t]}</div><h3 style="margin:2px 0 10px">${esc(c.n)}</h3>
+  <div class="oprow"><span class="ok-${k.b}" aria-hidden="true">●</span><div><b>${k.t}</b>${k.x?`<div class="small muted">${k.x}</div>`:""}</div></div>
+  <div class="oprow"><span class="ok-s" aria-hidden="true">●</span><div><b>¿Cómo se compara tu puntaje?</b><div class="small" id="opPts${ix}">Calculando…</div></div></div>
+  <div class="oprow"><span class="ok-s" aria-hidden="true">●</span><div style="flex:1"><b>La realidad</b>
+   <div class="kv"><span>Con trabajo al año de titularse</span><b>${c.emp!=null?c.emp+"%":"sin datos aún"}</b></div>
+   <div class="kv"><span>Sueldo a los 4 años</span><b>${mill(c.ing)}</b></div>
+   <div class="kv"><span>Dura en la práctica</span><b>${c.dr!=null?(c.dr/2).toFixed(1).replace(".",",")+" años":"s/i"}</b></div>${c.df?`<div class="small muted" style="text-align:right">El plan de estudios dice ${(c.df/2).toFixed(1).replace(".",",")} años</div>`:""}
+   ${c.ret!=null?`<div class="kv"><span>Siguen en su institución en 2° año</span><b>${c.ret}%</b></div>`:""}
+   <div class="kv"><span>Arancel al año</span><b>${mill(c.ar)}</b></div>
+   <div class="small muted" style="margin-top:4px">Antes de becas o Gratuidad. Con Gratuidad (60% de hogares de menores ingresos) no pagas arancel si la institución está adscrita: revísalo en gratuidad.cl.</div></div></div>
+  ${pz.length?`<div class="oprow"><span class="ok-s" aria-hidden="true">●</span><div><b>Para pensar</b>${pz.map(x=>`<div class="small">${x}</div>`).join("")}</div></div>`:""}</div>`}).join("");
+ const op=opcionParecida(p,cs,rutas||{principal:[],otras:[],zoomR:[]});
+ return `<h2 class="inf-h">Tus opciones, una al lado de la otra</h2>
+ <p class="small muted">No hay ganador: cada opción tiene cosas a favor y en contra, y el calce con tus intereses es solo una de ellas. Es tu foto de hoy: los intereses cambian con la experiencia, y muchas personas se sienten bien en carreras que no salen primero en un test. Los perfiles de las carreras son preliminares.</p>${val.length?`<div class="rc goldc"><p style="margin:0 0 4px"><b>En cada opción, pregunta si da lo que más te importa:</b></p>${val.slice(0,2).map(v=>`<p class="small" style="margin:0">· <b>${v[1]}:</b> ${VAL_Q[v[0]]||""}</p>`).join("")}</div>`:""}<p class="small muted">Ninguna carrera es de hombres o de mujeres, ni para un tipo de colegio. Si una opción no sale arriba, no significa que no puedas o no debas estudiarla.</p>${cards}
+ ${op?`<div class="rc"><h3>${op.base?`Parecida a ${esc(op.base.n)}, en ${TIPO[op.c.t]}`:"Otra opción que calza con lo que te atrae hoy y que no estaba en tu lista"}</h3>${routeCard(op.c,{why:porQue({...op.c,zc:zCalza(op.c,T.zoom||[])},p)})}</div>`:""}
+ <div class="rc dark"><p style="margin:0">Mirando todo esto, ¿cuál de tus opciones te acerca más a lo que buscas? ¿Y qué te falta averiguar para decidir? Llévate esas dos preguntas a tu próxima conversación.</p></div>`}
+function faltan(pond){const s=T.sim||{};const ok=k=>{const x=+s[k];return x>=100&&x<=1000};const f=[];if(!ok("nem"))f.push("NEM");if(!ok("len"))f.push("Competencia Lectora");if(!ok("m1"))f.push("Matemática 1");
+ if(pond){if(pond[4]&&!ok("m2"))f.push("Matemática 2");const h=pond[5],c=pond[6];if((h||c)&&!((h&&ok("his"))||(c&&ok("cie"))))f.push(h&&c?"Historia o Ciencias":h?"Historia":"Ciencias")}
+ return f.length?f.join(", "):"revisar que tus puntajes estén entre 100 y 1.000"}
+async function llenarPuntajes(){const cs=(T.op||[]).map(k=>CARRERAS.find(x=>x.n+"|"+x.t===k)).filter(Boolean);
+ for(let ix=0;ix<cs.length;ix++){const c=cs[ix];const el=$("opPts"+ix);if(!el)continue;const L=await progsDe(c);if(!$("opPts"+ix))return;
+  if(!L){el.textContent="No pudimos cargar los programas (sin conexión). Revísalo en el explorador de carreras.";continue}
+  const dondeTxt=c.m&&!PREG?`en ${T.region} (datos guardados en la página)`:`en ${T.region}`;
+  if(!L.length){el.textContent=`No encontramos programas de esta carrera ${dondeTxt}. Revisa otras regiones en el explorador de carreras.`;continue}
+  const nP=`${L.length} ${L.length===1?"programa":"programas"} ${dondeTxt}.`;
+  if(c.t!=="U"){el.textContent=`${nP} La mayoría de los institutos y CFT admite con licencia de enseñanza media; algunas carreras piden PAES: revisa cada institución.`;continue}
+  const conP=L.filter(m=>m.paes);
+  if(!conP.length){el.textContent=`${nP} Sin puntaje promedio de ingreso informado.`;continue}
+  const ps=conP.map(m=>Math.round(m.paes));const min=Math.min(...ps),max=Math.max(...ps);
+  const calc=conP.map(m=>({m,v:m.p?ponderado(m.p,T.sim||{}):null})).filter(x=>x.v!=null);const sinC=conP.length-calc.length;const rkN=calc.length&&!(+(T.sim||{}).rank>=100)?" Usamos tu NEM como ranking (tu ranking nunca es menor).":"";
+  if(!calc.length){el.innerHTML=`${nP} Quienes entraron en 2025 tenían en promedio entre <b>${min}</b> y <b>${max}</b> puntos.${Object.values(T.sim||{}).some(v=>+v>0)?` Para calcular el tuyo te falta: ${faltan(conP.find(m=>m.p)?.p)}.`:" Si quieres, ingresa tus puntajes en el paso de opciones para compararlo."}`;continue}
+  const sobre=calc.filter(x=>x.v>=Math.round(x.m.paes));const best=calc.slice().sort((a,b)=>(b.v-Math.round(b.m.paes))-(a.v-Math.round(a.m.paes)))[0];const d=best.v-Math.round(best.m.paes);
+  el.innerHTML=`Con tus puntajes estarías sobre el promedio de ingreso 2025 en <b>${sobre.length} de ${calc.length}</b> programas ${dondeTxt}${sinC?` (en ${sinC} no pudimos calcular: falta Matemática 2 o la electiva)`:""}. ${d>=0?`En ${esc(best.m.i)} quedarías ${d} puntos sobre ese promedio.`:`El más accesible para ti es ${esc(best.m.i)}: el promedio de quienes entraron en 2025 fue ${-d} ${-d===1?"punto":"puntos"} sobre tu cálculo. Muchas personas entran con menos que el promedio, y hay otras vías: PACE, cupos de equidad, propedéuticos y rutas por IP o CFT con continuidad de estudios.`} <span class="muted">${rkN} El promedio de ingreso no es el puntaje de corte. Si usaste un ensayo, tómalo como referencia: tu puntaje real llega el 4 de enero.</span>`}}
+const RENDER={2:runIP,3:renderRadar,4:renderZoomT,5:runBF,6:renderVal,7:runSen,8:runAut,9:renderDifs,10:renderOp,12:renderInforme};
 
 /* ---- arranque y reanudación ---- */
 (function init(){const prev=tLoad();
  if(prev&&prev.step>0){Object.assign(T,prev);S.acts=prev.ip||{};NE=new Set(prev.ne||[]);
-  ["clar","idExp","idCom"].forEach(k=>{if(T[k]!=null){$(k).value=T[k];$(SL[k]).textContent=T[k]}});$("t1b").disabled=["clar","idExp","idCom"].some(k=>T[k]==null);
+  ["clar","idExp","idCom"].forEach(k=>{if(T[k]!=null){$(k).value=T[k];$(SL[k]).textContent=T[k]}});
   ["r1","r2","r3"].forEach(k=>{if(T.refl&&T.refl[k])$(k).value=T.refl[k]});
-  if(prev.step>=11){show(11)}else{
-   $("resumeBox").innerHTML=`<div class="rc goldc"><h3>Tienes un test a medio camino</h3><p>Vas en el paso ${prev.step} de ${PASOS-1}.</p><button class="btn primary block" id="seguir">Seguir donde quedé</button><button class="lnk" id="borrar" style="margin-top:8px">Empezar de cero</button></div>`;
-   $("seguir").onclick=()=>show(prev.step);$("borrar").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
-   if(T.nivel)$("nivel").value=T.nivel;if(T.region)$("region").value=T.region;if(T.edad)$("edad").value=T.edad;$("ayudar").checked=!!T.ayuda;chk0();document.querySelector('.tstep[data-t="0"]').classList.add("on")}}
+  if(prev.step>=12){show(12)}else{
+   $("resumeBox").innerHTML=`<div class="rc goldc"><h3>Tienes un test a medio camino</h3><p>Vas en la parte ${PARTE[prev.step]} de 7.</p><button class="btn primary block" id="seguir">Seguir donde quedé</button><button class="lnk" id="borrar" style="margin-top:8px">Empezar de cero</button></div>`;
+   $("seguir").onclick=()=>{T.edad=$("edad").value||T.edad;T.nivel=$("nivel").value||T.nivel;T.region=$("region").value||T.region;T.ayuda=puedeAyudar()&&$("ayudar").checked;tSave();show(prev.step)};$("borrar").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+   if(T.nivel)$("nivel").value=T.nivel;if(T.region)$("region").value=T.region;if(T.edad)$("edad").value=T.edad;$("ayudar").checked=!!T.ayuda;chk0();$("form0").classList.remove("hidden");$("t0a").classList.add("hidden");document.querySelector('.tstep[data-t="0"]').classList.add("on")}}
  else show(0);
  cargarCatalogo()})();
-function route(){if(T.step===11)renderInforme()}
+function route(){if(T.step===12)renderInforme()}
 
 </script>
 </body>

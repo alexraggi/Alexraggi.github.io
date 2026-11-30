@@ -428,7 +428,7 @@ details.infd{background:var(--card);border:1px solid var(--line);border-radius:v
     <div id="opSug" class="opsug"></div>
     <div id="opSel" class="opsel"></div>
     <details id="opPts" class="oppts"><summary>¿Cómo se compara tu puntaje? Ingresa tus puntajes (opcional)</summary>
-      <p class="hint">Usa puntajes de 100 a 1.000 (NEM y Ranking ya convertidos a puntaje). El NEM está en tu certificado de notas o en demre.cl; si no lo sabes, déjalo vacío. Si no tienes ranking, usamos tu NEM. Si usas un ensayo, el resultado es solo una referencia.</p>
+      <p class="hint">Con Competencia Lectora y Matemática 1 (de 100 a 1.000) basta para comparar. Si usas un ensayo, el resultado es solo una referencia. NEM y Ranking son opcionales.</p>
       <div class="sim" id="opSim"></div>
     </details>
     <div class="nav"><button class="btn ghost" data-tback>Atrás</button><button class="btn primary" id="t10b">Seguir</button></div>
@@ -913,10 +913,10 @@ async function llenarPuntajes(){const cs=(T.op||[]).map(k=>CARRERAS.find(x=>x.n+
   const conP=L.filter(m=>m.paes);
   if(!conP.length){el.textContent=`${nP} Sin puntaje promedio de ingreso informado.`;continue}
   const ps=conP.map(m=>Math.round(m.paes));const min=Math.min(...ps),max=Math.max(...ps);
-  const calc=conP.map(m=>({m,v:m.p?ponderado(m.p,T.sim||{}):null})).filter(x=>x.v!=null);const sinC=conP.length-calc.length;const rkN=calc.length&&!(+(T.sim||{}).rank>=100)?" Usamos tu NEM como ranking (tu ranking nunca es menor).":"";
-  if(!calc.length){el.innerHTML=`${nP} Quienes entraron en 2025 tenían en promedio entre <b>${min}</b> y <b>${max}</b> puntos.${Object.values(T.sim||{}).some(v=>+v>0)?` Para calcular el tuyo te falta: ${faltan(conP.find(m=>m.p)?.p)}.`:" Si quieres, ingresa tus puntajes en el paso de opciones para compararlo."}`;continue}
-  const sobre=calc.filter(x=>x.v>=Math.round(x.m.paes));const best=calc.slice().sort((a,b)=>(b.v-Math.round(b.m.paes))-(a.v-Math.round(a.m.paes)))[0];const d=best.v-Math.round(best.m.paes);
-  el.innerHTML=`Con tus puntajes estarías sobre el promedio de ingreso 2025 en <b>${sobre.length} de ${calc.length}</b> programas ${dondeTxt}${sinC?` (en ${sinC} no pudimos calcular: falta Matemática 2 o la electiva)`:""}. ${d>=0?`En ${esc(best.m.i)} quedarías ${d} puntos sobre ese promedio.`:`El más accesible para ti es ${esc(best.m.i)}: el promedio de quienes entraron en 2025 fue ${-d} ${-d===1?"punto":"puntos"} sobre tu cálculo. Muchas personas entran con menos que el promedio, y hay otras vías: PACE, cupos de equidad, propedéuticos y rutas por IP o CFT con continuidad de estudios.`} <span class="muted">${rkN} El promedio de ingreso no es el puntaje de corte. Si usaste un ensayo, tómalo como referencia: tu puntaje real llega el 4 de enero.</span>`}}
+  const S=T.sim||{};const okv=k=>{const x=+S[k];return x>=100&&x<=1000?x:0};const prom=okv("len")&&okv("m1")?Math.round((okv("len")+okv("m1"))/2):null;
+  if(prom==null){el.innerHTML=`${nP} Quienes entraron en 2025 tenían en promedio entre <b>${min}</b> y <b>${max}</b> puntos (promedio de Competencia Lectora y Matemática 1).${(okv("len")||okv("m1"))?" Para comparar el tuyo, ingresa Competencia Lectora y Matemática 1.":" Si quieres, ingresa tus puntajes en el paso de opciones para compararlo."}`;continue}
+  const sobre=conP.filter(m=>prom>=Math.round(m.paes));const best=conP.slice().sort((a,b)=>Math.abs(prom-a.paes)-Math.abs(prom-b.paes))[0];const d=prom-Math.round(best.paes);
+  el.innerHTML=`Tu promedio de Competencia Lectora y Matemática 1 es <b>${prom}</b>. Está sobre el promedio de quienes entraron en 2025 en <b>${sobre.length} de ${conP.length}</b> programas ${dondeTxt}. ${sobre.length?"":`El más cercano es ${esc(best.i)}: el promedio de quienes entraron fue ${-d} ${-d===1?"punto":"puntos"} más. Muchas personas entran con menos que el promedio, y hay otras vías: PACE, cupos de equidad, propedéuticos y rutas por IP o CFT con continuidad de estudios. `}<span class="muted">Para postular se usa el puntaje ponderado de cada carrera (con NEM y Ranking), y el puntaje de corte cambia cada año: esto es solo una referencia. Si usaste un ensayo, tu puntaje real llega el 4 de enero.</span>`}}
 const RENDER={2:runIP,3:renderRadar,4:renderZoomT,5:runBF,6:renderVal,7:runSen,8:runAut,9:renderDifs,10:renderOp,12:renderInforme};
 
 /* ---- arranque y reanudación ---- */

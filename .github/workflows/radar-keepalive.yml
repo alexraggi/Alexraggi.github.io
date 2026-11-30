@@ -16,3 +16,8 @@ jobs:
             -H "apikey: sb_publishable_SsVm__pDUG6PfxW-k0yzYQ_OBT1sqFW")
           echo "HTTP $code"; head -c 200 /tmp/r.json; echo
           test "$code" = "200"
+      - name: Revisar que el test público responde
+        run: |
+          code=$(curl -s -o /tmp/t.html -w "%{http_code}" "https://alexraggi.github.io/radar-vocacional/test/")
+          echo "Test HTTP $code"; grep -o "<title>[^<]*</title>" /tmp/t.html; grep -c "Lado B\|LADOB" /tmp/t.html
+          test "$code" = "200"

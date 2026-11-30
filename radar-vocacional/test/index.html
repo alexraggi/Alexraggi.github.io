@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Radar Vocacional</title>
+<meta name="description" content="Test Radar Vocacional, sesión única: intereses, estilo, valores y carreras de todo Chile con datos oficiales. Orientación vocacional para estudiantes de 3° y 4° medio y sus familias, con datos oficiales de Chile. Un proyecto de Armonía & Bienestar Global SpA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B3A5C;--navy2:#24507d;--gold:#C9A84C;--goldsoft:#f3e9cc;--bg:#F7F4ED;--card:#fff;--ink:#18222f;--muted:#5d6876;--line:#e4ded0;--ok:#2f6b4f;--okbg:#dcebe2;--alert:#9b2c2c;--r:18px}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;color:var(--navy);line-height:1.12;margin:0 0 .4em;font-weight:600}
+h1{font-size:clamp(2.1rem,6.5vw,3.4rem);letter-spacing:-.01em}h2{font-size:clamp(1.45rem,4.2vw,2rem)}h3{font-size:1.15rem}
+p{margin:0 0 .8em}a{color:var(--navy2)}
+.wrap{max-width:1000px;margin:0 auto;padding-left:18px;padding-right:18px}
+.narrow{max-width:640px;margin:0 auto;padding-left:18px;padding-right:18px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(247,244,237,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}
+.brand b{font-family:"Fraunces",serif;font-size:1.15rem;font-weight:600;display:block}
+.brand small{display:block;font-size:.66rem;color:var(--muted);margin-top:-2px}
+.topnav{display:flex;gap:6px}
+.topnav a{font-size:.82rem;font-weight:600;text-decoration:none;color:var(--navy);padding:7px 11px;border-radius:999px;border:1.5px solid transparent}
+.topnav a.on{border-color:var(--navy)}
+@media(max-width:520px){.topnav a.hide-s{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 22px;font:700 1rem "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:none;transition:transform .12s,background .2s}
+.btn:active{transform:scale(.98)}.btn.primary{background:var(--navy);color:#fff}.btn.primary:hover{background:var(--navy2)}
+.btn.gold{background:var(--gold);color:#1d1606}.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.block{width:100%}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.eyebrow{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:#9a7a26;font-weight:800;margin-bottom:10px}
+.muted{color:var(--muted)}.small{font-size:.86rem}.hidden{display:none!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.view{padding-bottom:40px}
+/* hero */
+.hero{padding:48px 0 28px}
+.hero .lead{font-size:1.14rem;color:var(--muted);max-width:580px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0 8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat .v{font-family:"Fraunces",serif;font-size:2rem;color:var(--navy);line-height:1}
+.stat .l{font-size:.84rem;color:var(--muted);margin-top:6px}
+.stat .s{font-size:.7rem;color:#9aa3ad;margin-top:6px}
+@media(max-width:700px){.stats{grid-template-columns:1fr}}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid4{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+.week .n{font-family:"Fraunces",serif;font-size:2rem;color:var(--gold);line-height:1}.week .t{font-weight:700;color:var(--navy);margin:6px 0 4px}.week .d{font-size:.9rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--goldsoft);color:#7a5d12;margin-top:8px}.pill.on{background:var(--okbg);color:var(--ok)}
+section.block{padding:26px 0}
+.welcome{background:var(--navy);color:#fff;border-radius:var(--r);padding:18px 20px;margin-top:22px}.welcome h3{color:#fff}
+.welcome q{font-family:"Fraunces",serif;font-style:italic}
+/* nitidez */
+.nit{display:flex;align-items:center;gap:10px;margin:14px 0 18px}
+.nit .bar{flex:1;height:8px;background:#e9e3d4;border-radius:99px;overflow:hidden}
+.nit .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#b8902c);width:0;transition:width .5s ease}
+.nit span{font-size:.78rem;font-weight:800;color:#7a5d12;white-space:nowrap}
+/* radar rápido */
+.swipe{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 22px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.swipe .k{font-size:.78rem;color:var(--muted);font-weight:700}
+.swipe .a{font-family:"Fraunces",serif;font-size:1.45rem;color:var(--navy);line-height:1.25;margin:10px 0 18px}
+.tri3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bq{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 18px;animation:pop .3s ease}
+.bq .k{font-size:.78rem;color:var(--muted);font-weight:700}
+.bq .it{font-family:"Fraunces",serif;font-size:1.3rem;color:var(--navy);line-height:1.28;margin:8px 0 16px}
+.bopts{display:grid;gap:8px}
+.bopts button{display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;font:600 .95rem "Plus Jakarta Sans",sans-serif;color:var(--ink);cursor:pointer}
+.bopts button:hover,.bopts button.sel{border-color:var(--navy);background:#eef3f8}
+.bopts button .ic{font-size:1.35rem;line-height:1}
+.bopts button .lv{display:inline-flex;gap:2px}.bopts button .lv i{width:7px;height:16px;border-radius:2px;background:#e4ded0}.bopts button .lv i.on{background:var(--navy)}
+.bopts button.pnr{border-style:dashed;color:var(--muted);font-weight:500}
+.bfoot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.lnk{background:none;border:0;padding:4px 0;font:600 .82rem "Plus Jakarta Sans",sans-serif;color:var(--muted);cursor:pointer;text-decoration:underline}
+.nemsg{margin-top:10px;background:var(--goldsoft);border-radius:12px;padding:10px 12px;font-size:.88rem}
+.pausa{text-align:center}.pausa svg{width:170px;height:170px}
+.vord{display:grid;gap:8px;margin:12px 0}
+.vord button{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;font:500 .93rem "Plus Jakarta Sans",sans-serif;color:var(--ink);cursor:pointer}
+.vord button .nb{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.82rem;color:var(--muted)}
+.vord button.on{border-color:var(--navy);background:#eef3f8}.vord button.on .nb{background:var(--navy);border-color:var(--navy);color:#fff}
+.enprueba{font-size:.74rem;color:var(--muted);margin-top:6px}
+.tri3 button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 6px;font:700 .86rem "Plus Jakarta Sans",sans-serif;color:var(--ink);cursor:pointer}
+.tri3 button span{display:block;font-size:1.5rem;margin-bottom:2px}
+.tri3 button:hover{border-color:var(--navy)}
+.live{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;margin-top:16px}
+.live svg{width:120px;height:120px}
+.live p{margin:0;font-size:.88rem;color:var(--muted)}
+/* resultados */
+.rc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:14px}
+.rc.dark{background:var(--navy);color:#e9eef4;border:0}.rc.dark h3{color:#fff}.rc.dark .eyebrow{color:#e2c879}
+.rc.goldc{background:var(--goldsoft);border-color:#e8d9a8}
+.radar svg{width:100%;max-width:330px;display:block;margin:0 auto}
+.fact{border-left:4px solid var(--gold);background:#fffaf0;border-radius:0 14px 14px 0;padding:14px 16px;margin:14px 0}
+.fact b.t{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#9a7a26;margin-bottom:4px}
+.fact .src{display:block;font-size:.72rem;color:#9aa3ad;margin-top:6px}
+.route{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit}
+.route:hover{border-color:var(--navy)}
+.route .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.route .nm{font-weight:700;color:var(--navy);line-height:1.3}
+.route .af{font-family:"Fraunces",serif;font-size:1.3rem;color:var(--gold);white-space:nowrap}
+.route .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:.82rem;color:var(--muted)}
+.route .meta b{color:var(--ink)}
+.badge{display:inline-block;font-size:.66rem;font-weight:800;padding:2px 7px;border-radius:6px;letter-spacing:.04em;vertical-align:middle;margin-left:6px}
+.b-U{background:#e6edf5;color:var(--navy)}.b-IP{background:#efe6f5;color:#5b3c7a}.b-CFT{background:#e3f0ea;color:var(--ok)}
+.b-short{background:var(--goldsoft);color:#7a5d12}
+.quote{font-family:"Fraunces",serif;font-style:italic;color:var(--navy);border-left:3px solid var(--gold);padding-left:12px;margin:10px 0}
+.support{background:#fbf1f0;border:1px solid #efcfcb;border-radius:var(--r);padding:16px 18px;margin-bottom:14px}.support h3{color:var(--alert)}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:1.25rem;letter-spacing:.2em;background:#fff;color:var(--navy);padding:5px 11px;border-radius:10px;display:inline-block}
+/* formularios */
+.q{font-family:"Fraunces",serif;font-size:1.32rem;color:var(--navy);margin:0 0 6px;line-height:1.25}
+.hint{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+.opts{display:grid;gap:10px;margin:12px 0 20px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;font:500 .98rem "Plus Jakarta Sans",sans-serif;color:var(--ink)}
+.opt.sel{border-color:var(--navy);background:#eef3f8}.opt .e{font-size:1.25rem;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font:500 .92rem "Plus Jakarta Sans",sans-serif;cursor:pointer;color:var(--ink)}
+.chip.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.zoom .zbtns{display:flex;gap:8px}.zoom .zbtns .btn{flex:1;padding-left:8px;padding-right:8px;white-space:nowrap;font-size:.92rem}.zoom .zbtns .btn.on{border-color:var(--navy);background:#eef2f7}
+.zgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.zgrid .chip{min-height:48px}
+.zchips{display:flex;flex-wrap:wrap;gap:8px}.chip.zc{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-radius:14px;padding:8px 12px;max-width:100%}.chip.zc small{font-size:.74rem;font-weight:400;color:var(--muted)}.chip.zc.sel small{color:#d7e0ea}.chip.zno{opacity:.85;border-style:dashed}
+.zfb{min-height:1.2em;margin:6px 0 10px;color:#7a5d12;font-weight:600}.zlisto{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.route .why{font-size:.8rem;color:#7a5d12;font-weight:700;margin:4px 0 2px}
+textarea,input[type=text],input[type=number],select,input[type=search]{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font:400 1rem "Plus Jakarta Sans",sans-serif;background:#fff;color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+label.field{display:block;font-weight:600;margin:14px 0 6px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:.95rem}.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--navy)}
+.slider{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 10px;margin:12px 0 20px}
+input[type=range]{width:100%;accent-color:var(--navy)}
+.sl{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+.sv{font-family:"Fraunces",serif;font-size:2.1rem;color:var(--navy);text-align:center;line-height:1}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:8px}
+.step{display:none;animation:pop .3s ease}.step.on{display:block}
+/* explorador */
+.filters{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin:14px 0 16px}
+@media(max-width:600px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
+/* hoja de detalle */
+.sheet-bg{position:fixed;inset:0;background:rgba(15,25,40,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:680px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px 30px;animation:up .28s ease}
+@media(min-width:760px){.sheet-bg{align-items:center}.sheet{border-radius:22px}}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.kv div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kv .v{font-weight:800;color:var(--navy);font-size:1.05rem}.kv .l{font-size:.74rem;color:var(--muted)}
+.inst{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.inst .h{display:flex;justify-content:space-between;gap:8px;font-weight:700;color:var(--navy)}
+.inst .d{font-size:.82rem;color:var(--muted);margin-top:4px}
+.sim{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sim label{font-size:.74rem;color:var(--muted);font-weight:700}
+.sim input{padding:9px 10px;border-radius:10px}
+.pond{font-size:.8rem;margin-top:6px;padding:8px 10px;border-radius:10px;background:#f2efe6}
+.pond.ok{background:var(--okbg);color:var(--ok)}.pond.no{background:#fbf1f0;color:var(--alert)}
+.x{float:right;background:none;border:0;font-size:1.6rem;line-height:1;color:var(--muted);cursor:pointer}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:20px;font-size:.82rem;color:var(--muted)}
+.read{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:12px}.read ul{margin:.3em 0 .2em 1.1em;padding:0}
+/* ===== mvp-6: accesibilidad, táctil y componentes de Semanas 3-4 ===== */
+html{overflow-x:hidden}body{overflow-x:hidden}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{min-height:48px;text-align:center;line-height:1.25}
+.btn.gold:hover{background:#d4b45c}.btn.ghost:hover{background:#eef3f8}
+.lnk{min-height:44px;display:inline-flex;align-items:center}
+.chip{min-height:44px}.topnav a{min-height:44px;display:inline-flex;align-items:center}
+.bopts button,.opt,.tri3 button,.vord button{min-height:48px}
+.check{min-height:44px}.check input{flex:0 0 20px}
+.nav{flex-wrap:wrap;align-items:center;margin-top:18px}.nav .btn{flex:1 1 auto;min-width:120px}.nav .btn.ghost{flex:0 1 auto}
+input[type=date]{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;font:400 1rem "Plus Jakarta Sans",sans-serif;background:#fff;color:var(--ink);min-height:48px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.whead{margin:6px 0 16px}.whead h2{margin-bottom:.35em}.lead2{font-size:1.04rem;color:var(--muted);margin:0}
+.wtop{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;margin-bottom:2px;flex-wrap:wrap}.wtop .eyebrow{white-space:nowrap}
+.wtop .eyebrow{margin:0}.wtop .part{font-size:.76rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.pasos{list-style:none;counter-reset:p;padding:0;margin:4px 0 22px;display:grid;gap:8px}
+.pasos li{counter-increment:p;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600;color:var(--navy)}
+.pasos li::before{content:counter(p);flex:0 0 28px;height:28px;border-radius:50%;background:var(--goldsoft);color:#7a5d12;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.pasos li .t{margin-left:auto;font-size:.8rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.fl{display:block;font-weight:700;color:var(--ink);margin:18px 0 8px;font-size:.98rem}
+.fl .op{font-weight:500;color:var(--muted);font-size:.85rem}
+.chips.tight{margin:6px 0 4px}
+.opts.tight{margin:6px 0 4px;gap:8px}.opts.tight .opt{padding:11px 14px}
+.cnt{font-size:.74rem;color:var(--muted);text-align:right;margin-top:4px}
+/* ruta */
+.ruta{padding:18px 18px 16px}
+.ruta ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:0;margin:8px 0 14px;position:relative}
+.ruta ol::before{content:"";position:absolute;left:12.5%;right:12.5%;top:17px;height:2px;background:var(--line);z-index:0}
+.ruta li{text-align:center;font-size:.74rem;color:var(--muted);position:relative;z-index:1;line-height:1.25}
+.ruta li b{display:block;color:var(--ink);font-size:.78rem;margin-top:2px}
+.ruta .dot{width:36px;height:36px;border-radius:50%;margin:0 auto 4px;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;color:#9aa3ad;font-size:.9rem}
+.ruta li.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.ruta li.now .dot{background:var(--gold);border-color:var(--gold);color:#1d1606;box-shadow:0 0 0 4px var(--goldsoft)}
+.ruta li.now b{color:var(--navy)}
+.ruta .rsum{font-size:.84rem;color:var(--muted);margin:0 0 12px;text-align:center}
+/* tarjetas de datos */
+.tgrid{display:grid;gap:10px;margin:12px 0}
+@media(min-width:620px){.tgrid{grid-template-columns:1fr 1fr}}
+.tcard{border-radius:16px;padding:16px;text-align:left;font:inherit}
+.tcard.back{background:var(--navy);color:#fff;border:0;cursor:pointer;min-height:88px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.tcard.back b{font-family:"Fraunces",serif;font-weight:600;font-size:1.08rem;line-height:1.25}
+.tcard.back span{font-size:.78rem;color:#e2c879;font-weight:700}
+.tcard.back[disabled]{opacity:.45;cursor:not-allowed}
+.tcard.open{background:#fffaf0;border:1px solid #ecdcae;border-left:4px solid var(--gold)}
+.tcard.open b.h{display:block;font-family:"Fraunces",serif;color:var(--navy);font-size:1.08rem;font-weight:600;margin-bottom:6px;line-height:1.25}
+.tcard.open p{margin:0;font-size:.93rem}.tcard.open .src{display:block;font-size:.72rem;color:#9aa3ad;margin-top:8px}
+details.disc{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:12px 0}
+details.disc>summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;color:var(--navy);min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+details.disc>summary::-webkit-details-marker{display:none}
+details.disc>summary::after{content:"+";font-size:1.4rem;color:var(--gold);line-height:1}
+details.disc[open]>summary::after{content:"–"}
+details.disc>.in{padding:0 18px 16px}
+/* contrastar */
+.pick{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;font:600 .94rem "Plus Jakarta Sans",sans-serif;color:var(--ink);cursor:pointer;min-height:48px;margin-bottom:8px}
+.pick:hover{border-color:var(--navy)}.pick.sel{border-color:var(--navy);background:#eef3f8}
+.pick .ck{flex:0 0 24px;height:24px;border-radius:7px;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#fff}
+.pick.sel .ck{background:var(--navy);border-color:var(--navy)}
+.pick[disabled]{opacity:.5;cursor:not-allowed}
+.grp{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#9a7a26;margin:18px 0 8px}
+.selbar{position:sticky;top:60px;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:6px}
+.selbar .chips{margin:6px 0 0}
+.ocard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:0 1px 0 rgba(27,58,92,.04)}
+.ocard>header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:4px}
+.ocard>header h3{margin:0;font-size:1.15rem}
+.ocard .num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.kv .nt{grid-column:1/-1;background:transparent;border:0;padding:0 2px;font-size:.78rem;color:var(--muted)}
+.cmpw{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:6px 12px 10px;margin:12px 0 16px}
+table.cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.88rem}
+table.cmp th{font-family:"Fraunces",serif;font-weight:600;color:var(--navy);text-align:left;padding:10px 6px 8px;vertical-align:bottom;font-size:.92rem;line-height:1.2;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+table.cmp td{padding:2px 6px 10px;vertical-align:top;overflow-wrap:break-word;hyphens:auto;border-bottom:1px solid #f0ebdf}
+table.cmp tr.lb td{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--muted);padding:10px 6px 2px;border:0}
+table.cmp td.v{font-weight:800;color:var(--navy)}
+table.cmp td.tx{font-size:.84rem;color:var(--ink)}
+/* antes / después */
+.ad{display:grid;gap:12px;margin:10px 0 4px}
+.ad .row{display:grid;grid-template-columns:84px 1fr 44px;gap:10px;align-items:center;font-size:.86rem}
+.ad .row .b{height:14px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+.ad .row .b i{display:block;height:100%;border-radius:99px;background:#9fb3c8}
+.ad .row.hoy .b i{background:linear-gradient(90deg,var(--gold),#e2c879)}
+.ad .row .n{font-family:"Fraunces",serif;font-size:1.15rem;text-align:right;color:#fff}
+.big2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.big2 .v{font-family:"Fraunces",serif;font-size:2.2rem;color:var(--navy);line-height:1}
+/* plan */
+.plan{background:var(--navy);color:#e9eef4;border-radius:var(--r);padding:20px;margin:14px 0}
+.plan h3{color:#fff}.plan .eyebrow{color:#e2c879}
+.plan ol{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.plan li{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start}
+.plan li label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;width:100%;min-height:44px}
+.plan li input{width:22px;height:22px;flex:0 0 22px;accent-color:var(--gold);margin-top:1px}
+.plan li.ok .tx{text-decoration:line-through;opacity:.7}
+.plan .f{font-size:.78rem;color:#c9d4e0;display:block}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.pcard .h{font-weight:800;color:var(--navy);margin-bottom:4px}
+.pcard .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:400px){.pcard .two{grid-template-columns:1fr}}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#ece6d6;border-radius:999px;padding:5px;margin:14px 0 18px}
+.tabs button{border:0;background:transparent;border-radius:999px;min-height:44px;font:700 .84rem "Plus Jakarta Sans",sans-serif;color:var(--navy);cursor:pointer;padding:6px 4px}
+.tabs button[aria-selected=true]{background:#fff;box-shadow:0 1px 3px rgba(27,58,92,.18)}
+.tabs button .ok{color:var(--ok)}
+.empty{text-align:center;padding:22px 16px;border:1.5px dashed var(--line);border-radius:var(--r);color:var(--muted);font-size:.92rem;background:rgba(255,255,255,.5)}
+.wkbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.week .pill.lock{background:#eee9dc;color:var(--muted)}
+.esp{text-align:center;padding:10px 0}.esp svg{width:120px;height:120px;margin:0 auto 6px;display:block}
+.esp .fecha{display:inline-block;background:var(--goldsoft);color:#7a5d12;font-weight:800;border-radius:999px;padding:6px 14px;margin:4px 0 14px}
+.tstep{display:none;animation:pop .3s ease}.tstep.on{display:block}
+.tlist{margin:0 0 10px 1.1em;padding:0}.tlist li{margin:4px 0}
+.tprog{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:4px}
+.irow{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;gap:10px;align-items:center;margin:6px 0;font-size:.92rem}
+.irow b{min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.ibar{display:block;height:9px;background:#ece6d8;border-radius:99px;overflow:hidden}.ibar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#b8902c)}
+.bfrow .irow{grid-template-columns:minmax(0,1.3fr) 1fr}
+.vrow{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.vrow .nb{flex:0 0 26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.82rem}
+.inf-h{font-size:1.35rem;margin:26px 0 10px}
+.inf-acc{display:grid;gap:10px;margin-top:20px}
+@media print{header.top,footer,.tprog,.noprint{display:none!important}body{background:#fff}.rc,.route,.fact{break-inside:avoid;box-shadow:none}.rc.dark{background:#1B3A5C!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ibar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}a.route,button.route{border-color:#ddd}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./" aria-label="Test Radar Vocacional, inicio">
+    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#1B3A5C" stroke-width="2"/><circle cx="20" cy="20" r="11" fill="none" stroke="#1B3A5C" stroke-width="1.5" opacity=".55"/><circle cx="20" cy="20" r="4" fill="none" stroke="#1B3A5C" stroke-width="1.5" opacity=".35"/><path d="M20 20 L34 9" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <span><b>Test Radar Vocacional</b><small>por Armonía &amp; Bienestar Global SpA</small></span>
+  </a>
+  <nav class="topnav"><a href="../#explorar">Carreras</a></nav>
+</div></header>
+
+<main class="view"><div class="narrow" style="padding-top:22px">
+  <div id="prog" class="tprog hidden"><div class="nit"><div class="bar"><i id="progBar"></i></div><span id="progTxt"></span></div></div>
+
+  <!-- 0 · inicio -->
+  <section class="tstep" data-t="0">
+    <div class="eyebrow">Sesión única · 25 a 35 minutos</div>
+    <h1 style="font-size:clamp(1.9rem,6vw,2.6rem)">Tu test vocacional, de una sola vez</h1>
+    <p class="lead">Respondes en un solo rato y al final recibes un informe completo: tu radar de intereses, tu estilo para estudiar y trabajar, lo que más te importa, y carreras de todo Chile con datos reales de empleabilidad, ingresos, duración y aranceles.</p>
+    <div class="rc">
+      <h3>Lo que vas a responder</h3>
+      <ol class="tlist">
+        <li><b>Tu punto de partida</b> · 1 min</li>
+        <li><b>30 actividades</b>: cuánto te gustaría hacer cada una · 5 min</li>
+        <li><b>Lo que te atrae dentro de tus áreas</b> · 1 min</li>
+        <li><b>Tu estilo</b>: cómo eres al estudiar y trabajar · 3 min</li>
+        <li><b>Lo que más te importa</b> en un trabajo · 1 min</li>
+        <li><b>Tu «para qué»</b> y <b>cómo vas decidiendo</b> · 4 min</li>
+        <li><b>Lo que te frena</b> y 3 preguntas para pensar · 5 min</li>
+      </ol>
+      <p class="small muted" style="margin:0">Puedes hacer una pausa: tus respuestas quedan guardadas en este dispositivo y retomas donde quedaste.</p>
+    </div>
+    <div id="resumeBox"></div>
+    <label class="field" for="nivel">¿En qué estás?</label>
+    <select id="nivel"><option value="">Elige una opción</option><option value="3medio">3° medio</option><option value="4medio">4° medio</option><option value="egresado">Ya salí del colegio</option><option value="otro">Otro</option></select>
+    <label class="field" for="region">¿En qué región vives?</label>
+    <select id="region"></select>
+    <label class="check"><input type="checkbox" id="edad14"> <span>Tengo 14 años o más.</span></label>
+    <label class="check"><input type="checkbox" id="acepto"> <span>Entiendo que es <b>orientación, no un diagnóstico</b>. No me piden mi nombre y <b>mis respuestas quedan solo en este dispositivo</b>.</span></label>
+    <p id="menor14" class="hint hidden" style="color:var(--alert)">Si tienes menos de 14 años, hazlo junto a tu mamá, papá o apoderado.</p>
+    <button class="btn gold block" id="t0b" disabled>Comenzar</button>
+  </section>
+
+  <!-- 1 · punto de partida -->
+  <section class="tstep" data-t="1">
+    <div class="eyebrow">Tu punto de partida</div>
+    <p class="q">¿Qué tan claro tienes lo que harás después del colegio?</p>
+    <div class="slider"><div class="sv" id="clarV">–</div><input type="range" id="clar" min="0" max="10" value="5" aria-label="Claridad de 0 a 10"><div class="sl"><span>Niebla total</span><span>Lo tengo muy claro</span></div></div>
+    <label class="field" for="idExp">¿Cuánto has averiguado o probado distintas opciones de estudio o trabajo?</label>
+    <div class="slider"><div class="sv" id="idExpV">–</div><input type="range" id="idExp" min="0" max="10" value="5" aria-label="Exploración de 0 a 10"><div class="sl"><span>Casi nada</span><span>Muchísimo</span></div></div>
+    <label class="field" for="idCom">¿Qué tan comprometido o comprometida te sientes con una opción?</label>
+    <div class="slider"><div class="sv" id="idComV">–</div><input type="range" id="idCom" min="0" max="10" value="5" aria-label="Compromiso de 0 a 10"><div class="sl"><span>Con ninguna</span><span>Totalmente con una</span></div></div>
+    <p class="hint">Mueve las tres barras. No hay respuesta correcta.</p>
+    <div class="nav"><button class="btn ghost" data-tback>Atrás</button><button class="btn primary" id="t1b" disabled>Seguir</button></div>
+  </section>
+
+  <!-- 2 · intereses (Mini-IP) -->
+  <section class="tstep" data-t="2">
+    <div class="eyebrow">30 actividades</div>
+    <p class="hint">Imagina que podrías hacer cada actividad en un trabajo. No pienses en si sabes hacerla, si estudiaste para ella o cuánto pagan: solo cuánto te gustaría.</p>
+    <div id="ipBox"></div>
+    <div class="live"><div id="liveRadar"></div><p class="small muted" style="margin:0">Tu radar se dibuja con cada respuesta.</p></div>
+  </section>
+
+  <!-- 3 · radar -->
+  <section class="tstep" data-t="3">
+    <div class="eyebrow">Tu radar de intereses</div>
+    <div id="radarBox"></div>
+    <div class="nav"><button class="btn ghost" data-tback>Atrás</button><button class="btn primary" id="t3b">Afinar mi radar</button></div>
+  </section>
+
+  <!-- 4 · zoom -->
+  <section class="tstep" data-t="4">
+    <div class="eyebrow">Acércate a lo tuyo</div>
+    <p class="q">Dentro de tus áreas, ¿qué te atrae?</p>
+    <p class="hint">Marca todo lo que te llame la atención. No hay mínimo ni máximo, y «ninguna» también es una respuesta.</p>
+    <div id="zBox"></div>
+    <button class="lnk" id="zMas" style="margin-top:10px">Ver las otras áreas</button>
+    <div class="nav"><button class="btn ghost" data-tback>Atrás</button><button class="btn primary" id="t4b">Seguir</button></div>
+  </section>
+
+  <!-- 5 · estilo (Big Five breve) -->
+  <section class="tstep" data-t="5">
+    <div class="eyebrow">Tu estilo</div>
+    <p class="hint">¿Cuánto se parece a ti cada frase? Piensa en cómo eres normalmente, no en cómo te gustaría ser.</p>
+    <div id="bfBox"></div>
+  </section>
+
+  <!-- 6 · valores -->
+  <section class="tstep" data-t="6">
+    <div id="bfFb"></div>
+    <div class="eyebrow">Lo que más te importa</div>
+    <p class="q">Ordena estas 6 tarjetas</p>
+    <p class="hint">Tócalas en orden: primero la que más te importa en un trabajo. Todas son buenas; la idea es ver qué pesa más para ti hoy.</p>
+    <div class="vord" id="vord"></div>
+    <div class="nav"><button class="btn ghost" id="vReset">Empezar de nuevo</button><button class="btn primary" id="t6b" disabled>Seguir</button></div>
+  </section>
+
+  <!-- 7 · sentido -->
+  <section class="tstep" data-t="7">
+    <div class="eyebrow">Tu «para qué»</div>
+    <p class="hint">Piensa en lo que vas a estudiar o en lo que vas a trabajar después del colegio. ¿Cuánto se parece a ti cada frase?</p>
+    <div id="senBox"></div>
+  </section>
+
+  <!-- 8 · forma de decidir -->
+  <section class="tstep" data-t="8">
+    <div class="eyebrow">Cómo vas decidiendo</div>
+    <p class="hint">No importa qué elegiste, sino cómo lo vas pensando. Si todavía no tienes ninguna opción, responde igual pensando en lo que te llama la atención.</p>
+    <div id="autBox"></div>
+  </section>
+
+  <!-- 9 · lo que te frena -->
+  <section class="tstep" data-t="9">
+    <div class="eyebrow">Tu realidad</div>
+    <p class="q">¿Qué te frena hoy para decidir?</p>
+    <p class="hint">Marca todo lo que te pase.</p>
+    <div class="chips" id="difs"></div>
+    <p class="q" style="font-size:1.12rem;margin-top:20px">¿Vas a rendir la PAES (este año o el próximo)?</p>
+    <div class="opts" id="paes"></div>
+    <div class="nav"><button class="btn ghost" data-tback>Atrás</button><button class="btn primary" id="t9b" disabled>Seguir</button></div>
+  </section>
+
+  <!-- 10 · reflexiones -->
+  <section class="tstep" data-t="10">
+    <div class="eyebrow">Tres preguntas para pensar</div>
+    <p class="hint">Son opcionales, pero son las que más le dan sentido a tu informe. Lo que escribas queda solo en este dispositivo.</p>
+    <label class="field" for="r1">¿En qué actividad se te pasa el tiempo volando, y en cuál miras el reloj?</label>
+    <textarea id="r1" maxlength="500"></textarea>
+    <label class="field" for="r2">Si pudieras arreglar un problema del mundo o de tu entorno, ¿cuál sería?</label>
+    <textarea id="r2" maxlength="500"></textarea>
+    <label class="field" for="r3">¿Para qué te buscan tus amigos o tu familia?</label>
+    <textarea id="r3" maxlength="500"></textarea>
+    <div class="nav"><button class="btn ghost" data-tback>Atrás</button><button class="btn gold" id="t10b">Ver mi informe</button></div>
+  </section>
+
+  <!-- 11 · informe -->
+  <section class="tstep" data-t="11"><div id="informe"></div></section>
+</div></main>
+
+<footer><div class="wrap">
+  <strong style="color:var(--navy)">Radar Vocacional</strong> · Un proyecto de Armonía &amp; Bienestar Global SpA (A&amp;B SpA) · RUT 78.090.123-3 · Curicó, Chile<br>
+  Orientación exploratoria: no es una evaluación ni un diagnóstico psicológico. Instrumentos en adaptación y validación, versión 2026.<br>
+  Datos de carreras: elaboración propia a partir de www.mifuturo.cl, Mineduc. Asignación de perfiles de intereses a carreras: preliminar.<br>
+  Si necesitas hablar con alguien: <strong>*4141</strong> (prevención del suicidio, gratuita, 24 horas) · Salud Responde <strong>600 360 7777</strong>.
+</div></footer>
+
+<script>
+const SUPABASE_URL="https://kbvfqooclspbugfiehma.supabase.co";
+const SUPABASE_KEY="sb_publishable_SsVm__pDUG6PfxW-k0yzYQ_OBT1sqFW";
+const KEY="radar_test_v1";
+const APP_V="test-v1",INST_V="t1-v1";
+const CARRERAS_RESPALDO=[{"n":"Medicina","t":"U","c":"ISR","np":22,"emp":91,"ret":96,"dr":15.1,"ing":3500000,"ar":9980000,"df":14,"m":[{"i":"U. Autónoma De Chile","s":"Talca","ar":10621000,"paes":899,"p":[10,20,35,25,0,0,10]},{"i":"U. Católica del Maule","s":"Talca","ar":10453000,"paes":884,"p":[20,30,10,25,0,0,15]},{"i":"U. de Talca","s":"Talca","ar":10324000,"paes":864,"p":[20,30,10,25,0,0,15]}]},{"n":"Enfermería","t":"U","c":"SIC","np":43,"emp":79,"ret":89,"dr":12.1,"ing":1750000,"ar":5580000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":6058000,"paes":680,"p":[10,40,15,20,0,0,15]},{"i":"U. de Talca","s":"Talca","ar":5983000,"paes":669,"p":[20,30,10,25,0,0,15]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5279000,"paes":667,"p":[10,20,35,25,0,10,10]},{"i":"U. Santo Tomás","s":"Talca","ar":5616000,"paes":632,"p":[10,10,35,35,0,10,10]}]},{"n":"Kinesiología","t":"U","c":"SIR","np":38,"emp":53,"ret":88,"dr":12.3,"ing":1350000,"ar":5550000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":5983000,"paes":649,"p":[20,30,10,25,0,0,15]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5324000,"paes":648,"p":[10,20,30,30,0,10,10]},{"i":"U. Católica del Maule","s":"Talca","ar":6058000,"paes":644,"p":[10,40,15,20,0,0,15]},{"i":"U. Santo Tomás","s":"Talca","ar":5347000,"paes":630,"p":[10,10,35,35,0,10,10]}]},{"n":"Psicología","t":"U","c":"SIA","np":44,"emp":62,"ret":90,"dr":11.5,"ing":1150000,"ar":5110000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":6222000,"paes":689,"p":[20,30,20,20,0,10,10]},{"i":"U. Católica del Maule","s":"Talca","ar":5822000,"paes":648,"p":[10,40,20,20,0,10,10]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5097000,"paes":647,"p":[10,30,40,10,0,10,10]},{"i":"U. Católica del Maule","s":"Curicó","ar":5822000,"paes":640,"p":[10,40,20,20,0,10,10]}]},{"n":"Odontología","t":"U","c":"IRS","np":20,"emp":65,"ret":90,"dr":14.9,"ing":1750000,"ar":9520000,"df":12,"m":[{"i":"U. de Talca","s":"Talca","ar":9384000,"paes":null,"p":[20,30,15,20,0,0,15]}]},{"n":"Química y Farmacia","t":"U","c":"ICS","np":11,"emp":99,"ret":91,"dr":14.1,"ing":2350000,"ar":5790000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":5372000,"paes":762,"p":[20,30,10,25,0,0,15]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5258000,"paes":705,"p":[10,25,25,30,0,10,10]},{"i":"U. de Talca","s":"Talca","ar":6990000,"paes":null,"p":[20,30,10,25,0,0,15]}]},{"n":"Nutrición y Dietética","t":"U","c":"ISE","np":27,"emp":46,"ret":81,"dr":12.3,"ing":1150000,"ar":5090000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":5342000,"paes":610,"p":[20,30,10,20,0,0,20]},{"i":"U. Santo Tomás","s":"Talca","ar":4822000,"paes":594,"p":[10,10,35,35,0,10,10]},{"i":"U. Católica del Maule","s":"Curicó","ar":5196000,"paes":588,"p":[10,40,15,20,0,0,15]}]},{"n":"Obstetricia y Puericultura","t":"U","c":"SIR","np":15,"emp":73,"ret":93,"dr":12.4,"ing":1650000,"ar":5800000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":5397000,"paes":702,"p":[20,30,10,25,0,0,15]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5793000,"paes":694,"p":[10,20,35,25,0,10,10]},{"i":"U. Católica del Maule","s":"Curicó","ar":5089000,"paes":645,"p":[10,40,15,20,0,0,15]}]},{"n":"Tecnología Médica","t":"U","c":"IRC","np":21,"emp":73,"ret":87,"dr":12.7,"ing":1750000,"ar":5910000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":6032000,"paes":701,"p":[10,40,15,20,0,0,15]},{"i":"U. de Talca","s":"Talca","ar":5958000,"paes":697,"p":[20,30,10,20,0,0,20]}]},{"n":"Fonoaudiología","t":"U","c":"SIA","np":25,"emp":43,"ret":83,"dr":12.1,"ing":1050000,"ar":5500000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":5983000,"paes":571,"p":[20,30,20,20,0,0,10]},{"i":"U. Autónoma De Chile","s":"Talca","ar":4940000,"paes":564,"p":[10,30,30,20,0,10,10]},{"i":"U. Santo Tomás","s":"Talca","ar":4840000,"paes":559,"p":[10,10,35,35,0,10,10]}]},{"n":"Terapia Ocupacional","t":"U","c":"SIR","np":18,"emp":50,"ret":90,"dr":11.6,"ing":1250000,"ar":5020000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":5642000,"paes":619,"p":[20,30,15,25,0,10,10]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5089000,"paes":597,"p":[10,30,35,15,0,10,10]},{"i":"U. Católica del Maule","s":"Curicó","ar":5409000,"paes":587,"p":[10,40,20,20,0,10,10]}]},{"n":"Medicina Veterinaria","t":"U","c":"IRS","np":11,"emp":66,"ret":88,"dr":15,"ing":1350000,"ar":6430000,"df":10,"m":[{"i":"U. Santo Tomás","s":"Talca","ar":6495000,"paes":680,"p":[10,10,30,40,0,10,10]},{"i":"U. Católica del Maule","s":"Curicó","ar":6209000,"paes":651,"p":[10,40,15,15,0,0,20]}]},{"n":"Derecho","t":"U","c":"EIS","np":31,"emp":69,"ret":85,"dr":16.3,"ing":1850000,"ar":5420000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":6628000,"paes":698,"p":[20,30,25,10,0,15,0]},{"i":"U. Católica del Maule","s":"Talca","ar":5762000,"paes":646,"p":[10,40,25,10,0,15,0]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5334000,"paes":621,"p":[10,30,40,10,0,10,10]},{"i":"U. Santo Tomás","s":"Talca","ar":5430000,"paes":551,"p":[10,10,40,20,0,20,20]}]},{"n":"Trabajo Social","t":"U","c":"SEI","np":32,"emp":63,"ret":81,"dr":11.3,"ing":1050000,"ar":3680000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":4436000,"paes":580,"p":[10,40,25,10,0,15,0]},{"i":"U. Católica del Maule","s":"Curicó","ar":4436000,"paes":562,"p":[10,40,25,10,0,15,0]},{"i":"U. Autónoma De Chile","s":"Talca","ar":3772000,"paes":536,"p":[10,30,40,10,0,10,10]}]},{"n":"Periodismo","t":"U","c":"AES","np":24,"emp":65,"ret":87,"dr":11.6,"ing":1350000,"ar":5050000,"df":9,"m":[{"i":"U. Autónoma De Chile","s":"Talca","ar":5257000,"paes":573,"p":[10,30,40,10,0,10,10]}]},{"n":"Publicidad","t":"U","c":"EAS","np":10,"emp":72,"ret":91,"dr":9.6,"ing":1250000,"ar":5250000,"df":8,"m":[]},{"n":"Sociología","t":"U","c":"ISA","np":11,"emp":57,"ret":77,"dr":12.9,"ing":1350000,"ar":4870000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":5100000,"paes":null,"p":[10,40,15,25,0,10,0]}]},{"n":"Ciencias Políticas","t":"U","c":"IES","np":7,"emp":56,"ret":83,"dr":11.5,"ing":1550000,"ar":4740000,"df":10,"m":[]},{"n":"Arquitectura","t":"U","c":"AIR","np":22,"emp":59,"ret":85,"dr":15.1,"ing":1350000,"ar":5840000,"df":11,"m":[{"i":"U. de Talca","s":"Talca","ar":6845000,"paes":688,"p":[20,30,15,25,0,10,0]},{"i":"U. Católica del Maule","s":"Talca","ar":6183000,"paes":661,"p":[10,40,15,25,0,10,10]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5409000,"paes":620,"p":[10,25,25,30,0,10,10]}]},{"n":"Diseño","t":"U","c":"ARE","np":9,"emp":54,"ret":89,"dr":12.2,"ing":1450000,"ar":5710000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":5887000,"paes":null,"p":[20,30,20,20,0,10,10]}]},{"n":"Diseño Gráfico","t":"IP","c":"ARE","np":5,"emp":40,"ret":70,"dr":10.2,"ing":950000,"ar":3110000,"df":8,"m":[{"i":"IP Inacap","s":"Curicó","ar":3288000,"paes":null,"p":null},{"i":"IP Santo Tomás","s":"Talca","ar":2944000,"paes":null,"p":null}]},{"n":"Comunicación Audiovisual y/o Multimedia","t":"U","c":"AER","np":4,"emp":48,"ret":84,"dr":11.3,"ing":1300000,"ar":4590000,"df":9,"m":[]},{"n":"Ingeniería Civil en Computación e Informática","t":"U","c":"ICR","np":21,"emp":88,"ret":85,"dr":14.2,"ing":2750000,"ar":5650000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":6183000,"paes":727,"p":[10,40,10,25,5,0,10]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5193000,"paes":623,"p":[10,30,20,25,5,10,10]},{"i":"U. de Talca","s":"Curicó","ar":6222000,"paes":null,"p":[20,30,10,20,10,0,10]}]},{"n":"Ingeniería en Computación e Informática","t":"IP","c":"ICR","np":6,"emp":78,"ret":75,"dr":10.1,"ing":1550000,"ar":3260000,"df":8,"m":[{"i":"IP Inacap","s":"Talca","ar":3352000,"paes":null,"p":null},{"i":"IP Inacap","s":"Curicó","ar":3352000,"paes":null,"p":null},{"i":"IP Santo Tomás","s":"Talca","ar":2954000,"paes":null,"p":null}]},{"n":"Técnico en Computación e Informática","t":"CFT","c":"RIC","np":5,"emp":52,"ret":69,"dr":6.2,"ing":1200000,"ar":2360000,"df":5,"m":[{"i":"CFT San Agustín","s":"Talca","ar":2910000,"paes":null,"p":null},{"i":"CFT San Agustín","s":"Cauquenes","ar":2910000,"paes":null,"p":null},{"i":"CFT San Agustín","s":"Linares","ar":2910000,"paes":null,"p":null},{"i":"CFT San Agustín","s":"Constitución","ar":2910000,"paes":null,"p":null}]},{"n":"Ingeniería Civil Industrial","t":"U","c":"EIC","np":34,"emp":85,"ret":88,"dr":14.4,"ing":2150000,"ar":5660000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":6058000,"paes":725,"p":[10,40,10,25,5,0,10]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5193000,"paes":646,"p":[10,30,20,25,5,10,10]},{"i":"U. de Talca","s":"Talca","ar":6222000,"paes":null,"p":[20,30,10,20,10,0,10]},{"i":"U. de Talca","s":"Curicó","ar":6222000,"paes":null,"p":[20,30,10,20,10,0,10]}]},{"n":"Ingeniería Comercial","t":"U","c":"ECI","np":40,"emp":76,"ret":82,"dr":12.6,"ing":1750000,"ar":5170000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":5820000,"paes":674,"p":[20,30,10,30,0,10,10]},{"i":"U. Católica del Maule","s":"Talca","ar":5327000,"paes":628,"p":[10,40,15,25,0,10,0]},{"i":"U. Autónoma De Chile","s":"Talca","ar":5201000,"paes":584,"p":[10,30,20,30,0,10,10]},{"i":"U. Santo Tomás","s":"Talca","ar":4929000,"paes":569,"p":[10,10,30,40,0,10,10]}]},{"n":"Contador Auditor","t":"U","c":"CEI","np":25,"emp":84,"ret":84,"dr":11.6,"ing":1450000,"ar":4390000,"df":8,"m":[{"i":"U. de Talca","s":"Talca","ar":5293000,"paes":686,"p":[20,30,10,30,0,10,10]},{"i":"U. Católica del Maule","s":"Curicó","ar":4794000,"paes":632,"p":[10,40,15,25,0,10,0]},{"i":"U. Católica del Maule","s":"Talca","ar":4794000,"paes":612,"p":[10,40,15,25,0,10,0]}]},{"n":"Técnico en Contabilidad General","t":"IP","c":"CEI","np":8,"emp":70,"ret":66,"dr":6.9,"ing":1150000,"ar":2410000,"df":5,"m":[{"i":"IP Inacap","s":"Talca","ar":2796000,"paes":null,"p":null},{"i":"IP Aiep","s":"Curicó","ar":2280000,"paes":null,"p":null},{"i":"IP Aiep","s":"Talca","ar":2190000,"paes":null,"p":null}]},{"n":"Ingeniería Civil Eléctrica","t":"U","c":"RIC","np":10,"emp":92,"ret":83,"dr":15.5,"ing":2750000,"ar":6630000,"df":10.5,"m":[{"i":"U. de Talca","s":"Curicó","ar":6493000,"paes":null,"p":[20,30,10,20,10,0,10]}]},{"n":"Ingeniería en Electricidad","t":"IP","c":"RIC","np":6,"emp":87,"ret":76,"dr":10.9,"ing":1650000,"ar":2820000,"df":8,"m":[{"i":"IP Inacap","s":"Talca","ar":3312000,"paes":null,"p":null},{"i":"IP Aiep","s":"Curicó","ar":2590000,"paes":null,"p":null},{"i":"IP Aiep","s":"Talca","ar":2320000,"paes":null,"p":null}]},{"n":"Técnico en Electricidad y Electricidad Industrial","t":"CFT","c":"RIC","np":5,"emp":77,"ret":68,"dr":6.3,"ing":1250000,"ar":2320000,"df":5,"m":[{"i":"CFT San Agustín","s":"Talca","ar":2910000,"paes":null,"p":null},{"i":"CFT San Agustín","s":"Linares","ar":2910000,"paes":null,"p":null},{"i":"CFT San Agustín","s":"Constitución","ar":2910000,"paes":null,"p":null},{"i":"CFT de la Región del Maule","s":"Linares","ar":2413000,"paes":null,"p":null}]},{"n":"Ingeniería Civil en Minas","t":"U","c":"RIE","np":13,"emp":80,"ret":81,"dr":15.3,"ing":3250000,"ar":6110000,"df":10,"m":[{"i":"U. de Talca","s":"Curicó","ar":6493000,"paes":null,"p":[20,30,10,20,10,0,10]}]},{"n":"Técnico en Minería","t":"CFT","c":"RCI","np":3,"emp":78,"ret":68,"dr":6.9,"ing":1650000,"ar":2390000,"df":5,"m":[]},{"n":"Ingeniería Civil Mecánica","t":"U","c":"RIC","np":12,"emp":84,"ret":77,"dr":16.1,"ing":2750000,"ar":6420000,"df":10,"m":[{"i":"U. de Talca","s":"Curicó","ar":6493000,"paes":null,"p":[20,30,10,20,10,0,10]}]},{"n":"Técnico en Mecánica Automotriz","t":"IP","c":"RCI","np":4,"emp":64,"ret":68,"dr":6.1,"ing":1050000,"ar":2960000,"df":4,"m":[{"i":"IP Inacap","s":"Talca","ar":3019000,"paes":null,"p":null},{"i":"IP Inacap","s":"Curicó","ar":3019000,"paes":null,"p":null}]},{"n":"Construcción Civil","t":"U","c":"REC","np":7,"emp":80,"ret":82,"dr":12,"ing":1850000,"ar":3850000,"df":5,"m":[]},{"n":"Agronomía","t":"U","c":"IRE","np":12,"emp":64,"ret":81,"dr":14.3,"ing":1550000,"ar":5440000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":6465000,"paes":624,"p":[20,30,10,30,0,0,10]},{"i":"U. Católica del Maule","s":"Curicó","ar":5848000,"paes":606,"p":[10,40,15,20,0,0,15]},{"i":"U. Santo Tomás","s":"Talca","ar":5633000,"paes":null,"p":[10,10,30,40,0,10,10]}]},{"n":"Técnico Agropecuario","t":"IP","c":"RIC","np":3,"emp":49,"ret":76,"dr":6.6,"ing":950000,"ar":2950000,"df":4,"m":[{"i":"IP Inacap","s":"Talca","ar":2952000,"paes":null,"p":null},{"i":"IP Inacap","s":"Curicó","ar":2952000,"paes":null,"p":null},{"i":"IP Aiep","s":"Curicó","ar":2400000,"paes":null,"p":null},{"i":"IP Aiep","s":"Talca","ar":2220000,"paes":null,"p":null}]},{"n":"Ingeniería Forestal","t":"U","c":"RIE","np":2,"emp":82,"ret":73,"dr":12.8,"ing":1650000,"ar":6920000,"df":10,"m":[]},{"n":"Geología","t":"U","c":"IRE","np":9,"emp":69,"ret":83,"dr":16.8,"ing":2750000,"ar":5770000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":5664000,"paes":678,"p":[10,40,10,25,0,0,15]}]},{"n":"Bioquímica","t":"U","c":"IRC","np":7,"emp":63,"ret":82,"dr":14.8,"ing":1450000,"ar":6470000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":6825000,"paes":710,"p":[20,30,10,25,0,0,15]}]},{"n":"Pedagogía en Educación Básica","t":"U","c":"SAC","np":27,"emp":90,"ret":89,"dr":10.6,"ing":1150000,"ar":4120000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":4442000,"paes":616,"p":[10,40,20,20,0,10,10]},{"i":"U. Católica del Maule","s":"Curicó","ar":4442000,"paes":613,"p":[10,40,20,20,0,10,10]},{"i":"U. Autónoma De Chile","s":"Talca","ar":3894000,"paes":576,"p":[10,30,25,25,0,10,10]},{"i":"U. de Talca","s":"Linares","ar":4559000,"paes":568,"p":[20,30,30,10,0,10,10]}]},{"n":"Pedagogía en Matemáticas y Computación","t":"U","c":"SIC","np":12,"emp":91,"ret":76,"dr":11.7,"ing":1350000,"ar":4030000,"df":10,"m":[{"i":"U. de Talca","s":"Linares","ar":4559000,"paes":null,"p":[20,30,10,25,5,0,10]},{"i":"U. Católica del Maule","s":"Talca","ar":4356000,"paes":null,"p":[10,40,10,25,5,0,10]}]},{"n":"Pedagogía en Educación Física","t":"U","c":"SRE","np":26,"emp":57,"ret":86,"dr":11.1,"ing":1050000,"ar":4240000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":4356000,"paes":611,"p":[10,40,20,20,0,0,10]},{"i":"U. Autónoma De Chile","s":"Talca","ar":3803000,"paes":588,"p":[10,30,35,15,0,10,10]}]},{"n":"Pedagogía en Historia, Geografía y Ciencias Sociales","t":"U","c":"SAI","np":14,"emp":74,"ret":84,"dr":11.5,"ing":1100000,"ar":3980000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":4278000,"paes":632,"p":[10,40,20,10,0,20,0]},{"i":"U. Autónoma De Chile","s":"Talca","ar":3894000,"paes":null,"p":[10,30,40,10,0,10,10]}]},{"n":"Pedagogía en Educación de Párvulos","t":"U","c":"SAC","np":30,"emp":69,"ret":87,"dr":10.1,"ing":1050000,"ar":3960000,"df":9,"m":[{"i":"U. Católica del Maule","s":"Curicó","ar":4278000,"paes":562,"p":[10,40,20,20,0,10,10]},{"i":"U. Católica del Maule","s":"Talca","ar":4278000,"paes":553,"p":[10,40,20,20,0,10,10]},{"i":"U. Autónoma De Chile","s":"Talca","ar":3926000,"paes":551,"p":[10,30,35,15,0,10,10]}]},{"n":"Pedagogía en Idiomas","t":"U","c":"SAE","np":26,"emp":63,"ret":86,"dr":11.7,"ing":1050000,"ar":4280000,"df":10,"m":[{"i":"U. Católica del Maule","s":"Talca","ar":4377000,"paes":639,"p":[10,40,25,15,0,10,0]},{"i":"U. Autónoma De Chile","s":"Talca","ar":3897000,"paes":579,"p":[10,30,40,10,0,10,10]},{"i":"U. de Talca","s":"Linares","ar":4559000,"paes":null,"p":[20,30,30,10,0,10,0]}]},{"n":"Técnico en Enfermería","t":"IP","c":"SRC","np":9,"emp":65,"ret":70,"dr":5.9,"ing":850000,"ar":2870000,"df":5,"m":[{"i":"IP Inacap","s":"Talca","ar":2948000,"paes":null,"p":null},{"i":"IP Aiep","s":"Curicó","ar":2860000,"paes":null,"p":null},{"i":"IP Aiep","s":"Talca","ar":2900000,"paes":null,"p":null}]},{"n":"Técnico en Gastronomía y Cocina","t":"IP","c":"RAE","np":3,"emp":45,"ret":75,"dr":6,"ing":750000,"ar":3910000,"df":4,"m":[{"i":"IP Inacap","s":"Talca","ar":3911000,"paes":null,"p":null},{"i":"IP Inacap","s":"Curicó","ar":3911000,"paes":null,"p":null}]},{"n":"Ingeniería en Prevención de Riesgos","t":"IP","c":"RCE","np":7,"emp":79,"ret":62,"dr":11.2,"ing":1250000,"ar":2460000,"df":8,"m":[{"i":"IP Aiep","s":"Curicó","ar":2560000,"paes":null,"p":null},{"i":"IP Aiep","s":"Talca","ar":2280000,"paes":null,"p":null}]},{"n":"Técnico en Logística","t":"IP","c":"CRE","np":5,"emp":78,"ret":68,"dr":5.8,"ing":1150000,"ar":2580000,"df":5,"m":[{"i":"IP Inacap","s":"Talca","ar":2916000,"paes":null,"p":null},{"i":"IP Aiep","s":"Curicó","ar":2410000,"paes":null,"p":null},{"i":"IP Aiep","s":"Talca","ar":2120000,"paes":null,"p":null}]},{"n":"Animación Digital","t":"IP","c":"AIR","np":3,"emp":31,"ret":68,"dr":9.9,"ing":950000,"ar":3880000,"df":8,"m":[]},{"n":"Ingeniería en Marketing","t":"IP","c":"EAC","np":1,"emp":60,"ret":80,"dr":9.4,"ing":1250000,"ar":3260000,"df":8,"m":[]},{"n":"Administración Pública","t":"U","c":"ECS","np":15,"emp":70,"ret":85,"dr":11.3,"ing":1450000,"ar":4550000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":5198000,"paes":642,"p":[20,30,20,20,0,10,0]},{"i":"U. Católica del Maule","s":"Curicó","ar":4854000,"paes":585,"p":[10,40,20,20,0,10,0]},{"i":"U. Autónoma De Chile","s":"Talca","ar":4927000,"paes":550,"p":[10,30,30,20,0,10,10]}]},{"n":"Actuación y Teatro","t":"U","c":"AES","np":4,"emp":25,"ret":86,"dr":11.5,"ing":null,"ar":5360000,"df":9,"m":[]},{"n":"Música, Canto o Danza","t":"U","c":"ASE","np":5,"emp":48,"ret":88,"dr":12.9,"ing":null,"ar":5290000,"df":10,"m":[{"i":"U. de Talca","s":"Talca","ar":5887000,"paes":649,"p":[10,10,10,10,0,10,0]}]},{"n":"Ingeniería en Recursos Humanos","t":"IP","c":"ESC","np":3,"emp":81,"ret":78,"dr":9.7,"ing":1250000,"ar":2730000,"df":8,"m":[]},{"n":"Técnico en Deporte, Recreación y Preparación Física","t":"IP","c":"SRE","np":4,"emp":43,"ret":74,"dr":6.5,"ing":850000,"ar":2460000,"df":4,"m":[{"i":"IP Aiep","s":"Curicó","ar":2480000,"paes":null,"p":null},{"i":"IP Aiep","s":"Talca","ar":2520000,"paes":null,"p":null}]},{"n":"Técnico Veterinario","t":"IP","c":"RSI","np":1,"emp":43,"ret":83,"dr":6.3,"ing":750000,"ar":3060000,"df":5,"m":[]},{"n":"Ingeniería en Sonido","t":"IP","c":"RAI","np":2,"emp":45,"ret":73,"dr":10,"ing":1000000,"ar":3190000,"df":8,"m":[]},{"n":"Técnico en Instrumentación, Automatización y Control Industrial","t":"CFT","c":"RIC","np":5,"emp":78,"ret":57,"dr":7,"ing":1450000,"ar":2480000,"df":5,"m":[{"i":"CFT San Agustín","s":"Linares","ar":2910000,"paes":null,"p":null}]},{"n":"Técnico en Laboratorio Clínico","t":"IP","c":"IRC","np":3,"emp":51,"ret":79,"dr":5.6,"ing":850000,"ar":2820000,"df":5,"m":[]},{"n":"Ingeniería en Comercio Exterior","t":"IP","c":"ECI","np":3,"emp":82,"ret":75,"dr":10,"ing":1300000,"ar":2630000,"df":8,"m":[]}];
+let CARRERAS=CARRERAS_RESPALDO, CATALOGO="respaldo";
+const REGIONES=["Arica y Parinacota","Tarapacá","Antofagasta","Atacama","Coquimbo","Valparaíso","Metropolitana","Lib. Gral. B. O'Higgins","Maule","Ñuble","Biobío","La Araucanía","Los Ríos","Los Lagos","Aysén","Magallanes"];
+async function sb(path){const r=await fetch(SUPABASE_URL+"/rest/v1/"+path,{headers:{apikey:SUPABASE_KEY}});if(!r.ok)throw new Error(r.status);return r.json()}
+async function cargarCatalogo(){try{const rows=await sb("carreras_genericas?select=generica,tipo,area,n_ofertas,empleabilidad_1,retencion_1,duracion_real,ingreso_4_medio,riasec,arancel_mediana,duracion_formal&limit=2000");
+ if(!rows.length)return;CARRERAS=rows.filter(r=>r.n_ofertas>0).map(r=>({n:r.generica,t:r.tipo,c:r.riasec||"",area:r.area,np:r.n_ofertas,emp:r.empleabilidad_1!=null?Math.round(r.empleabilidad_1*100):null,ret:r.retencion_1!=null?Math.round(r.retencion_1*100):null,dr:r.duracion_real!=null?Math.round(r.duracion_real*10)/10:null,ing:r.ingreso_4_medio,ar:r.arancel_mediana,df:r.duracion_formal,m:null}));CATALOGO="completo";route()}catch(e){/* sin conexión: se usa el catálogo de respaldo */}}
+
+const DIMS={R:"Operaciones y terreno",I:"Investigación y lógica",A:"Creación y comunicación",S:"Personas y cuidado",E:"Negocios y liderazgo",C:"Organización y datos"};
+const DSHORT={R:"Terreno",I:"Investigación",A:"Creación",S:"Personas",E:"Negocios",C:"Organización"};
+const ACTS=[["R", "Construir muebles de cocina", "IP_R1"], ["I", "Desarrollar un nuevo medicamento", "IP_I1"], ["A", "Escribir libros u obras de teatro", "IP_A1"], ["S", "Ayudar a personas con problemas personales o emocionales", "IP_S1"], ["E", "Dirigir un área dentro de una empresa grande", "IP_E1"], ["C", "Instalar programas en los computadores de una red grande", "IP_C1"], ["R", "Reparar electrodomésticos", "IP_R2"], ["I", "Investigar formas de reducir la contaminación del agua", "IP_I2"], ["A", "Componer música o hacer arreglos musicales", "IP_A2"], ["S", "Orientar a personas sobre su futuro laboral", "IP_S2"], ["E", "Crear tu propio negocio", "IP_E2"], ["C", "Hacer cálculos con calculadora o planilla", "IP_C2"], ["R", "Armar piezas o componentes electrónicos", "IP_R3"], ["I", "Hacer experimentos químicos", "IP_I3"], ["A", "Crear efectos especiales para películas", "IP_A3"], ["S", "Hacer terapia de rehabilitación con pacientes", "IP_S3"], ["E", "Negociar contratos comerciales", "IP_E3"], ["C", "Llevar el registro de despachos y recepciones de mercadería", "IP_C3"], ["R", "Manejar un camión para repartir encomiendas a oficinas y casas", "IP_R4"], ["I", "Analizar muestras de sangre con un microscopio", "IP_I4"], ["A", "Pintar escenografías para obras de teatro", "IP_A4"], ["S", "Hacer voluntariado en una fundación u ONG", "IP_S4"], ["E", "Lanzar al mercado una nueva línea de ropa", "IP_E4"], ["C", "Hacer inventario de insumos con un lector o dispositivo portátil", "IP_C4"], ["R", "Revisar la calidad de piezas antes de despacharlas", "IP_R5"], ["I", "Crear una forma de predecir mejor el clima", "IP_I5"], ["A", "Escribir guiones para películas o series", "IP_A5"], ["S", "Hacer clases en un liceo o colegio", "IP_S5"], ["E", "Vender productos en una tienda del retail", "IP_E5"], ["C", "Timbrar, ordenar y repartir la correspondencia de una organización", "IP_C5"]];
+const ESTADOS=[{id:"difusion",e:"🌫️",t:"No tengo idea y la verdad no lo he pensado mucho."},{id:"moratoria",e:"🧭",t:"Estoy explorando varias opciones, pero no me decido."},{id:"hipoteca",e:"📌",t:"Ya sé qué voy a estudiar, aunque no lo he explorado mucho (o es lo que esperan de mí)."},{id:"logro",e:"🎯",t:"Ya decidí, después de averiguar y pensarlo harto."}];
+const IP_ANCLAS=[["😣","No me gustaría nada"],["🙁","No me gustaría"],["😐","No estoy seguro o segura"],["🙂","Me gustaría"],["😍","Me gustaría mucho"]];
+const DESC_ANCLAS=["No me describe para nada","Me describe poco","Más o menos","Me describe bastante","Me describe muy bien"];
+const EXP_ANCLAS=["0 veces","1 vez","2 veces","3 o 4 veces","5 o más veces"];
+const EXP_ITEMS=[["EXP01","Busqué información sobre una carrera, un CFT, un instituto o una universidad (en internet, en redes o en mifuturo.cl)."],["EXP02","Revisé qué puntaje pide alguna carrera o cuánto pesa cada prueba (ponderaciones)."],["EXP03","Busqué información sobre Gratuidad, becas o créditos."],["EXP04","Conversé con alguien que estudia o trabaja en algo que me interesa (en persona, por mensaje o por videollamada)."],["EXP05","Le pregunté sobre mis opciones a un profe, al orientador u otro adulto de confianza."],["EXP06","Me puse a ver un video, una charla o un podcast sobre cómo es estudiar o trabajar en algo que me interesa."],["EXP07","Fui a una feria, visita, clase abierta o taller de alguna carrera (presencial u online)."],["EXP08","Probé hacer algo relacionado con lo que me interesa (un curso, un taller, un proyecto o un voluntariado)."],["EXP09","Me puse a pensar qué habilidades o gustos míos me servirían en distintas carreras."],["EXP10","Hice una lista o comparé lo que me gusta y lo que no de cada opción."]];
+const SEN_ITEMS=[["SEN01","Quiero estudiar o trabajar en algo que sirva para ayudar a otras personas."],["SEN02","Me importa que mi trabajo, el día de mañana, le aporte algo a mi comuna o a mi región."],["SEN03","Para mí, ayudar a otros con mi trabajo no es lo principal.",1],["SEN04","Quiero estudiar o trabajar en algo que tenga que ver con cómo soy yo."],["SEN05","Me gustaría un trabajo donde pueda ser yo mismo o yo misma."],["SEN06","Tengo claro para qué quiero estudiar o trabajar."],["SEN07","Sé qué quiero aportar con mi trabajo (a otros, a mi familia o a algo que me importe)."],["SEN08","Todavía no sé qué hace que un trabajo valga la pena para mí.",1],["SEN09","Estoy tratando de descubrir para qué quiero estudiar o trabajar."],["SEN10","Me pongo a pensar qué vida quiero tener cuando sea adulto o adulta y trabaje."]];
+const AUT_ITEMS=[["AUT01","Si pienso en una opción que me atrae, puedo explicar con mis palabras por qué."],["AUT02","Sé qué cosas de una carrera me entusiasman y cuáles no tanto."],["AUT03","Si me preguntan por qué prefiero una opción, me cuesta responder.",1],["AUT04","Las opciones en que estoy pensando las elegí por razones mías."],["AUT05","Me doy cuenta cuando una opción me tienta solo porque está de moda o porque la eligen mis amigos."],["AUT06","Mis opciones dependen más de lo que piensan otros que de lo que yo quiero.",1],["AUT07","Cada cierto tiempo reviso si mis razones para elegir siguen teniendo sentido."],["AUT08","Sé qué información me falta para decidir (por ejemplo, puntajes, costos o cómo es el trabajo)."],["AUT09","Cuando cambio de opinión sobre qué estudiar o hacer, entiendo qué me hizo cambiar."],["AUT10","Le doy vueltas y vueltas a qué voy a hacer, sin avanzar.",1]];
+const VALORES=[["VAL_LOG","Logro","Usar lo que mejor sé hacer y ver resultados concretos de mi trabajo."],["VAL_IND","Independencia","Trabajar a mi manera, tomar mis propias decisiones y tener iniciativa."],["VAL_REC","Reconocimiento","Poder avanzar, liderar y que valoren lo que hago."],["VAL_REL","Relaciones","Ayudar a otros y trabajar con compañeros en buen ambiente."],["VAL_APO","Apoyo","Tener jefaturas que me respalden y me formen."],["VAL_CON","Condiciones","Estabilidad, buen sueldo y condiciones de trabajo seguras."]];
+const ID_TXT={difusion:"Estás al comienzo del camino. Esta ruta es justo para explorar.",moratoria:"Has explorado harto. Ahora toca ordenar lo que encontraste.",hipoteca:"Tienes una opción en mente. Vale la pena ponerla a prueba con información real y con una alternativa.",logro:"Has explorado y tienes una opción. Vamos a afinarla y a armar el plan."};
+const SEN_FB=["Hoy el «para qué» de tu futuro está bastante abierto. Es lo más común a tu edad: muchas personas lo descubren haciendo cosas, no solo pensando. Una pregunta para esta semana: ¿en qué momento sentiste que algo que hiciste valió la pena?","Tienes algunas pistas de lo que te importa en un trabajo. Intenta ponerles nombre: si tu futuro trabajo pudiera darte, o permitirte dar, una sola cosa, ¿cuál sería?","Hay algo que buscas con bastante claridad. Úsalo como brújula al mirar carreras: ¿esta opción me acerca a eso? Suele haber varios caminos para llegar al mismo «para qué»."];
+const AUT_FB=["Hoy te cuesta poner en palabras por qué te atrae lo que te atrae. Es una habilidad que se entrena. Prueba esto: elige una opción y completa tres veces la frase «me atrae porque…».","Reconoces varias de tus razones. Un paso más: separa las que son tuyas de las que vienen de afuera (amigos, redes, lo que «se espera»). Las dos pueden pesar; lo importante es saber cuál es cuál.","Tienes bastante claro por qué piensas lo que piensas. Sigue revisándolo: las buenas decisiones se actualizan cuando aparece información nueva."];
+const AUT_RUM="Si sientes que le das vueltas sin avanzar, un paso pequeño y concreto suele servir más que otra vuelta de pensamiento. ¿Cuál podría ser el tuyo esta semana?";
+const ESTADO_TXT={difusion:{n:"En la niebla",d:"Reconocer que no sabes es el primer paso real, y acabas de darlo. La niebla no se disipa pensando más fuerte: se disipa explorando."},moratoria:{n:"Explorando",d:"Estás en el mejor lugar para decidir bien: tienes preguntas abiertas y opciones sobre la mesa. El riesgo es quedarse dando vueltas; por eso trabajaremos con misiones concretas."},hipoteca:{n:"Con una decisión por revisar",d:"Tener una opción es bueno. Vale la pena comprobar que sea tuya: que la hayas explorado y que no sea solo lo que otros esperan."},logro:{n:"Con rumbo",d:"Exploraste y decidiste: eso es valioso. Ahora toca aterrizar tu decisión con datos y armar tu plan B."}};
+const FACT_ESTADO={difusion:["Estar en la niebla es lo más común","La mayoría de los estudiantes de 3° y 4° medio no tiene claro qué estudiar. Lo que marca la diferencia no es saber desde chico, sino explorar antes de matricularse: casi 1 de cada 4 estudiantes no sigue en su institución al segundo año.","SIES: retención de primer año 77,9%, cohorte 2025"],moratoria:["Explorar es la mejor señal","Quienes exploran antes de decidir eligen con más información. Un buen comienzo: compara la duración real de las carreras que te interesan. Por ejemplo, Ingeniería Civil en Computación dura 14 semestres en la práctica.","mifuturo.cl 2025–2026, duración real promedio"],hipoteca:["Revisar no es dudar de ti","Muchos abandonos vienen de carreras elegidas por lo que otros esperaban. Comprobar que la decisión es tuya ahora es mucho más barato que cambiarse en segundo año.","SIES: retención de primer año 77,9%, cohorte 2025"],logro:["Ahora, el plan B","Incluso con rumbo claro, conviene tener alternativas: la misma área puede estudiarse en universidad, instituto o CFT, con distinta duración y costo. En el explorador puedes compararlas.","mifuturo.cl 2025–2026"]};
+const DIFS=["No sé bien qué me gusta","No conozco las opciones que existen","No entiendo cómo funciona postular (PAES, puntajes, becas)","Mi familia espera otra cosa","Me da miedo equivocarme","No sé si me alcanza el puntaje","No sé si podremos pagarlo","Me interesan demasiadas cosas","Siento presión por decidir rápido"];
+const FACT_DIF={
+ 2:["Cómo funciona postular, en 3 fechas","PAES: 30 de noviembre al 2 de diciembre de 2026. Resultados: 4 de enero. Postulación: 4 al 7 de enero de 2027. Antes de postular, revisa en cada institución si está adscrita a Gratuidad y qué becas ofrece.","DEMRE, calendario Admisión 2027"],
+ 6:["La Gratuidad tiene letra chica","Cubre al 60% de los hogares de menores ingresos, pero solo si estudias en una institución adscrita. Si te la ganas y te matriculas en una que no lo está, no la puedes usar. Antes de matricularte, revisa la institución en gratuidad.cl.","Subsecretaría de Educación Superior"],
+ 5:["El puntaje no es solo la PAES","Cada carrera pondera distinto tu NEM, tu ranking y cada prueba. En varias universidades del Maule el ranking pesa 30% o 40%: tus notas de enseñanza media cuentan mucho. En el explorador puedes calcular tu puntaje ponderado.","mifuturo.cl 2025–2026, ponderaciones"],
+ 4:["Equivocarse tiene arreglo, pero sale caro","Casi 1 de cada 4 estudiantes no sigue en su institución al segundo año. Explorar ahora, antes de matricularte, es la forma más barata de reducir ese riesgo.","SIES: retención de primer año 77,9%, cohorte 2025"],
+ 1:["Hay más caminos de los que crees","Un técnico en electricidad de un CFT estudia 5 semestres y tiene 77% de empleabilidad al primer año. No todo pasa por una carrera universitaria de 5 años.","mifuturo.cl 2025–2026"]
+};
+const ALERTA=/(suicid|matarme|quitarme la vida|no quiero vivir|quiero morir|morirme|hacerme dano|cortarme|me pegan|me golpean|abus|violac)/;
+/* ===== Especificación de contenido Semanas 3 y 4 (spec_semanas34.js v0.1, 16-oct-2026, tal cual) ===== */
+/* ---------- anclas nuevas ---------- */
+const FREC_ANCLAS = ["Nunca", "Pocas veces", "A veces", "Seguido", "Siempre"];   // FAM
+const BAR_ANCLAS  = ["Nada", "Poco", "Algo", "Bastante", "Mucho"];               // BAR01–BAR08
+const UTIL_ANCLAS = ["Nada", "Poco", "Más o menos", "Bastante", "Mucho"];        // satisfacción S4
+const PIE_NORTEA  = "Estas preguntas están en etapa de prueba en Chile. Sirven para que reflexiones sobre tu proceso, no para ponerte una etiqueta ni para elegir carreras por ti.";
+const S={qi:0,acts:{},clar:5,estado:null,difs:new Set(),sim:{}};
+const $=id=>document.getElementById(id);
+const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const clp=n=>n==null?"s/i":"$"+Math.round(n).toLocaleString("es-CL");
+const mill=n=>n==null?"s/i":"$"+(n/1e6).toLocaleString("es-CL",{maximumFractionDigits:2})+" M";
+const dec=n=>n==null?"s/i":String(n).replace(".",",");
+const TIPO={U:"Universidad",IP:"Instituto Profesional",CFT:"CFT"};
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
+function store(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+function codigo(){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";for(let i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
+/* ---- Atlas: única puerta de ingreso (funciones del servidor, sin acceso a tablas) ---- */
+async function rpc(fn,args){try{const r=await fetch(SUPABASE_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify(args)});if(!r.ok)return null;return await r.json()}catch(e){return null}}
+const CURSO_URL=(new URLSearchParams(location.search).get("curso")||"").trim().toUpperCase().slice(0,20)||null;
+let SES=null;
+async function sesion(cod){const prev=load()||{};if(!prev.eval)return null;
+ if(prev.ses&&prev.sesT&&Date.now()-prev.sesT<36e5*36){SES=prev.ses;return SES}
+ const r=await rpc("atlas_iniciar",{p_codigo:cod||prev.codigo,p_curso:prev.curso||CURSO_URL,p_app_version:APP_V,p_instrument_version:INST_V});
+ if(r&&r.session_id){SES=r.session_id;store({...(load()||{}),ses:SES,sesT:Date.now()})}return SES}
+const T0=Date.now();let lastStep=null,lastT=Date.now();
+async function ev(evento,props,step){const prev=load()||{};if(!prev.eval)return;const s=SES||await sesion();if(!s)return;
+ rpc("atlas_evento",{p_session:s,p_evento:evento,p_props:props||null,p_step:step||null,p_duration_ms:step?Date.now()-lastT:null,p_ts_cliente:new Date().toISOString()})}
+async function guardar(datos){const prev=load()||{};if(!prev.eval)return "local";const s=SES||await sesion();if(!s)return false;
+ const r=await rpc("atlas_respuesta",{p_session:s,p_datos:{...datos,consentimiento:true,version:APP_V}});return r&&r.ok?r:false}
+
+/* ---- puntajes y afinidad ---- */
+function perfil(){if(S.perfilFijo&&Object.keys(S.acts).length<ACTS.length)return {...S.perfilFijo};const p={R:0,I:0,A:0,S:0,E:0,C:0},c={R:0,I:0,A:0,S:0,E:0,C:0};ACTS.forEach((a,i)=>{const v=S.acts[i];if(v!=null){p[a[0]]+=+v;c[a[0]]++}});Object.keys(p).forEach(k=>p[k]=c[k]?Math.round(p[k]/(4*c[k])*100):0);return p}
+function ipDone(){return !!(load()||{}).ipDone||Object.keys(S.acts).length>=ACTS.length}
+function esPlano(p){const v=Object.values(p);return Math.max(...v)-Math.min(...v)<15}
+function mediaEsc(ans,items){let t=0,n=0;items.forEach(([id,_t,inv])=>{const v=ans[id];if(v!=null){t+=inv?6-v:v;n++}});return n?t/n:null}
+function rango3(m){return m==null?1:m<2.5?0:m<3.7?1:2}
+function afinidad(p,code){if(!code)return null;const w={R:0,I:0,A:0,S:0,E:0,C:0};[3,2,1].forEach((v,i)=>{if(code[i])w[code[i]]=v});let d=0,a=0,b=0;for(const k in w){d+=p[k]*w[k];a+=p[k]*p[k];b+=w[k]*w[k]}return a?Math.round(d/Math.sqrt(a*b)*100):0}
+function ranking(p){return CARRERAS.filter(c=>c.c).map(c=>({...c,af:afinidad(p,c.c)})).sort((x,y)=>y.af-x.af||((y.emp??0)-(x.emp??0)))}
+
+function radarSVG(p,size){const keys=["I","A","S","E","C","R"],big=!size,W=big?340:120,H=big?320:120,cx=W/2,cy=big?160:60,R=big?108:46;
+ const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/6;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};let g="";
+ [0.33,0.66,1].forEach(f=>{g+=`<polygon points="${keys.map((k,i)=>pt(i,R*f).join(",")).join(" ")}" fill="none" stroke="#e4ded0"/>`});
+ keys.forEach((k,i)=>{const[x,y]=pt(i,R);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e4ded0"/>`;if(big){const[lx,ly]=pt(i,R+26);g+=`<text x="${lx}" y="${ly}" font-size="11" font-family="Plus Jakarta Sans" fill="#5d6876" text-anchor="middle" dominant-baseline="middle">${DSHORT[k]}</text>`}});
+ const poly=keys.map((k,i)=>pt(i,R*Math.max(p[k],4)/100).join(",")).join(" ");
+ g+=`<polygon points="${poly}" fill="rgba(201,168,76,.3)" stroke="#C9A84C" stroke-width="${big?2.5:2}" style="transition:all .4s"/>`;
+ if(big)keys.forEach((k,i)=>{const[x,y]=pt(i,R*Math.max(p[k],4)/100);g+=`<circle cx="${x}" cy="${y}" r="4" fill="#1B3A5C"/>`});
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Radar de intereses">${g}</svg>`}
+
+function routeCard(c,opts={}){return `<button class="route" data-car="${esc(c.n)}|${c.t}">
+ <div class="top"><div class="nm">${esc(c.n)}<span class="badge b-${c.t}">${c.t}</span>${opts.short?'<span class="badge b-short">RUTA CORTA</span>':''}</div>${c.af!=null&&opts.af!==false?`<div class="af">${c.af}%</div>`:''}</div>
+ ${opts.why?`<div class="why">${esc(opts.why)}</div>`:""}<div class="meta"><span>Empleabilidad <b>${c.emp!=null?c.emp+"%":"sin datos aún"}</b></span><span>Ingreso 4° año <b>${mill(c.ing)}</b></span><span>Duración real <b>${c.dr!=null?dec(c.dr)+" sem.":"s/i"}</b></span><span>Arancel <b>${mill(c.ar)}/año</b></span></div></button>`}
+
+/* ---- rutas ---- */
+const BLK={};let NE=new Set();
+function bloque(box,cfg){const st=BLK[cfg.key]||(BLK[cfg.key]={ans:{...(cfg.ans||{})}});
+ const items=cfg.items;let i=items.findIndex(it=>!(it.id in st.ans));if(i<0)i=items.length;st.i=i;
+ function draw(){if(st.i>=items.length){cfg.onDone&&cfg.onDone(st.ans);return}
+  if(cfg.pauseAt&&cfg.pauseAt.includes(st.i)&&!st["p"+st.i]){box.innerHTML=cfg.pauseHTML(st.i);box.querySelector("[data-cont]").onclick=()=>{st["p"+st.i]=1;draw()};return}
+  const it=items[st.i];const yaNE=NE.has(it.code||it.id);
+  box.innerHTML=`<div class="bq"><div class="k">${st.i+1} de ${items.length}</div><p class="it">${esc(it.t)}</p><div class="bopts">${cfg.anclas.map((a,ix)=>{const v=cfg.valores?cfg.valores[ix]:ix;const sel=st.ans[it.id]===v?" sel":"";
+   return `<button data-v="${v}" class="${sel}">${cfg.icon?`<span class="ic">${a[0]}</span><span>${a[1]}</span>`:cfg.barras?`<span class="lv">${[0,1,2,3,4].map(k=>`<i class="${k<=ix?"on":""}"></i>`).join("")}</span><span>${a}</span>`:`<span>${a}</span>`}</button>`}).join("")}${it.extra?`<button data-v="x" class="pnr${st.ans[it.id]==="nmc"?" sel":""}">${esc(it.extra)}</button>`:""}${cfg.pnr?`<button data-v="pnr" class="pnr${(it.id in st.ans)&&st.ans[it.id]===null?" sel":""}">Prefiero no responder</button>`:""}</div>
+   <div class="bfoot"><button class="lnk" data-back ${st.i===0?"hidden":""}>← Anterior</button><button class="lnk" data-ne>${yaNE?"Marcaste que no se entendió":"No entendí esta pregunta"}</button></div>
+   <div class="nemsg ${yaNE?"":"hidden"}">Gracias: nos sirve para mejorar esta pregunta. Responde como mejor puedas o <button class="lnk" data-skip>sáltala</button>.</div>${cfg.enprueba?`<div class="enprueba">NORTEA · cuestionario en prueba</div>`:""}</div>`;
+  box.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const v=b.dataset.v==="pnr"?null:b.dataset.v==="x"?"nmc":+b.dataset.v;st.ans[it.id]=v;cfg.onAnswer&&cfg.onAnswer(it,v,st);st.i++;draw()});
+  box.querySelector("[data-back]").onclick=()=>{st.i=Math.max(0,st.i-1);draw()};
+  box.querySelector("[data-ne]").onclick=()=>{NE.add(it.code||it.id);guardarNE();draw()};
+  const sk=box.querySelector("[data-skip]");if(sk)sk.onclick=()=>{st.ans[it.id]=null;cfg.onAnswer&&cfg.onAnswer(it,null,st);st.i++;draw()};
+  cfg.onDraw&&cfg.onDraw(st)}
+ draw();return st}
+function guardarNE(){const pv=load()||{};store({...pv,ne:[...NE]})}
+const IP_ITEMS=ACTS.map((a,i)=>({id:String(i),code:a[2],t:a[1]}));
+const ZOOM={
+R:[["R_cons","Construir y reparar","obras, mecánica, climatización",["construccion","obras civiles","mecanica","mantenimiento","refrigeracion","proyectos estructurales","topografia","geomensura","dibujo tecnico","dibujo arquitectonico","proyectos de ingenieria"]],
+ ["R_maq","Armar máquinas y circuitos","electricidad, robótica, energía",["electric","electron","mecatronica","automatizacion","instrumentacion","telecomunicaciones","conectividad","redes y soporte","electromecanica","energia","sonido"]],
+ ["R_campo","Campo, bosques y animales","cultivos, forestal, veterinaria",["agropecuari","agricola","agronomia","forestal","acuicultura","veterinari","paisajismo","areas verdes"]],
+ ["R_agro","Vino y agroindustria","viñas, packing, plantas de alimentos",["vitivinicultura","enologia","agroindustr","alimentos","agricola"]],
+ ["R_ind","Operar plantas e industrias","procesos, metalurgia, puertos",["minas","mineria","geomineria","metalurg","procesos industriales","quimica industrial","quimica (analisis","biotecnologia industrial","transporte maritimo","maritimo portuaria","naval","prevencion de riesgos","seguridad privada"]],
+ ["R_manos","Crear con las manos","cocina, prótesis dentales, peluquería",["gastronom","laboratorista dental","peluqueria","optica","podologia","masoterapia","vestuario"]]],
+I:[["I_vida","Investigar vida y salud","biología, laboratorio, medicina",["biolog","bioquimica","biotecnologia","bioingenieria","biomedica","=medicina","medicina veterinaria","tecnologia medica","laboratorio clinico","odontologia","quimica y farmacia","nutricion"]],
+ ["I_nat","Explorar Tierra y universo","geología, astronomía, ambiente",["geolog","fisica y astronomia","geografia","medio ambiente","ambiental","recursos renovables","ecologia marina","arqueologia","energia","geomatica"]],
+ ["I_num","Resolver problemas con números","matemática, estadística, ingeniería",["matematica","estadistica","analisis de datos","plan comun","ingenieria civil industrial","ingenieria industrial","finanzas","acustica","quimica, licenciado","analista quimico","ingenieria civil quimica","ingenieria en quimica"]],
+ ["I_tec","Programar y crear tecnología","apps, datos, videojuegos",["computacion","informatica","telematica","analisis de sistemas","analisis de datos","diseno web","videojuegos","redes","telecomunicaciones"]],
+ ["I_soc","Entender la sociedad","historia, política, cultura",["historia","filosofia","sociologia","antropologia","ciencias politicas","arqueologia","letras","psicologia"]]],
+A:[["A_vis","Diseñar cosas visuales","gráfica, ropa, páginas web",["diseno","grafic","vestuario","artes","peluqueria y estetica"]],
+ ["A_esp","Crear objetos y espacios","arquitectura, muebles, jardines",["arquitect","diseno industrial","interiores","paisajismo","areas verdes","diseno teatral"]],
+ ["A_esc","Actuar, cantar o bailar","teatro, música, danza",["actuacion","teatr","musica","danza","canto","sonido","eventos"]],
+ ["A_aud","Contar historias en video","cine, fotografía, animación",["audiovisual","cine","fotografia","animacion","multimedia","videojuegos"]],
+ ["A_pal","Escribir y comunicar","periodismo, traducción, literatura",["periodismo","comunicacion social","letras","traduccion","interpretariado","publicidad","relaciones publicas","lenguaje"]]],
+S:[["S_ens","Enseñar y acompañar","profe, párvulos, educación diferencial",["pedagog","parvulos","educador","psicopedagogia"]],
+ ["S_cuid","Cuidar la salud","enfermería, TENS, kinesiología",["enfermeria","kinesiologia","obstetricia","terapia ocupacional","fonoaudiologia","tecnico dental","odontologia","prevencion y rehabilitacion","podologia","masoterapia","radiologia","farmacia","=medicina","nutricion"]],
+ ["S_apoyo","Apoyar en momentos difíciles","psicología, trabajo social, terapias",["psicologia","trabajo social","servicio social","terapia ocupacional","terapias naturales","naturopatia","educacion diferencial","rehabilitacion"]],
+ ["S_dep","Entrenar y hacer deporte","deporte, educación física, recreación",["deporte","educacion fisica","recreacion","kinesiologia","danza"]],
+ ["S_com","Trabajar con comunidades","barrios, municipios, fundaciones",["servicio social","trabajo social","sociologia","antropologia","administracion publica","municipal","comunicacion social"]]],
+E:[["E_emp","Emprender y dirigir","empresa propia, equipos, proyectos",["administracion de empresas","ingenieria comercial","ingenieria industrial","ingenieria civil industrial","administracion gastronomica","control de gestion","recursos humanos"]],
+ ["E_ven","Vender y convencer","ventas, comercio, publicidad",["marketing","ventas","publicidad","relaciones publicas","comercio exterior"]],
+ ["E_ley","Defender y negociar","derecho, política, servicio público",["derecho","juridico","ciencias politicas","administracion publica","gestion publica","municipal"]],
+ ["E_fin","Mover plata e inversiones","finanzas, bancos, exportaciones",["finanzas","financiera","comercio exterior","ingenieria comercial","contador auditor"]],
+ ["E_tur","Organizar experiencias","turismo, hoteles, eventos",["turis","hotel","eventos","gastronom"]]],
+C:[["C_cont","Llevar cuentas al día","contabilidad, impuestos, auditoría",["contabilidad","contador","tributaria","finanzas","financiera","control de gestion"]],
+ ["C_ofi","Ordenar y coordinar oficinas","secretariado, RR.HH., administración",["secretariado","administracion de empresas","recursos humanos","administracion publica","juridico","bibliotec"]],
+ ["C_log","Coordinar envíos y bodegas","logística, packing, comercio exterior",["logistica","comercio exterior","transporte maritimo","maritimo portuaria"]],
+ ["C_cal","Controlar calidad y seguridad","procesos, prevención de riesgos, normas",["calidad","prevencion de riesgos","seguridad privada","control y gestion"]],
+ ["C_dat","Ordenar datos e información","bases de datos, archivos, bibliotecas",["analisis de datos","analisis de sistemas","bibliotec","documentacion","estadistica"]]]};
+const ZSUB={};Object.entries(ZOOM).forEach(([k,a])=>a.forEach(s=>ZSUB[s[0]]={k,id:s[0],lb:s[1],ej:s[2],m:s[3]}));
+const zNorm=s=>(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function zCalza(c,subs){const n=zNorm(c.n);return subs.filter(id=>ZSUB[id]&&ZSUB[id].m.some(f=>f[0]==="="?n===f.slice(1):n.includes(f)))}
+function zMezcla(a,seed){const r=a.slice();let x=seed||1;for(let i=r.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
+const ZS={areas:[],subs:[],ninguna:[],abiertas:[],t0:0,seed:0,orden:{}};
+const SUPPORT_HTML=`<div class="support"><h3>Gracias por contarlo</h3><p>Algo de lo que escribiste nos hace pensar que podrías estar pasando por un momento difícil. No tienes que pasarlo solo o sola: habla con alguien de confianza en tu casa o en tu colegio.</p><p style="margin:0">Puedes llamar gratis las 24 horas al <strong>*4141</strong> o a Salud Responde <strong>600 360 7777</strong>.</p></div>`;
+/* ===================== Test Radar Vocacional · sesión única (test-v1) ===================== */
+const TEST_V="test-v1";
+const DESC_DIM={R:"Te atraen actividades prácticas: construir, reparar, usar herramientas o máquinas, trabajar con cosas concretas o al aire libre.",I:"Te atrae investigar: entender por qué pasan las cosas, experimentar, analizar datos o resolver problemas complejos.",A:"Te atrae crear: escribir, diseñar, hacer música, imágenes o historias, con libertad para expresar ideas propias.",S:"Te atrae trabajar con personas: enseñar, acompañar, cuidar, orientar o ayudar a que otros estén mejor.",E:"Te atrae emprender e influir: liderar, convencer, vender, negociar o sacar adelante proyectos.",C:"Te atrae organizar: ordenar información, manejar datos o registros y hacer que los procesos funcionen con precisión."};
+/* Estilo: adaptación al español de Chile de 16 ítems del Mini-IPIP (Donnellan et al., 2006; IPIP, dominio público). Se omite neuroticismo. */
+const BF_ITEMS=[["BF_E1","En una junta, suelo ser quien anima el ambiente.","E"],["BF_A1","Me pongo en el lugar de los demás cuando lo están pasando mal.","A"],["BF_C1","Hago mis deberes y tareas apenas puedo, sin dejarlos para después.","C"],["BF_O1","Tengo una imaginación muy viva.","O"],
+ ["BF_E2","Converso con mucha gente distinta cuando estoy en un grupo.","E"],["BF_A2","Siento lo que sienten las personas que me rodean.","A"],["BF_C2","Me gusta el orden.","C"],["BF_O2","Me cuesta entender ideas abstractas.","O",1],
+ ["BF_E3","Hablo poco.","E",1],["BF_A3","No me interesan los problemas de otras personas.","A",1],["BF_C3","Seguido se me olvida dejar las cosas en su lugar.","C",1],["BF_O3","No me interesan las ideas abstractas.","O",1],
+ ["BF_E4","Prefiero quedarme en segundo plano.","E",1],["BF_A4","En realidad, los demás no me interesan mucho.","A",1],["BF_C4","Tiendo a desordenar las cosas.","C",1],["BF_O4","No tengo mucha imaginación.","O",1]];
+const BF_ANCLAS=["Nada parecido a mí","Poco parecido a mí","Más o menos","Bastante parecido a mí","Muy parecido a mí"];
+const BF_TXT={
+ E:{n:"Energía social",a:"Te energiza estar con gente: trabajos con público, equipos grandes o contacto constante te pueden calzar.",m:"Te acomodas tanto a estar con gente como a trabajar con calma: eso te da flexibilidad.",b:"Recargas energía en espacios tranquilos: trabajos con concentración, equipos pequeños o tareas propias te pueden calzar."},
+ A:{n:"Conexión con otros",a:"Te importa cómo están los demás: puedes brillar en trabajos de cuidado y colaboración. Ojo con no olvidarte de ti.",m:"Equilibras la empatía con la objetividad: puedes cuidar y también poner límites.",b:"Tiendes a ser directo o directa y a mirar los problemas con la cabeza fría: útil para evaluar, negociar o decidir."},
+ C:{n:"Orden y constancia",a:"Te organizas y cumples: es el rasgo de personalidad que más se asocia al buen rendimiento en los estudios.",m:"Te organizas cuando hace falta. En carreras largas, una agenda simple te va a ayudar.",b:"La rutina te cuesta. Agendas, recordatorios y metas cortas te ayudan, sobre todo en carreras largas."},
+ O:{n:"Curiosidad por las ideas",a:"Te atraen las ideas nuevas y la imaginación: carreras con creación, investigación o problemas abiertos te pueden calzar.",m:"Combinas curiosidad con sentido práctico.",b:"Prefieres lo concreto y lo práctico: aprender haciendo te funciona mejor que la teoría."}};
+const PAES_OPC=[["si","✍️","Sí"],["no","🚫","No, no la voy a rendir"],["nose","🤷","Todavía no sé"]];
+const PASOS=11;const MIN_REST=[30,29,24,23,22,19,18,15,12,10,4,0];
+
+const T={step:0};
+function tLoad(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
+function tSave(){try{T.ip=S.acts;T.ne=[...NE];localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}}
+function show(n){T.step=n;document.querySelectorAll(".tstep").forEach(s=>s.classList.toggle("on",+s.dataset.t===n));
+ $("prog").classList.toggle("hidden",n===0||n===11);$("progBar").style.width=Math.round(n/PASOS*100)+"%";$("progTxt").textContent=`Paso ${n} de ${PASOS-1} · ~${MIN_REST[n]} min`;
+ tSave();window.scrollTo(0,0);RENDER[n]&&RENDER[n]()}
+document.querySelectorAll("[data-tback]").forEach(b=>b.onclick=()=>show(T.step-1));
+
+/* ---- 0 inicio ---- */
+$("region").innerHTML=`<option value="">Elige tu región</option>`+REGIONES.map(r=>`<option${r==="Maule"?"":""}>${r}</option>`).join("");
+function chk0(){$("t0b").disabled=!($("acepto").checked&&$("edad14").checked&&$("nivel").value&&$("region").value);$("menor14").classList.toggle("hidden",$("edad14").checked||!$("acepto").checked)}
+["acepto","edad14","nivel","region"].forEach(id=>$(id).addEventListener("change",chk0));
+$("t0b").onclick=()=>{T.nivel=$("nivel").value;T.region=$("region").value;T.inicio=new Date().toISOString();T.codigo=T.codigo||codigo();show(1)};
+
+/* ---- 1 punto de partida ---- */
+const SL={clar:"clarV",idExp:"idExpV",idCom:"idComV"};
+Object.entries(SL).forEach(([id,v])=>$(id).oninput=e=>{T[id]=+e.target.value;$(v).textContent=T[id];$("t1b").disabled=["clar","idExp","idCom"].some(k=>T[k]==null)});
+$("t1b").onclick=()=>show(2);
+
+/* ---- 2 intereses ---- */
+function runIP(){bloque($("ipBox"),{key:"ip",items:IP_ITEMS,anclas:IP_ANCLAS,icon:true,ans:S.acts,pauseAt:[10,20],
+ pauseHTML:k=>`<div class="bq pausa"><div class="k">${k} de ${ACTS.length}</div>${radarSVG(perfil())}<p style="margin:6px 0 14px">Tu radar va tomando forma. ${k===10?"Faltan 20 actividades.":"Faltan las últimas 10."}</p><button class="btn primary block" data-cont>Seguir</button></div>`,
+ onAnswer:(it,v)=>{if(v==null)delete S.acts[it.id];else S.acts[it.id]=v;tSave()},
+ onDraw:()=>{$("liveRadar").innerHTML=radarSVG(perfil(),"s")},
+ onDone:()=>{T.ipDone=true;show(3)}})}
+
+/* ---- 3 radar ---- */
+function top2(p){return Object.entries(p).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0])}
+function renderRadar(){const p=perfil(),pl=esPlano(p),t=top2(p);
+ $("radarBox").innerHTML=`<div class="rc" style="text-align:center">${radarSVG(p)}</div>
+ ${pl?`<div class="rc"><h3>Tu radar está parejo</h3><p style="margin:0">Hoy te atraen varias cosas casi por igual. No es un problema: significa que el resto del test (lo que te atrae dentro de cada área, tu estilo y lo que te importa) va a pesar más en tu informe.</p></div>`
+ :`<div class="rc dark"><div class="eyebrow">Lo que más te atrae hoy</div><h3 style="color:#fff">${DIMS[t[0]]} · ${DIMS[t[1]]}</h3><p style="margin:0 0 8px">${DESC_DIM[t[0]]}</p><p style="margin:0">${DESC_DIM[t[1]]}</p></div>`}
+ <p class="small muted">Es tu foto de hoy, no una etiqueta: los intereses se mueven con la experiencia. Ahora vamos a afinarla.</p>`}
+
+$("t3b").onclick=()=>show(4);
+/* ---- 4 zoom ---- */
+let zTodas=false;
+function renderZoomT(){const p=perfil();const areas=zTodas?["R","I","A","S","E","C"]:(esPlano(p)?["R","I","A","S","E","C"]:top2(p));T.zoom=T.zoom||[];T.zno=T.zno||[];
+ $("zMas").classList.toggle("hidden",zTodas||esPlano(p));
+ $("zBox").innerHTML=areas.map(k=>`<div class="zarea"><p class="small" style="margin:14px 0 6px"><b>${DIMS[k]}</b></p><div class="zchips">${ZOOM[k].map(s=>{const on=T.zoom.includes(s[0]);return `<button class="chip zc${on?" sel":""}" data-zs="${s[0]}" aria-pressed="${on}"><span>${esc(s[1])}</span><small>${esc(s[2])}</small></button>`}).join("")}<button class="chip zc zno${T.zno.includes(k)?" sel":""}" data-zn="${k}"><span>Ninguna me atrae</span></button></div></div>`).join("")}
+$("zBox").onclick=e=>{const b=e.target.closest("[data-zs],[data-zn]");if(!b)return;
+ if(b.dataset.zs){const id=b.dataset.zs,k=ZSUB[id].k;T.zoom=T.zoom.includes(id)?T.zoom.filter(x=>x!==id):[...T.zoom,id];T.zno=T.zno.filter(x=>x!==k)}
+ else{const k=b.dataset.zn;if(T.zno.includes(k))T.zno=T.zno.filter(x=>x!==k);else{T.zno.push(k);T.zoom=T.zoom.filter(id=>ZSUB[id].k!==k)}}
+ tSave();renderZoomT()};
+$("zMas").onclick=()=>{zTodas=true;renderZoomT()};
+$("t4b").onclick=()=>show(5);
+
+/* ---- 5 estilo ---- */
+function bfScores(ans){const o={};["E","A","C","O"].forEach(f=>{let t=0,n=0;BF_ITEMS.filter(x=>x[2]===f).forEach(([id,_t,_f,inv])=>{const v=ans[id];if(v!=null){t+=inv?6-v:v;n++}});o[f]=n>=3?t/n:null});return o}
+function banda(m){return m==null?null:m<2.6?"b":m<3.6?"m":"a"}
+function runBF(){bloque($("bfBox"),{key:"bf",items:BF_ITEMS.map(([id,t])=>({id,t})),anclas:BF_ANCLAS,valores:[1,2,3,4,5],barras:true,ans:T.bf||{},
+ onAnswer:(it,v,st)=>{T.bf={...st.ans};tSave()},
+ onDone:ans=>{T.bf=ans;const sc=bfScores(ans);const f=["E","A","C","O"].filter(k=>sc[k]!=null);
+  $("bfFb").innerHTML=f.length?`<div class="rc dark"><div class="eyebrow">Tu estilo, en corto</div>${f.slice(0,2).map(k=>`<p style="margin:0 0 6px">${BF_TXT[k][banda(sc[k])]}</p>`).join("")}<p class="small" style="margin:6px 0 0;opacity:.85">El detalle completo va en tu informe.</p></div>`:"";show(6)}})}
+
+/* ---- 6 valores ---- */
+function renderVal(){T.val=T.val||[];$("vord").innerHTML=VALORES.map(([id,n,d])=>{const k=T.val.indexOf(id);return `<button data-val="${id}" class="${k>=0?"on":""}"><span class="nb">${k>=0?k+1:""}</span><span><b>${n}:</b> ${d}</span></button>`}).join("");$("t6b").disabled=T.val.length<VALORES.length}
+$("vord").onclick=e=>{const b=e.target.closest("[data-val]");if(!b)return;if(!T.val.includes(b.dataset.val))T.val.push(b.dataset.val);tSave();renderVal()};
+$("vReset").onclick=()=>{T.val=[];renderVal()};
+$("t6b").onclick=()=>show(7);
+
+/* ---- 7 sentido · 8 decidir ---- */
+function runSen(){bloque($("senBox"),{key:"sen",items:SEN_ITEMS.map(([id,t])=>({id,t})),anclas:DESC_ANCLAS,valores:[1,2,3,4,5],barras:true,enprueba:true,ans:T.sen||{},
+ onAnswer:(it,v,st)=>{T.sen={...st.ans};tSave()},onDone:ans=>{T.sen=ans;show(8)}})}
+function runAut(){bloque($("autBox"),{key:"aut",items:AUT_ITEMS.map(([id,t])=>({id,t})),anclas:DESC_ANCLAS,valores:[1,2,3,4,5],barras:true,enprueba:true,ans:T.aut||{},
+ onAnswer:(it,v,st)=>{T.aut={...st.ans};tSave()},onDone:ans=>{T.aut=ans;show(9)}})}
+
+/* ---- 9 realidad ---- */
+function renderDifs(){T.difs=T.difs||[];$("difs").innerHTML=DIFS.map((d,i)=>`<button class="chip${T.difs.includes(i)?" sel":""}" data-d="${i}" aria-pressed="${T.difs.includes(i)}">${d}</button>`).join("");
+ $("paes").innerHTML=PAES_OPC.map(([v,e,t])=>`<button class="opt${T.paes===v?" sel":""}" data-p="${v}"><span class="e">${e}</span><span>${t}</span></button>`).join("");$("t9b").disabled=!T.paes}
+$("difs").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;const i=+b.dataset.d;T.difs=T.difs.includes(i)?T.difs.filter(x=>x!==i):[...T.difs,i];tSave();renderDifs()};
+$("paes").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;T.paes=b.dataset.p;tSave();renderDifs()};
+$("t9b").onclick=()=>show(10);
+
+/* ---- 10 reflexiones ---- */
+["r1","r2","r3"].forEach(id=>$(id).addEventListener("input",()=>{T.refl=T.refl||{};T.refl[id]=$(id).value;tSave()}));
+$("t10b").onclick=()=>{T.fin=new Date().toISOString();show(11)};
+
+/* ---- 11 informe ---- */
+function rutasInforme(p){const pl=esPlano(p);const subs=T.zoom||[];
+ if(pl){const base=CARRERAS.filter(c=>c.c).map(c=>({...c,af:null,zc:zCalza(c,subs)})).filter(c=>c.zc.length).sort((a,b)=>b.zc.length-a.zc.length||((b.emp??0)-(a.emp??0)));
+  const principal=[],tipos=new Set();base.forEach(c=>{if(principal.length<5&&!tipos.has(c.t)){principal.push(c);tipos.add(c.t)}});base.forEach(c=>{if(principal.length<5&&!principal.includes(c))principal.push(c)});
+  return {pl,principal,otras:[],zoomR:[]}}
+ const rk=ranking(p).map(c=>({...c,zc:zCalza(c,subs)}));let principal,otras;
+ if(T.paes==="no"){principal=rk.filter(c=>c.t!=="U").slice(0,5);otras=rk.filter(c=>c.t==="U").slice(0,2)}
+ else{principal=rk.slice(0,5);otras=rk.filter(c=>c.t!=="U"&&!principal.includes(c)).slice(0,2)}
+ const ya=new Set([...principal,...otras].map(c=>c.n+"|"+c.t));
+ const zoomR=subs.length?rk.slice(0,25).filter(c=>c.zc.length&&!ya.has(c.n+"|"+c.t)).sort((a,b)=>b.zc.length-a.zc.length||b.af-a.af).slice(0,3):[];
+ return {pl,principal,otras,zoomR}}
+function porQue(c,p){const out=[];if(c.c&&!esPlano(p)){const d=[...c.c].slice(0,2).filter(k=>p[k]>=50).map(k=>DSHORT[k].toLowerCase());if(d.length)out.push("calza con tu interés en "+d.join(" y "))}
+ if(c.zc&&c.zc.length)out.push("con lo que marcaste: "+c.zc.slice(0,2).map(id=>ZSUB[id].lb.toLowerCase()).join(" · "));return out.length?out.join("; ")+".":""}
+function barra(pct){return `<span class="ibar"><i style="width:${Math.max(3,Math.min(100,pct))}%"></i></span>`}
+function fechaHoy(){return new Date().toLocaleDateString("es-CL",{day:"numeric",month:"long",year:"numeric"})}
+function renderInforme(){const p=perfil(),t=top2(p);const {pl,principal,otras,zoomR}=rutasInforme(p);
+ const sc=bfScores(T.bf||{});const senM=mediaEsc(T.sen||{},SEN_ITEMS.filter(x=>!["SEN09","SEN10"].includes(x[0])));const autM=mediaEsc(T.aut||{},AUT_ITEMS.filter(x=>x[0]!=="AUT10"));
+ const refl=T.refl||{};const alerta=ALERTA.test(norm(Object.values(refl).join(" ")));
+ const est=T.idExp>=5?(T.idCom>=5?"logro":"moratoria"):(T.idCom>=5?"hipoteca":"difusion");
+ const val=(T.val||[]).map(id=>VALORES.find(v=>v[0]===id));
+ const zl=(T.zoom||[]).map(id=>ZSUB[id].lb);
+ const facts=(T.difs||[]).filter(i=>FACT_DIF[i]).slice(0,3).map(i=>FACT_DIF[i]);
+ const rCard=c=>routeCard(c,{af:!pl,why:porQue(c,p)});
+ const mision=principal[0]?encodeURIComponent(`Hola, estoy explorando qué estudiar y me interesa ${principal[0].n}. ¿Te puedo hacer 5 preguntas sobre cómo es estudiar o trabajar en eso? Son 15 minutos.`):"";
+ const plan=[
+  principal[0]?`<b>Esta semana:</b> conversa 15 minutos con alguien que estudie o trabaje en <b>${esc(principal[0].n)}</b> o en otra de tus rutas. Pregúntale cómo es un día normal, qué le gusta y qué no, y qué te recomendaría hacer ahora.`:`<b>Esta semana:</b> elige un área que te dé curiosidad y conversa 15 minutos con alguien que trabaje en ella.`,
+  `<b>Compara dos rutas</b> en el explorador de carreras: empleabilidad, duración real, arancel y dónde estudiarlas en ${esc(T.region||"tu región")}.`,
+  (T.difs||[]).includes(6)?`<b>Revisa el financiamiento:</b> antes de matricularte, confirma en gratuidad.cl si la institución está adscrita a Gratuidad.`:(T.difs||[]).includes(5)?`<b>Calcula tu puntaje ponderado</b> en la ficha de cada carrera: cada una pondera distinto tus notas, tu ranking y cada prueba.`:`<b>Conversa este informe con tu familia</b> o con alguien de confianza: no para que decidan por ti, sino para que te ayuden a abrir puertas.`];
+ const share=encodeURIComponent(`Hice el Test Radar Vocacional. Me atrae ${pl?"un poco de todo":DIMS[t[0]].toLowerCase()+" y "+DIMS[t[1]].toLowerCase()}. Rutas para explorar: ${principal.slice(0,3).map(c=>c.n).join(", ")}. ${location.origin+location.pathname}`);
+ $("informe").innerHTML=`${alerta?SUPPORT_HTML:""}
+ <div class="inf-head"><div class="eyebrow">Informe · Test Radar Vocacional</div><h1 style="font-size:clamp(1.8rem,6vw,2.4rem)">Tu radar vocacional</h1>
+ <p class="small muted" style="margin:0">${fechaHoy()} · Código ${esc(T.codigo||"")} · ${{"3medio":"3° medio","4medio":"4° medio",egresado:"Egresado/a",otro:""}[T.nivel]||""} · ${esc(T.region||"")}</p></div>
+
+ <div class="rc dark"><div class="eyebrow">En corto</div>
+ <p style="margin:0 0 6px">${pl?"Hoy te atraen varias áreas casi por igual.":`Lo que más te atrae hoy es <b>${DIMS[t[0]].toLowerCase()}</b> y <b>${DIMS[t[1]].toLowerCase()}</b>.`}${zl.length?` Dentro de eso marcaste: <b>${esc(zl.slice(0,4).join(", ").toLowerCase())}</b>.`:""}</p>
+ ${val.length?`<p style="margin:0 0 6px">En un trabajo, lo que más te importa es <b>${val[0][1].toLowerCase()}</b> y <b>${val[1][1].toLowerCase()}</b>.</p>`:""}
+ <p style="margin:0">Tu claridad de partida es <b>${T.clar}/10</b>. ${ID_TXT[est]}</p></div>
+
+ <h2 class="inf-h">1. Tus intereses</h2>
+ <div class="rc" style="text-align:center">${radarSVG(p)}</div>
+ <div class="rc">${["R","I","A","S","E","C"].sort((a,b)=>p[b]-p[a]).map(k=>`<div class="irow"><span>${DIMS[k]}</span>${barra(p[k])}<b>${p[k]}</b></div>`).join("")}
+ <p class="small muted" style="margin:10px 0 0">Basado en 30 actividades del O*NET Mini Interest Profiler (adaptación al español de Chile en validación). ${pl?"":esc(DESC_DIM[t[0]])}</p></div>
+ ${zl.length?`<div class="rc"><h3>Lo que te atrae dentro de tus áreas</h3><p style="margin:0">${esc(zl.join(" · "))}</p></div>`:""}
+
+ <h2 class="inf-h">2. Tu estilo para estudiar y trabajar</h2>
+ <div class="rc">${["E","A","C","O"].filter(k=>sc[k]!=null).map(k=>`<div class="bfrow"><div class="irow"><span>${BF_TXT[k].n}</span>${barra((sc[k]-1)/4*100)}</div><p class="small" style="margin:2px 0 12px">${BF_TXT[k][banda(sc[k])]}</p></div>`).join("")}
+ <p class="small muted" style="margin:0">Basado en 16 frases del Mini-IPIP (IPIP, dominio público; adaptación al español de Chile en validación). Describe tendencias, no capacidades, y no se usa para elegir carreras.</p></div>
+
+ <h2 class="inf-h">3. Lo que más te importa</h2>
+ <div class="rc">${val.map((v,i)=>`<div class="vrow"><span class="nb">${i+1}</span><span><b>${v[1]}:</b> ${v[2]}</span></div>`).join("")}
+ ${val.length?`<p class="small" style="margin:10px 0 0">Cuando compares carreras, pregunta si en ese trabajo hay <b>${val[0][1].toLowerCase()}</b> y <b>${val[1][1].toLowerCase()}</b>. Los valores cambian con la experiencia: es tu foto de hoy.</p>`:""}</div>
+
+ <h2 class="inf-h">4. Tu «para qué» y cómo vas decidiendo</h2>
+ <div class="rc"><p style="margin:0 0 8px">${SEN_FB[rango3(senM)]}</p><p style="margin:0 0 8px">${AUT_FB[rango3(autM)]}</p>${((T.aut||{}).AUT10||0)>=4?`<p style="margin:0 0 8px">${AUT_RUM}</p>`:""}
+ <p class="small muted" style="margin:0">${PIE_NORTEA}</p></div>
+
+ <h2 class="inf-h">5. Rutas para explorar</h2>
+ <p class="small muted">${pl?"Salen de lo que marcaste dentro de cada área, no de un puntaje: úsalas para explorar.":T.paes==="no"?"Como no piensas rendir la PAES, priorizamos institutos profesionales y CFT, que en general no la exigen. Más abajo, dos opciones universitarias por si cambias de idea.":"Ordenadas por afinidad con tu radar de intereses. El % es afinidad, no probabilidad de éxito."}</p>
+ ${principal.length?principal.map(rCard).join(""):`<div class="rc"><p style="margin:0">No marcaste sub-áreas, así que no te mostramos un listado: sería adivinar. Recorre el explorador de carreras por área.</p></div>`}
+ ${otras.length?`<h3 style="margin-top:16px">${T.paes==="no"?"Si más adelante rindes la PAES":"Rutas más cortas (IP y CFT)"}</h3>${otras.map(c=>routeCard(c,{af:!pl,short:c.t!=="U",why:porQue(c,p)})).join("")}`:""}
+
+ ${zoomR.length?`<h3 style="margin-top:16px">Porque marcaste ${esc(ZSUB[T.zoom[0]].lb.toLowerCase())}${T.zoom.length>1?" y más":""}</h3><p class="small muted">Salen de tus 25 rutas más cercanas según el radar y calzan con lo que marcaste. No cambian la lista de arriba.</p>${zoomR.map(rCard).join("")}`:""}
+
+ ${facts.length?`<h2 class="inf-h">6. Sobre lo que te frena</h2>${facts.map(f=>`<div class="fact"><b class="t">${f[0]}</b>${f[1]}<div class="src">Fuente: ${f[2]}</div></div>`).join("")}`:""}
+
+ <h2 class="inf-h">${facts.length?7:6}. Tu plan para las próximas 2 semanas</h2>
+ <div class="rc"><ol class="tlist">${plan.map(x=>`<li>${x}</li>`).join("")}</ol>
+ ${mision?`<a class="btn primary block noprint" href="https://wa.me/?text=${mision}" target="_blank" rel="noopener">Pedir la conversación por WhatsApp</a>`:""}</div>
+ ${(refl.r1||refl.r2||refl.r3)?`<div class="rc"><h3>Tus palabras</h3>${["r1","r2","r3"].filter(k=>refl[k]).map(k=>`<p class="quote">"${esc(refl[k].slice(0,240))}"</p>`).join("")}<p class="small muted" style="margin:0">Léelas junto a tus rutas: a veces la mejor pista está aquí.</p></div>`:""}
+
+ <div class="rc"><h3>Lo que este informe es, y lo que no es</h3><p class="small" style="margin:0">Es una herramienta de <b>orientación exploratoria</b> para ayudarte a pensar, no un diagnóstico ni una prueba de capacidades. Los cuestionarios están en adaptación y validación para Chile, y la relación entre intereses y carreras es preliminar. Ninguna carrera queda descartada por este informe: si algo no te representa, confía en tu criterio y conversa con alguien de confianza.</p></div>
+
+ <div class="noprint inf-acc">
+  <button class="btn gold block" id="btnPdf">Guardar como PDF</button>
+  <a class="btn ghost block" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">Compartir el resumen por WhatsApp</a>
+  <a class="btn ghost block" href="../#explorar">Explorar las carreras en detalle</a>
+  <button class="lnk" id="btnNuevo" style="margin-top:8px">Hacer el test de nuevo</button>
+ </div>`;
+ $("btnPdf").onclick=()=>window.print();
+ $("btnNuevo").onclick=()=>{if(!$("btnNuevo").dataset.ok){$("btnNuevo").dataset.ok=1;$("btnNuevo").textContent="Toca de nuevo para borrar tus respuestas y empezar de cero";return}try{localStorage.removeItem(KEY)}catch(e){}location.reload()}}
+
+const RENDER={2:runIP,3:renderRadar,4:renderZoomT,5:runBF,6:renderVal,7:runSen,8:runAut,9:renderDifs,11:renderInforme};
+
+/* ---- arranque y reanudación ---- */
+(function init(){const prev=tLoad();
+ if(prev&&prev.step>0){Object.assign(T,prev);S.acts=prev.ip||{};NE=new Set(prev.ne||[]);
+  ["clar","idExp","idCom"].forEach(k=>{if(T[k]!=null){$(k).value=T[k];$(SL[k]).textContent=T[k]}});$("t1b").disabled=["clar","idExp","idCom"].some(k=>T[k]==null);
+  ["r1","r2","r3"].forEach(k=>{if(T.refl&&T.refl[k])$(k).value=T.refl[k]});
+  if(prev.step>=11){show(11)}else{
+   $("resumeBox").innerHTML=`<div class="rc goldc"><h3>Tienes un test a medio camino</h3><p>Vas en el paso ${prev.step} de ${PASOS-1}.</p><button class="btn primary block" id="seguir">Seguir donde quedé</button><button class="lnk" id="borrar" style="margin-top:8px">Empezar de cero</button></div>`;
+   $("seguir").onclick=()=>show(prev.step);$("borrar").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+   if(T.nivel)$("nivel").value=T.nivel;if(T.region)$("region").value=T.region;document.querySelector('.tstep[data-t="0"]').classList.add("on")}}
+ else show(0);
+ cargarCatalogo()})();
+function route(){if(T.step===11)renderInforme()}
+
+</script>
+</body>
+</html>

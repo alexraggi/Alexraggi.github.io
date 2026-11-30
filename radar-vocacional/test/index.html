@@ -289,6 +289,7 @@ table.cmp td.tx{font-size:.84rem;color:var(--ink)}
 .kv{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;padding:3px 0;border-bottom:1px dashed var(--line)}.kv span{color:var(--muted)}.kv b{text-align:right}
 details.infd{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin:10px 0}details.infd>summary{cursor:pointer;font-weight:700;color:var(--navy);list-style-position:outside}details.infd[open]>summary{margin-bottom:10px}details.infd .rc{border:0;padding:0;box-shadow:none;margin:0}
 #heroRadar svg{width:140px;height:140px}
+.fbops{display:grid;gap:8px}.fbops.f3{grid-template-columns:repeat(3,1fr)}.fbops.f3 .opt{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 6px}.fbops .opt{padding:10px 14px}.fbchips{display:flex;flex-wrap:wrap;gap:8px}
 </style>
 </head>
 <body>
@@ -655,6 +656,30 @@ async function tSesion(){if(!okEnvio())return null;if(T.ses&&T.sesT&&Date.now()-
 function okEnvio(){return !!T.ayuda&&["16-17","18+"].includes(T.edad)}
 async function tEv(evento,props,paso){if(!okEnvio())return;const s=await tSesion();if(!s)return;
  rpc("atlas_evento",{p_session:s,p_evento:evento,p_props:props||null,p_step:paso!=null?"test-"+paso:null,p_duration_ms:null,p_ts_cliente:new Date().toISOString()})}
+/* Opinión obligatoria para ver el informe completo (decisión del fundador, 30-nov). Solo alternativas: nunca texto libre. */
+const FBQ=[["util","¿Qué tan útil te ha parecido hasta ahora?",[[1,"😩","Una pérdida de tiempo"],[2,"😕","Poco útil"],[3,"😐","Más o menos"],[4,"🙂","Útil"],[5,"🤩","Muy útil"]]],
+ ["aprendi","¿Descubriste algo nuevo sobre ti o sobre las carreras?",[["si","💡","Sí"],["poco","🤏","Un poco"],["no","🤷","No"]]],
+ ["recom","¿Se lo recomendarías a un amigo o amiga?",[["si","👍","Sí"],["talvez","🤔","Tal vez"],["no","👎","No"]]]];
+const FBM=[["largo","Es muy largo"],["confuso","Algunas preguntas no se entienden"],["noyo","Los resultados no me representan"],["faltan","Faltan carreras u opciones"],["info","Quiero más información de cada carrera"],["nada","Nada, está bien así"]];
+function fbListo(){const r=T.fbR||{};return FBQ.every(q=>r[q[0]]!=null)}
+function fbHTML(){const r=T.fbR||{};return `<div class="rc goldc noprint" id="fbBox"><div class="eyebrow">Para ver tu informe completo</div>
+ <h3 style="margin:4px 0 6px">Cuéntanos qué te pareció (30 segundos)</h3>
+ <p class="small muted" style="margin:0 0 10px">Abajo te esperan la comparación de tus opciones, tu plan para las próximas 2 semanas, tu radar completo y el PDF. Tu opinión nos dice si este test sirve de verdad.</p>
+ ${FBQ.map(([k,q,ops])=>`<p class="q" style="font-size:1rem;margin:14px 0 8px">${q}</p><div class="fbops${ops.length===3?" f3":""}">${ops.map(([v,e,t])=>`<button class="opt${r[k]===v?" sel":""}" data-fk="${k}" data-fv="${v}"><span class="e">${e}</span><span>${t}</span></button>`).join("")}</div>`).join("")}
+ <p class="q" style="font-size:1rem;margin:14px 0 8px">¿Qué mejorarías? <span class="small muted">(opcional, puedes marcar varias)</span></p>
+ <div class="fbchips">${FBM.map(([v,t])=>`<button class="chip${(r.mejorar||[]).includes(v)?" sel":""}" data-fm="${v}">${t}</button>`).join("")}</div>
+ <button class="btn gold block" id="fbGo" style="margin-top:16px" ${fbListo()?"":"disabled"}>Ver mi informe completo</button>
+ ${fbListo()?"":`<p class="small muted" style="text-align:center;margin:6px 0 0">Responde las 3 preguntas para continuar.</p>`}</div>`}
+function fbBind(){document.querySelectorAll("#fbBox [data-fk]").forEach(b=>b.onclick=()=>{T.fbR=T.fbR||{};const v=b.dataset.fv;T.fbR[b.dataset.fk]=isNaN(+v)?v:+v;tSave();fbRe()});
+ document.querySelectorAll("#fbBox [data-fm]").forEach(b=>b.onclick=()=>{T.fbR=T.fbR||{};const m=new Set(T.fbR.mejorar||[]);const v=b.dataset.fm;
+  if(m.has(v))m.delete(v);else{if(v==="nada")m.clear();else m.delete("nada");m.add(v)}T.fbR.mejorar=[...m];tSave();fbRe()});
+ const g=$("fbGo");if(g)g.onclick=()=>{if(!fbListo())return;T.fb=true;tSave();tOpinion();
+  $("fbBox").outerHTML=`<p class="small muted noprint" style="text-align:center">¡Gracias por tu opinión! Este es tu informe completo.</p>`;$("infResto").classList.remove("hidden");$("infResto").scrollIntoView({behavior:"smooth",block:"start"})}}
+function fbRe(){const y=window.scrollY;$("fbBox").outerHTML=fbHTML();fbBind();window.scrollTo(0,y)}
+async function tOpinion(){if(!okEnvio()||T.fbEnv)return;const s=await tSesion();if(!s)return;const r=T.fbR||{};
+ const x=await rpc("atlas_respuesta",{p_session:s,p_datos:{rol:"estudiante",semana:1,momento:"OPINION",nivel:T.nivel,edad_14_o_mas:true,consentimiento:true,version:APP_V,
+  datos:{util:r.util,aprendi:r.aprendi,recom:r.recom,mejorar:r.mejorar||[],edad:T.edad,region:T.region,op:(T.op||[]).length}}});
+ if(x&&x.ok){T.fbEnv=true;tSave()}}
 async function tEnviar(){if(!okEnvio()||T.enviado)return;const s=await tSesion();if(!s)return;const p=perfil();
  const est=T.idExp>=5?(T.idCom>=5?"logro":"moratoria"):(T.idCom>=5?"hipoteca":"difusion");
  const min=T.inicio?Math.round((Date.now()-new Date(T.inicio).getTime())/60000):null;
@@ -795,6 +820,8 @@ function renderInforme(){const p=perfil(),t=top2(p);const {pl,principal,otras,zo
  ${zoomR.length?`<h3 style="margin-top:16px">Porque marcaste ${esc(ZSUB[T.zoom[0]].lb.toLowerCase())}${T.zoom.length>1?" y más":""}</h3><p class="small muted">Salen de tus 25 rutas más cercanas según el radar y calzan con lo que marcaste. No cambian la lista de arriba.</p>${zoomR.map(rCard).join("")}`:""}
  </details>`:""}
 
+ ${T.fb?"":fbHTML()}
+<div id="infResto" class="${T.fb?"":"hidden"}">
  ${opcionesHTML(p,{principal,otras,zoomR})}
 
  <h2 class="inf-h">Tu plan para las próximas 2 semanas</h2>
@@ -834,7 +861,9 @@ ${facts.map(f=>`<div class="fact"><b class="t">${f[0]}</b>${f[1]}<div class="src
   <a class="btn ghost block" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">Invitar a alguien por WhatsApp</a>
   <a class="btn ghost block" href="../#explorar">Explorar las carreras en detalle</a>
   <button class="lnk" id="btnNuevo" style="margin-top:8px">Hacer el test de nuevo</button>
- </div>`;
+ </div>
+</div>`;
+ if(!T.fb)fbBind();
  const inApp=/FBAN|FBAV|Instagram|FB_IAB/.test(navigator.userAgent||"");
  if(inApp){$("btnPdf").outerHTML=`<p class="small" style="text-align:center;margin:0 0 6px">Para guardar tu informe en PDF, abre esta página en Chrome o Safari (menú ⋯ → «Abrir en el navegador»). Tus respuestas siguen guardadas.</p>`}else $("btnPdf").onclick=()=>{document.querySelectorAll("#informe details").forEach(d=>d.open=true);setTimeout(()=>window.print(),50)};
  if($("btnZoom"))$("btnZoom").onclick=()=>{T.volverInf=true;show(4)};

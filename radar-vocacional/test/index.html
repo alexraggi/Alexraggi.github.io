@@ -306,9 +306,11 @@ table.cmp td.tx{font-size:.84rem;color:var(--ink)}
     <select id="nivel"><option value="">Elige una opción</option><option value="3medio">3° medio</option><option value="4medio">4° medio</option><option value="egresado">Ya salí del colegio</option><option value="otro">Otro</option></select>
     <label class="field" for="region">¿En qué región vives?</label>
     <select id="region"></select>
-    <label class="check"><input type="checkbox" id="edad14"> <span>Tengo 14 años o más.</span></label>
-    <label class="check"><input type="checkbox" id="acepto"> <span>Entiendo que es <b>orientación, no un diagnóstico</b>. No me piden mi nombre y <b>mis respuestas quedan solo en este dispositivo</b>.</span></label>
+    <label class="field" for="edad">¿Cuántos años tienes?</label>
+    <select id="edad"><option value="">Elige una opción</option><option value="<14">Menos de 14</option><option value="14-15">14 o 15</option><option value="16-17">16 o 17</option><option value="18+">18 o más</option></select>
     <p id="menor14" class="hint hidden" style="color:var(--alert)">Si tienes menos de 14 años, hazlo junto a tu mamá, papá o apoderado.</p>
+    <label class="check"><input type="checkbox" id="acepto"> <span>Entiendo que es <b>orientación, no un diagnóstico</b>, y que no me piden mi nombre.</span></label>
+    <label class="check" id="ayudarBox"><input type="checkbox" id="ayudar"> <span><b>Opcional, desde los 16 años: ayudar a mejorar el test.</b> Mis respuestas se envían sin nombre, con un código al azar. <b>Lo que escriba en las preguntas abiertas no se envía.</b> <a href="privacidad.html" target="_blank" rel="noopener">Cómo se usan los datos</a>. Si no lo marco, todo queda solo en este dispositivo.</span></label>
     <button class="btn gold block" id="t0b" disabled>Comenzar</button>
   </section>
 
@@ -395,7 +397,7 @@ table.cmp td.tx{font-size:.84rem;color:var(--ink)}
   <!-- 10 · reflexiones -->
   <section class="tstep" data-t="10">
     <div class="eyebrow">Tres preguntas para pensar</div>
-    <p class="hint">Son opcionales, pero son las que más le dan sentido a tu informe. Lo que escribas queda solo en este dispositivo.</p>
+    <p class="hint">Son opcionales, pero son las que más le dan sentido a tu informe. Lo que escribas aquí <b>nunca se envía</b>: queda solo en este dispositivo.</p>
     <label class="field" for="r1">¿En qué actividad se te pasa el tiempo volando, y en cuál miras el reloj?</label>
     <textarea id="r1" maxlength="500"></textarea>
     <label class="field" for="r2">Si pudieras arreglar un problema del mundo o de tu entorno, ¿cuál sería?</label>
@@ -586,14 +588,30 @@ function tLoad(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(
 function tSave(){try{T.ip=S.acts;T.ne=[...NE];localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}}
 function show(n){T.step=n;document.querySelectorAll(".tstep").forEach(s=>s.classList.toggle("on",+s.dataset.t===n));
  $("prog").classList.toggle("hidden",n===0||n===11);$("progBar").style.width=Math.round(n/PASOS*100)+"%";$("progTxt").textContent=`Paso ${n} de ${PASOS-1} · ~${MIN_REST[n]} min`;
- tSave();window.scrollTo(0,0);RENDER[n]&&RENDER[n]()}
+ tSave();window.scrollTo(0,0);RENDER[n]&&RENDER[n]();if(n>0)tEv("step_viewed",{paso:n,test:true},n);if(n===11)tEnviar()}
 document.querySelectorAll("[data-tback]").forEach(b=>b.onclick=()=>show(T.step-1));
 
 /* ---- 0 inicio ---- */
 $("region").innerHTML=`<option value="">Elige tu región</option>`+REGIONES.map(r=>`<option${r==="Maule"?"":""}>${r}</option>`).join("");
-function chk0(){$("t0b").disabled=!($("acepto").checked&&$("edad14").checked&&$("nivel").value&&$("region").value);$("menor14").classList.toggle("hidden",$("edad14").checked||!$("acepto").checked)}
-["acepto","edad14","nivel","region"].forEach(id=>$(id).addEventListener("change",chk0));
-$("t0b").onclick=()=>{T.nivel=$("nivel").value;T.region=$("region").value;T.inicio=new Date().toISOString();T.codigo=T.codigo||codigo();show(1)};
+function puedeAyudar(){return ["16-17","18+"].includes($("edad").value)}
+function chk0(){const e=$("edad").value;$("t0b").disabled=!($("acepto").checked&&e&&$("nivel").value&&$("region").value);$("menor14").classList.toggle("hidden",e!=="<14");
+ $("ayudar").disabled=!puedeAyudar();if(!puedeAyudar())$("ayudar").checked=false;$("ayudarBox").style.opacity=puedeAyudar()?1:.5}
+["acepto","edad","nivel","region","ayudar"].forEach(id=>$(id).addEventListener("change",chk0));chk0();
+$("t0b").onclick=async()=>{T.nivel=$("nivel").value;T.region=$("region").value;T.edad=$("edad").value;T.ayuda=puedeAyudar()&&$("ayudar").checked;T.inicio=T.inicio||new Date().toISOString();T.codigo=T.codigo||codigo();
+ if(T.ayuda){await tSesion();tEv("consent_accepted",{test:true,edad:T.edad})}show(1)};
+/* ---- envío anónimo opcional (solo con la casilla, 16+; nunca texto libre) ---- */
+async function tSesion(){if(!T.ayuda)return null;if(T.ses&&T.sesT&&Date.now()-T.sesT<36e5*36)return T.ses;
+ const r=await rpc("atlas_iniciar",{p_codigo:T.codigo,p_curso:null,p_app_version:APP_V,p_instrument_version:INST_V});
+ if(r&&r.session_id){T.ses=r.session_id;T.sesT=Date.now();tSave()}return T.ses||null}
+async function tEv(evento,props,paso){if(!T.ayuda)return;const s=await tSesion();if(!s)return;
+ rpc("atlas_evento",{p_session:s,p_evento:evento,p_props:props||null,p_step:paso!=null?"test-"+paso:null,p_duration_ms:null,p_ts_cliente:new Date().toISOString()})}
+async function tEnviar(){if(!T.ayuda||T.enviado)return;const s=await tSesion();if(!s)return;const p=perfil();
+ const est=T.idExp>=5?(T.idCom>=5?"logro":"moratoria"):(T.idCom>=5?"hipoteca":"difusion");
+ const min=T.inicio?Math.round((Date.now()-new Date(T.inicio).getTime())/60000):null;
+ const r=await rpc("atlas_respuesta",{p_session:s,p_datos:{rol:"estudiante",semana:1,momento:"TEST",nivel:T.nivel,edad_14_o_mas:true,consentimiento:true,version:APP_V,claridad:T.clar,estado:est,
+  dificultades:(T.difs||[]).map(i=>DIFS[i]),intereses:p,
+  datos:{ip:Object.fromEntries(ACTS.map((a,i)=>[a[2],S.acts[i]??null])),bf:T.bf||{},sen:T.sen||{},aut:T.aut||{},val:T.val||[],zoom:T.zoom||[],zno:T.zno||[],paes:T.paes||null,exp:T.idExp,com:T.idCom,edad:T.edad,region:T.region,ne:[...NE],min,plano:esPlano(p)}}});
+ if(r&&r.ok){T.enviado=true;tSave();const n=$("envOk");if(n)n.classList.remove("hidden")}}
 
 /* ---- 1 punto de partida ---- */
 const SL={clar:"clarV",idExp:"idExpV",idCom:"idComV"};
@@ -731,6 +749,7 @@ function renderInforme(){const p=perfil(),t=top2(p);const {pl,principal,otras,zo
 
  <div class="rc"><h3>Lo que este informe es, y lo que no es</h3><p class="small" style="margin:0">Es una herramienta de <b>orientación exploratoria</b> para ayudarte a pensar, no un diagnóstico ni una prueba de capacidades. Los cuestionarios están en adaptación y validación para Chile, y la relación entre intereses y carreras es preliminar. Ninguna carrera queda descartada por este informe: si algo no te representa, confía en tu criterio y conversa con alguien de confianza.</p></div>
 
+ ${T.ayuda?`<p class="small muted noprint${T.enviado?"":" hidden"}" id="envOk">Gracias: tus respuestas, sin nombre y sin lo que escribiste, se enviaron para mejorar el test.</p>`:""}
  <div class="noprint inf-acc">
   <button class="btn gold block" id="btnPdf">Guardar como PDF</button>
   <a class="btn ghost block" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">Compartir el resumen por WhatsApp</a>
@@ -750,7 +769,7 @@ const RENDER={2:runIP,3:renderRadar,4:renderZoomT,5:runBF,6:renderVal,7:runSen,8
   if(prev.step>=11){show(11)}else{
    $("resumeBox").innerHTML=`<div class="rc goldc"><h3>Tienes un test a medio camino</h3><p>Vas en el paso ${prev.step} de ${PASOS-1}.</p><button class="btn primary block" id="seguir">Seguir donde quedé</button><button class="lnk" id="borrar" style="margin-top:8px">Empezar de cero</button></div>`;
    $("seguir").onclick=()=>show(prev.step);$("borrar").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
-   if(T.nivel)$("nivel").value=T.nivel;if(T.region)$("region").value=T.region;document.querySelector('.tstep[data-t="0"]').classList.add("on")}}
+   if(T.nivel)$("nivel").value=T.nivel;if(T.region)$("region").value=T.region;if(T.edad)$("edad").value=T.edad;$("ayudar").checked=!!T.ayuda;chk0();document.querySelector('.tstep[data-t="0"]').classList.add("on")}}
  else show(0);
  cargarCatalogo()})();
 function route(){if(T.step===11)renderInforme()}

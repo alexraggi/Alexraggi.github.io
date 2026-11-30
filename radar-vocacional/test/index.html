@@ -290,6 +290,98 @@ table.cmp td.tx{font-size:.84rem;color:var(--ink)}
 details.infd{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin:10px 0}details.infd>summary{cursor:pointer;font-weight:700;color:var(--navy);list-style-position:outside}details.infd[open]>summary{margin-bottom:10px}details.infd .rc{border:0;padding:0;box-shadow:none;margin:0}
 #heroRadar svg{width:140px;height:140px}
 .fbops{display:grid;gap:8px}.fbops.f3{grid-template-columns:repeat(3,1fr)}.fbops.f3 .opt{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 6px}.fbops .opt{padding:10px 14px}.fbchips{display:flex;flex-wrap:wrap;gap:8px}
+/* ===== Tema "Radar" oscuro (30-nov): visual para jóvenes, legible y sin jerga clínica. Solo pantalla; la impresión sigue clara. ===== */
+@font-face{font-family:"Orbitron";font-weight:600;font-display:swap;src:url(fonts/orbitron-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Orbitron";font-weight:700;font-display:swap;src:url(fonts/orbitron-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Orbitron";font-weight:800;font-display:swap;src:url(fonts/orbitron-latin-800-normal.woff2) format("woff2")}
+@media screen{
+:root{--bg:#060b18;--card:#0d1729;--card2:#101d35;--ink:#e6edf6;--muted:#9fb0c6;--line:rgba(56,189,248,.22);--cy:#22d3ee;--cy2:#38bdf8;--gold:#e2b84a;--goldsoft:rgba(226,184,74,.12);--navy:#e6edf6;--navy2:#67e8f9;--ok:#34d399}
+html{background:var(--bg)}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse at 50% -10%,rgba(34,211,238,.16),transparent 55%),linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px);background-size:100% 100%,36px 36px,36px 36px;background-attachment:fixed;color:var(--ink)}
+h1,h2{font-family:"Orbitron",system-ui,sans-serif;color:#f8fafc;letter-spacing:.01em;font-weight:800}
+h1{text-shadow:0 0 22px rgba(34,211,238,.35)}
+h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;color:#f1f5f9}
+a{color:var(--navy2)}
+.eyebrow{font-family:"Orbitron",sans-serif;font-size:.72rem;letter-spacing:.16em;color:var(--cy);font-weight:700}
+.muted{color:var(--muted)}
+header.top{background:rgba(6,11,24,.86);border-bottom:1px solid var(--line)}
+.brand b{color:#f8fafc}.brand small{color:var(--muted)}
+.btn{border-radius:14px}
+.btn.primary{background:linear-gradient(135deg,#22d3ee,#3b82f6);color:#04101f;border:0;box-shadow:0 0 18px rgba(34,211,238,.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.gold{background:linear-gradient(135deg,#f5d06b,#e2b84a);color:#1a1405;border:0;box-shadow:0 0 22px rgba(226,184,74,.35)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--cy);color:#fff}
+.btn[disabled]{opacity:.45;box-shadow:none;filter:grayscale(.4)}
+.lnk{color:var(--muted)}
+.rc,.route,.fact,details.infd,.slider,.opsug button{background:linear-gradient(160deg,rgba(16,29,53,.92),rgba(10,18,34,.92));border:1px solid var(--line);color:var(--ink)}
+.rc{position:relative;box-shadow:0 0 24px rgba(34,211,238,.05)}
+.rc::before,.rc::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none}
+.rc::before{top:-1px;left:-1px;border-top:2px solid var(--cy);border-left:2px solid var(--cy);border-top-left-radius:var(--r)}
+.rc::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--cy);border-right:2px solid var(--cy);border-bottom-right-radius:var(--r)}
+details.infd .rc::before,details.infd .rc::after{display:none}
+.rc.dark{background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(59,130,246,.14));border:1px solid rgba(34,211,238,.45);color:#f1f5f9}
+.rc.dark .eyebrow{color:#67e8f9}
+.rc.goldc{background:linear-gradient(160deg,rgba(226,184,74,.12),rgba(16,29,53,.9));border-color:rgba(226,184,74,.5)}
+.rc.goldc::before,.rc.goldc::after{border-color:var(--gold)}
+.route:hover{border-color:var(--cy)}
+.route .meta,.route .why{color:var(--muted)}.route .meta b{color:#f1f5f9}
+.badge{background:rgba(34,211,238,.14)!important;color:#67e8f9!important}
+.b-IP{background:rgba(167,139,250,.16)!important;color:#c4b5fd!important}
+.b-CFT{background:rgba(52,211,153,.14)!important;color:#6ee7b7!important}
+.b-short{background:rgba(226,184,74,.16)!important;color:#f5d06b!important}
+.fact{border-left:4px solid var(--gold)}
+.quote{color:#e2e8f0}
+.opt,.bopts button,.tri3 button,.vord button,.pick,.tcard{background:var(--card2);border:1.5px solid var(--line);color:var(--ink)}
+.opt:hover,.bopts button:hover{border-color:rgba(34,211,238,.6)}
+.opt.sel,.bopts button.sel,.vord button.on,.tri3 button.sel{border-color:var(--cy);background:rgba(34,211,238,.13);box-shadow:0 0 16px rgba(34,211,238,.25)}
+.vord button .nb{background:rgba(148,163,184,.18);color:#e2e8f0}
+.vord button.on .nb{background:var(--cy);color:#04101f}
+.bopts button .lv i{background:rgba(148,163,184,.25)}.bopts button .lv i.on{background:var(--cy)}
+.chip{background:var(--card2);border:1.5px solid var(--line);color:var(--ink)}
+.chip.sel{background:var(--cy);border-color:var(--cy);color:#04101f;box-shadow:0 0 14px rgba(34,211,238,.35)}
+.opchip{background:rgba(34,211,238,.1);border-color:var(--cy);color:#f1f5f9}
+textarea,input[type=text],input[type=number],input[type=search],select{background:#0a1324;border:1.5px solid var(--line);color:var(--ink)}
+textarea:focus,input:focus,select:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(34,211,238,.2);outline:none}
+input[type=range]{accent-color:var(--cy)}
+.sv{font-family:"Orbitron",sans-serif;color:var(--cy);text-shadow:0 0 14px rgba(34,211,238,.4)}
+.tprog{background:rgba(6,11,24,.92);backdrop-filter:blur(6px)}
+.nit .bar,.ibar{background:rgba(148,163,184,.18)}
+.nit .bar i,.ibar i{background:linear-gradient(90deg,#22d3ee,#3b82f6);box-shadow:0 0 10px rgba(34,211,238,.5)}
+.nit span{color:var(--muted)}
+.support{background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.45);color:#fecdd3}
+.support h3{color:#fda4af}.support strong{color:#fff}
+.ok-a{color:#22d3ee}.ok-m{color:#5b9bc4}.ok-b{color:#475569}.ok-s{color:#64748b}
+.kv{border-bottom-color:rgba(56,189,248,.15)}
+details.infd>summary{color:#f1f5f9}
+footer{border-top-color:var(--line);color:var(--muted)}
+footer b,footer strong{color:#e2e8f0}
+.hint{color:var(--muted)}
+.check{color:var(--ink)}
+.tstep.on{animation:rvIn .35s ease-out both}
+@keyframes rvIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+svg polygon[stroke="#e4ded0"],svg line[stroke="#e4ded0"]{stroke:rgba(56,189,248,.25)}
+svg text[fill="#5d6876"]{fill:#9fb0c6}
+svg polygon[stroke="#C9A84C"]{stroke:#22d3ee;fill:rgba(34,211,238,.22);filter:drop-shadow(0 0 6px rgba(34,211,238,.6))}
+svg circle[fill="#1B3A5C"],svg circle[fill="#C9A84C"]{fill:#67e8f9}
+.lbrow{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-bottom:1px dashed rgba(56,189,248,.15)}
+.lbbtns{display:flex;gap:6px}
+.lbb{flex:1;min-height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:600 .82rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.lbb.on{border-color:#34d399;background:rgba(52,211,153,.14);color:#a7f3d0}
+.lbb.on2{border-color:#e2b84a;background:rgba(226,184,74,.14);color:#fde68a}
+.fam{border-color:rgba(226,184,74,.45)}
+}
+@media (prefers-reduced-motion:reduce){.tstep.on{animation:none}}
+/* Lado B en impresión */
+.lbrow{display:flex;flex-direction:column;gap:6px;padding:6px 0}.lbbtns{display:flex;gap:6px}
+@media screen{
+.swipe,.bq,.oppts,.inst{background:linear-gradient(160deg,rgba(16,29,53,.95),rgba(10,18,34,.95));border:1px solid rgba(34,211,238,.35);box-shadow:0 0 28px rgba(34,211,238,.08)}
+.swipe .a,.bq .it{color:#f8fafc}
+.welcome{background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(59,130,246,.14));border:1px solid rgba(34,211,238,.45)}
+.zfb{color:#f5d06b}
+.nemsg{color:#fde68a}
+.q{color:#f1f5f9}
+}
 </style>
 </head>
 <body>
@@ -343,13 +435,16 @@ details.infd{background:var(--card);border:1px solid var(--line);border-radius:v
   <!-- 1 · punto de partida -->
   <section class="tstep" data-t="1">
     <div class="eyebrow">Tu punto de partida</div>
-    <p class="q">¿Qué tan claro tienes lo que harás después del colegio?</p>
+    <p class="q">¿En qué punto estás hoy?</p>
+    <div class="opts" id="bloq"></div>
+    <div id="presBox" class="hidden"><p class="hint" style="margin-top:10px">¿De dónde viene la presión? Puedes marcar varias. Esto queda solo en tu celular.</p><div class="chips" id="pres"></div></div>
+    <p class="q" style="margin-top:22px">¿Qué tan claro tienes lo que harás después del colegio?</p>
     <div class="slider"><div class="sv" id="clarV">5</div><input type="range" id="clar" min="0" max="10" value="5" aria-label="Claridad de 0 a 10"><div class="sl"><span>Niebla total</span><span>Lo tengo muy claro</span></div></div>
     <label class="field" for="idExp">¿Cuánto has averiguado o probado distintas opciones de estudio o trabajo?</label>
     <div class="slider"><div class="sv" id="idExpV">5</div><input type="range" id="idExp" min="0" max="10" value="5" aria-label="Exploración de 0 a 10"><div class="sl"><span>Casi nada</span><span>Muchísimo</span></div></div>
     <label class="field" for="idCom">¿Qué tan decidido o decidida estás por una opción?</label>
     <div class="slider"><div class="sv" id="idComV">5</div><input type="range" id="idCom" min="0" max="10" value="5" aria-label="Compromiso de 0 a 10"><div class="sl"><span>Con ninguna</span><span>Totalmente con una</span></div></div>
-    <p class="hint">Mueve las tres barras. No hay respuesta correcta.</p>
+    <p class="hint">No hay respuesta correcta.</p>
     <div class="nav"><button class="btn ghost" data-tback>Atrás</button><button class="btn primary" id="t1b" disabled>Seguir</button></div>
   </section>
 
@@ -424,6 +519,7 @@ details.infd{background:var(--card);border:1px solid var(--line);border-radius:v
   <section class="tstep" data-t="10">
     <div class="eyebrow">Tus opciones</div>
     <p class="q">¿Ya tienes carreras en mente?</p>
+    <p class="hint hidden" id="opNudge" style="color:var(--gold);font-weight:600">Al comienzo nos dijiste que tienes opciones en mente: agrégalas aquí para compararlas.</p>
     <p class="hint">Si estás pensando en algunas, agrégalas (hasta 4). En tu informe vas a ver cómo calza cada una contigo, cómo se compara tu puntaje y qué te ofrece cada una y qué te falta averiguar. Si todavía no tienes, sigue sin problema.</p>
     <input id="opBus" type="search" placeholder="Ej: enfermería, mecánica, párvulos" autocomplete="off" aria-label="Buscar carrera">
     <div id="opSug" class="opsug"></div>
@@ -685,13 +781,21 @@ async function tEnviar(){if(!okEnvio()||T.enviado)return;const s=await tSesion()
  const min=T.inicio?Math.round((Date.now()-new Date(T.inicio).getTime())/60000):null;
  const r=await rpc("atlas_respuesta",{p_session:s,p_datos:{rol:"estudiante",semana:1,momento:"TEST",nivel:T.nivel,edad_14_o_mas:true,consentimiento:true,version:APP_V,claridad:T.clar,estado:null,
   dificultades:(T.difs||[]).map(i=>DIFS[i]),intereses:null,
-  datos:{ip:Object.fromEntries(ACTS.map((a,i)=>[a[2],S.acts[i]??null])),bf:T.bf||{},sen:T.sen||{},aut:T.aut||{},val:T.val||[],zoom:T.zoom||[],zno:T.zno||[],paes:T.paes||null,exp:T.idExp,com:T.idCom,edad:T.edad,region:T.region,ne:[...NE],min,op:T.op||[],simUso:Object.values(T.sim||{}).some(v=>+v>0)}}});
+  datos:{bloq:T.bloq||null,ip:Object.fromEntries(ACTS.map((a,i)=>[a[2],S.acts[i]??null])),bf:T.bf||{},sen:T.sen||{},aut:T.aut||{},val:T.val||[],zoom:T.zoom||[],zno:T.zno||[],paes:T.paes||null,exp:T.idExp,com:T.idCom,edad:T.edad,region:T.region,ne:[...NE],min,op:T.op||[],simUso:Object.values(T.sim||{}).some(v=>+v>0)}}});
  if(r&&r.ok){T.enviado=true;tSave();const n=$("envOk");if(n)n.classList.remove("hidden")}}
 
 /* ---- 1 punto de partida ---- */
 const SL={clar:"clarV",idExp:"idExpV",idCom:"idComV"};
 Object.entries(SL).forEach(([id,v])=>$(id).oninput=e=>{T[id]=+e.target.value;$(v).textContent=T[id]});
-$("t1b").disabled=false;$("t1b").onclick=()=>{["clar","idExp","idCom"].forEach(k=>{if(T[k]==null)T[k]=+$(k).value});show(2)};
+const BLOQ=[["cero","🧭","Parto de cero","No sé qué estudiar o todo me suena igual."],["opciones","🤔","Tengo opciones, pero dudo","Tengo 2 a 4 ideas y no sé cómo decidir."],["presion","⚖️","Sé lo que quiero, pero hay presión","Me inclino por algo, pero choco con mi familia, el dinero o el miedo."]];
+const PRES=[["familia","Mi familia"],["miedo","Miedo a equivocarme"],["plata","El dinero"],["entorno","Lo que esperan el colegio o mis amigos"]];
+function renderBloq(){$("bloq").innerHTML=BLOQ.map(([v,e,t,d])=>`<button class="opt${T.bloq===v?" sel":""}" data-bq="${v}"><span class="e">${e}</span><span><b>${t}</b><br><span class="small muted">${d}</span></span></button>`).join("");
+ $("presBox").classList.toggle("hidden",T.bloq!=="presion");$("pres").innerHTML=PRES.map(([v,t])=>`<button class="chip${(T.pres||[]).includes(v)?" sel":""}" data-pr="${v}">${t}</button>`).join("");
+ document.querySelectorAll("[data-bq]").forEach(x=>x.onclick=()=>{T.bloq=x.dataset.bq;tSave();renderBloq()});
+ document.querySelectorAll("[data-pr]").forEach(x=>x.onclick=()=>{const p=new Set(T.pres||[]);p.has(x.dataset.pr)?p.delete(x.dataset.pr):p.add(x.dataset.pr);T.pres=[...p];tSave();renderBloq()});
+ $("t1b").disabled=!T.bloq}
+renderBloq();
+$("t1b").onclick=()=>{if(!T.bloq)return;["clar","idExp","idCom"].forEach(k=>{if(T[k]==null)T[k]=+$(k).value});show(2)};
 
 /* ---- 2 intereses ---- */
 function runIP(){bloque($("ipBox"),{key:"ip",items:IP_ITEMS,anclas:IP_ANCLAS,icon:true,ans:S.acts,pauseAt:[10,20],
@@ -754,7 +858,7 @@ let _alT,_alV=false;function chkAlerta(id){const a=ALERTA.test(norm(["r1","r2","
 $("t11b").onclick=()=>{T.fin=new Date().toISOString();show(12)};
 /* ---- 10 opciones ---- */
 const nrm=x=>norm(x).replace(/[^a-z0-9 ]/g," ");
-function renderOp(){T.op=T.op||[];T.sim=T.sim||{};
+function renderOp(){T.op=T.op||[];T.sim=T.sim||{};$("opNudge").classList.toggle("hidden",T.bloq!=="opciones");
  $("opSel").innerHTML=T.op.length?T.op.map(k=>{const[n,t]=k.split("|");return `<span class="opchip">${esc(n)} <span class="badge b-${t}">${t}</span><button aria-label="Quitar ${esc(n)}" data-opx="${esc(k)}">×</button></span>`}).join(""):`<p class="small muted" style="margin:6px 0 0">Aún no agregas opciones.</p>`;
  $("opSim").innerHTML=PK.map(([k,l])=>`<div><label for="o_${k}">${l}</label><input type="number" min="100" max="1000" id="o_${k}" data-k="${k}" value="${T.sim[k]||""}"></div>`).join("");
  $("opBus").disabled=T.op.length>=4;$("opBus").placeholder=T.op.length>=4?"Ya tienes 4 opciones":"Escribe una carrera, por ejemplo: enfermería"}
@@ -786,6 +890,39 @@ function porQue(c,p){const out=[];if(c.c&&!esPlano(p)){const d=[...c.c].slice(0,
  if(c.zc&&c.zc.length)out.push("con lo que marcaste: "+c.zc.slice(0,2).map(id=>ZSUB[id].lb.toLowerCase()).join(" · "));return out.length?out.join("; ")+".":""}
 function barra(pct){return `<span class="ibar"><i style="width:${Math.max(3,Math.min(100,pct))}%"></i></span>`}
 function fechaHoy(){return new Date().toLocaleDateString("es-CL",{day:"numeric",month:"long",year:"numeric"})}
+/* PDF descargable directo (jsPDF, MIT, servido desde la propia página). Funciona también donde window.print no existe. */
+function cargarJsPDF(){return new Promise((ok,no)=>{if(window.jspdf)return ok(window.jspdf);const s=document.createElement("script");s.src="lib/jspdf.umd.min.js";s.onload=()=>ok(window.jspdf);s.onerror=no;document.head.appendChild(s)})}
+async function descargarPDF(){const b=$("btnPdf");const txt0=b?b.textContent:"";if(b){b.disabled=true;b.textContent="Preparando tu PDF…"}
+ try{const {jsPDF}=await cargarJsPDF();const doc=new jsPDF({unit:"mm",format:"a4"});
+  const p=perfil(),t=top2(p),pl=esPlano(p),{principal}=rutasInforme(p);const val=(T.val||[]).map(id=>VALORES.find(v=>v[0]===id)).filter(Boolean);
+  const cs=(T.op||[]).map(k=>CARRERAS.find(x=>x.n+"|"+x.t===k)).filter(Boolean);
+  const M=16,W=178;let y=0;const NAVY=[11,22,44],CY=[8,145,178],GOLD=[176,138,40],INK=[30,41,59],MUT=[100,116,139];
+  const sp=n=>{if(y+n>282){doc.addPage();y=18}};
+  const tx=(s,size=10,st="normal",col=INK,gap=1.6)=>{doc.setFont("helvetica",st);doc.setFontSize(size);doc.setTextColor(...col);const L=doc.splitTextToSize(String(s).replace(/<[^>]+>/g,""),W);sp(L.length*size*.42+2);doc.text(L,M,y);y+=L.length*size*.42+gap};
+  const h=s=>{y+=3;sp(12);doc.setDrawColor(...CY);doc.setLineWidth(.6);doc.line(M,y,M+12,y);y+=5;tx(s,13,"bold",NAVY,2)};
+  doc.setFillColor(...NAVY);doc.rect(0,0,210,30,"F");doc.setFillColor(...CY);doc.rect(0,30,210,1.2,"F");
+  doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(18);doc.text("Tu radar vocacional",M,15);
+  doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(186,230,253);doc.text(`Test Radar Vocacional · ${fechaHoy()} · Código ${T.codigo||""}${T.region?" · "+T.region:""}`,M,23);y=40;
+  h("En corto");
+  tx(pl?"Hoy te atraen varias áreas casi por igual.":`Lo que más te atrae hoy es ${DIMS[t[0]].toLowerCase()}, además de ${DIMS[t[1]].toLowerCase()}.`,11);
+  if(val.length)tx(`En un trabajo, lo que más te importa es ${val[0][1].toLowerCase()} y ${(val[1]||val[0])[1].toLowerCase()}.`,11);
+  h("Tus intereses");["R","I","A","S","E","C"].sort((a,b)=>p[b]-p[a]).forEach(k=>{sp(7);doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(...INK);doc.text(DIMS[k],M,y);doc.setFillColor(226,232,240);doc.roundedRect(M+70,y-3,90,3.6,1.5,1.5,"F");doc.setFillColor(...CY);doc.roundedRect(M+70,y-3,Math.max(2,90*p[k]/100),3.6,1.5,1.5,"F");y+=6.5});
+  h("Rutas para explorar");
+  if(!principal.length)tx("Tu radar salió parejo: marca lo que te atrae dentro de cada área para recibir rutas.",10);
+  principal.slice(0,5).forEach((c,i)=>{tx(`${i+1}. ${c.n} (${TIPO[c.t]})`,11,"bold",NAVY,.8);tx(`Con trabajo al año: ${c.emp!=null?c.emp+"%":"sin datos"} · Sueldo a los 4 años: ${mill(c.ing)} · Dura: ${c.dr!=null?(c.dr/2).toFixed(1).replace(".",",")+" años":"s/i"} · Arancel: ${mill(c.ar)}/año`,9,"normal",MUT,2.4)});
+  if(cs.length){h("Tus opciones, una al lado de la otra");cs.forEach(c=>{const k=calce(p,c.c);sp(30);tx(`${c.n} (${TIPO[c.t]})`,11,"bold",NAVY,.8);tx(`Calce: ${k.t}. ${k.x||""}`,9.5,"normal",INK,.8);tx(`Con trabajo al año: ${c.emp!=null?c.emp+"%":"sin datos"} · Sueldo a los 4 años: ${mill(c.ing)} · Arancel: ${mill(c.ar)}/año (antes de becas o Gratuidad)`,9,"normal",MUT,1);
+   const L=ladoB(c);if(L)tx("Lado B: "+L.join(" · "),9,"italic",MUT,2.4);else y+=1.4})}
+  h("Tu plan para las próximas 2 semanas");
+  tx(`1. Conversa 15 minutos con alguien que estudie o trabaje en ${principal[0]?principal[0].n:"un área que te dé curiosidad"}. Pregúntale: ¿qué haces un martes normal?, ¿qué te agota?, ¿qué habrías querido saber antes de entrar?`,10);
+  tx("2. Compara dos rutas: empleabilidad, duración real, arancel y dónde estudiarlas en tu región.",10);
+  tx("3. Revisa el financiamiento en gratuidad.cl y conversa este informe con tu familia.",10);
+  h("Para tu familia");
+  tx("Pregunten más de lo que aconsejan, eviten apurar la matrícula antes de que converse con alguien que estudie lo que le interesa, y miren juntos los datos de empleabilidad, duración real y financiamiento. Las carreras técnicas (IP y CFT) también son rutas válidas y con buena inserción.",10);
+  y+=4;tx("Este informe es orientación exploratoria, no un diagnóstico psicológico. Datos de carreras: elaboración propia a partir de mifuturo.cl (Mineduc). Si necesitas hablar con alguien: *4141 desde celular (prevención del suicidio, 24 horas) · Fono Niños 147 · Emergencias 133 · Salud Responde 600 360 7777.",8.5,"normal",MUT);
+  tx("Radar Vocacional · Armonía & Bienestar Global SpA · alexraggi.github.io/radar-vocacional/test",8,"normal",MUT);
+  doc.save(`Mi_radar_vocacional_${T.codigo||""}.pdf`);
+ }catch(e){window.print()}finally{if(b){b.disabled=false;b.textContent=txt0}}}
+
 function renderInforme(){const p=perfil(),t=top2(p);const {pl,principal,otras,zoomR}=rutasInforme(p);
  const sc=bfScores(T.bf||{});const senM=mediaEsc(T.sen||{},SEN_ITEMS.filter(x=>!["SEN09","SEN10"].includes(x[0])));const autM=mediaEsc(T.aut||{},AUT_ITEMS.filter(x=>x[0]!=="AUT10"));
  const refl=T.refl||{};const alerta=ALERTA.test(norm(Object.values(refl).join(" ")));
@@ -796,9 +933,10 @@ function renderInforme(){const p=perfil(),t=top2(p);const {pl,principal,otras,zo
  const rCard=c=>routeCard(c,{why:porQue(c,p)});
  const mision=principal[0]?encodeURIComponent(`Hola, estoy explorando qué estudiar y me interesa ${principal[0].n}. ¿Te puedo hacer 5 preguntas sobre cómo es estudiar o trabajar en eso? Son 15 minutos.`):"";
  const plan=[
-  principal[0]?`<b>Esta semana:</b> conversa 15 minutos con alguien que estudie o trabaje en <b>${esc(principal[0].n)}</b> o en otra de tus rutas. Pregúntale cómo es un día normal, qué le gusta y qué no, y qué te recomendaría hacer ahora.`:`<b>Esta semana:</b> elige un área que te dé curiosidad y conversa 15 minutos con alguien que trabaje en ella.`,
+  principal[0]?`<b>Esta semana:</b> conversa 15 minutos con alguien que estudie o trabaje en <b>${esc(principal[0].n)}</b> o en otra de tus rutas. Usa este guion de 3 preguntas: <i>1) ¿Qué haces un martes normal? 2) ¿Qué parte del trabajo te agota más? 3) ¿Qué habrías querido saber antes de entrar?</i>`:`<b>Esta semana:</b> elige un área que te dé curiosidad y conversa 15 minutos con alguien que trabaje en ella. Pregúntale qué hace en un martes normal, qué le agota y qué habría querido saber antes.`,
   `<b>Compara dos rutas</b> en el explorador de carreras: empleabilidad, duración real, arancel y dónde estudiarlas en ${esc(T.region||"tu región")}.`,
   (T.difs||[]).includes(6)?`<b>Revisa el financiamiento:</b> antes de matricularte, confirma en gratuidad.cl si la institución está adscrita a Gratuidad.`:(T.difs||[]).includes(5)?`<b>Calcula tu puntaje ponderado</b> en la ficha de cada carrera: cada una pondera distinto tus notas, tu ranking y cada prueba.`:`<b>Conversa este informe con tu familia</b> o con alguien de confianza: no para que decidan por ti, sino para que te ayuden a abrir puertas.`];
+ const famShare=encodeURIComponent(`Hice el Test Radar Vocacional y quiero conversarlo con ustedes. ${pl?"Me atraen varias áreas por igual.":`Me atrae sobre todo ${DIMS[t[0]].toLowerCase()} y ${DIMS[t[1]].toLowerCase()}.`}${principal.length?` Rutas para explorar: ${principal.slice(0,3).map(c=>c.n).join(", ")}.`:""} Lo pueden hacer aquí: ${location.origin+location.pathname}`);
  const share=encodeURIComponent(`${pl?"Hice el Test Radar Vocacional 🎯":`Me salió ${DSHORT[t[0]].toLowerCase()} + ${DSHORT[t[1]].toLowerCase()} en el Test Radar Vocacional 🎯`} Son unos 20 minutos, no pide nombre. ¿Y a ti qué te sale? ${location.origin+location.pathname}`);
  $("informe").innerHTML=`${alerta?SUPPORT_HTML:""}
  <div class="inf-head"><div class="eyebrow">Informe · Test Radar Vocacional</div><h1 style="font-size:clamp(1.8rem,6vw,2.4rem)">Tu radar vocacional</h1>
@@ -822,11 +960,20 @@ function renderInforme(){const p=perfil(),t=top2(p);const {pl,principal,otras,zo
 
  ${T.fb?"":fbHTML()}
 <div id="infResto" class="${T.fb?"":"hidden"}">
+ ${!(T.op||[]).length&&principal.find(c=>LADOB[c.n])?`<h2 class="inf-h">El lado B de ${esc(principal.find(c=>LADOB[c.n]).n)}</h2><div class="rc">${ladoBHTML(principal.find(c=>LADOB[c.n]))}</div>`:""}
  ${opcionesHTML(p,{principal,otras,zoomR})}
 
  <h2 class="inf-h">Tu plan para las próximas 2 semanas</h2>
  <div class="rc"><ol class="tlist">${plan.map(x=>`<li>${x}</li>`).join("")}</ol>
  ${mision?`<a class="btn primary block noprint" href="https://wa.me/?text=${mision}" target="_blank" rel="noopener">Escribirle a alguien que estudie ${esc(principal[0]?principal[0].n:"")}</a><p class="small muted noprint" style="margin:6px 0 0;text-align:center">Te dejamos el mensaje listo; tú eliges a quién mandárselo.</p>`:""}</div>
+
+ <h2 class="inf-h">Para tu familia</h2>
+ <div class="rc fam"><p style="margin:0 0 8px"><b>Resumen para conversar en casa</b></p>
+ <p class="small" style="margin:0 0 6px">${pl?"Hoy le atraen varias áreas casi por igual: está en un buen momento para explorar.":`Hoy le atrae sobre todo <b>${DIMS[t[0]].toLowerCase()}</b>, además de <b>${DIMS[t[1]].toLowerCase()}</b>.`} ${val.length?`En un trabajo valora <b>${val[0][1].toLowerCase()}</b>.`:""}</p>
+ ${principal.length?`<p class="small" style="margin:0 0 6px">Rutas para explorar: ${principal.slice(0,3).map(c=>`<b>${esc(c.n)}</b>`).join(", ")}.</p>`:""}
+ <p class="small" style="margin:0 0 6px"><b>Cómo acompañar:</b> pregunten más de lo que aconsejan, eviten apurar la matrícula antes de que converse con alguien que estudie lo que le interesa, y miren juntos los datos de empleabilidad, duración real y financiamiento. Las carreras técnicas (IP y CFT) también son rutas válidas y con buena inserción.</p>
+ <p class="small muted" style="margin:0">Es orientación exploratoria, no un diagnóstico.</p>
+ <a class="btn ghost block noprint" style="margin-top:10px" href="https://wa.me/?text=${famShare}" target="_blank" rel="noopener">Enviar este resumen a mi familia por WhatsApp</a></div>
 
  <h2 class="inf-h">Tu radar de intereses</h2>
  <div class="rc" style="text-align:center">${radarSVG(p)}</div>
@@ -864,8 +1011,10 @@ ${facts.map(f=>`<div class="fact"><b class="t">${f[0]}</b>${f[1]}<div class="src
  </div>
 </div>`;
  if(!T.fb)fbBind();
+ ladoBBind();
  const inApp=/FBAN|FBAV|Instagram|FB_IAB/.test(navigator.userAgent||"");
- if(inApp){$("btnPdf").outerHTML=`<p class="small" style="text-align:center;margin:0 0 6px">Para guardar tu informe en PDF, abre esta página en Chrome o Safari (menú ⋯ → «Abrir en el navegador»). Tus respuestas siguen guardadas.</p>`}else $("btnPdf").onclick=()=>{document.querySelectorAll("#informe details").forEach(d=>d.open=true);setTimeout(()=>window.print(),50)};
+ $("btnPdf").textContent="Descargar mi informe en PDF";$("btnPdf").onclick=descargarPDF;
+ if(inApp)$("btnPdf").insertAdjacentHTML("afterend",`<p class="small muted" style="text-align:center;margin:0 0 6px">Si la descarga no parte dentro de Facebook o Instagram, abre esta página en Chrome o Safari (menú ⋯ → «Abrir en el navegador»). Tus respuestas siguen guardadas.</p>`);
  if($("btnZoom"))$("btnZoom").onclick=()=>{T.volverInf=true;show(4)};
  llenarPuntajes();
  $("btnNuevo").onclick=()=>{if(!$("btnNuevo").dataset.ok){$("btnNuevo").dataset.ok=1;$("btnNuevo").textContent="Toca de nuevo para borrar tus respuestas y empezar de cero";return}try{localStorage.removeItem(KEY)}catch(e){}location.reload()}}
@@ -905,6 +1054,43 @@ function opcionParecida(p,cs,rutas){
    .map(c=>({...c,k:calce(p,c.c)})).filter(c=>c.k.b!=="b").sort((a,b)=>ord[a.k.b]-ord[b.k.b]||(b.emp??0)-(a.emp??0));
   if(cand.length)return {c:cand[0],base:o}}
  const r=esPlano(p)?null:ranking(p).find(ok);return r?{c:r,base:null}:null}
+/* Lado B: lo que pocos cuentan del día a día. Solo para reflexionar: NO cambia el calce ni el orden de las carreras. Textos generales, pendientes de revisión del psicólogo responsable. */
+const LADOB={
+"Medicina":["Turnos largos, de noche y en fines de semana, sobre todo en los primeros años de trabajo.","Muchos años de estudio: la carrera es larga y después suele venir una especialidad.","Tomar decisiones difíciles bajo presión, con pacientes que sufren."],
+"Psicología":["Escuchar a diario historias de sufrimiento y aprender a cuidarte para no desgastarte.","Hay muchos titulados: para destacar suele hacer falta un postítulo o especialidad.","Al principio los ingresos pueden ser variables, sobre todo si trabajas por boleta."],
+"Derecho":["Leer muchísimo: leyes, fallos y expedientes, durante toda la carrera.","El examen de grado es exigente y puede alargar la titulación.","Trabajar en medio de conflictos y con plazos que no se pueden pasar."],
+"Enfermería":["Turnos rotativos de día y de noche, feriados incluidos.","Mucho tiempo de pie y carga física al atender pacientes.","Ver dolor y urgencias de cerca, y mantener la calma."],
+"Técnico en Enfermería":["Turnos de noche y feriados, con mucho tiempo de pie.","Contacto directo con fluidos, curaciones y urgencias.","El sueldo suele ser menor que el de profesionales de la salud con carrera universitaria."],
+"Ingeniería Civil Industrial":["Mucha matemática y física en los primeros años.","Gran parte del trabajo es con planillas, indicadores y reuniones.","Presión por cumplir metas y bajar costos."],
+"Ingeniería Comercial":["Matemática, estadística y economía desde el primer año.","Mucho trabajo de oficina con planillas y presentaciones.","Ambientes competitivos y presión por resultados."],
+"Contador Auditor":["Trabajo muy detallista con números, normas y plazos tributarios.","Épocas del año con mucha carga, como la operación renta en abril.","Gran parte del tiempo frente al computador."],
+"Kinesiología":["Bastante anatomía y fisiología en los primeros años.","Trabajo físico: movilizar pacientes y estar de pie.","Hay muchos titulados y los primeros empleos pueden costar."],
+"Trabajo Social":["Acompañar situaciones duras: pobreza, violencia o abandono.","Mucho trabajo administrativo y de papeles en instituciones públicas.","Desgaste emocional si no aprendes a poner límites."],
+"Pedagogía en Educación Básica":["Cursos numerosos y manejo de la disciplina en la sala.","Trabajo que se lleva a la casa: planificar, corregir, informes.","Mucho contacto con apoderados, que no siempre es fácil."],
+"Pedagogía en Educación Física":["Trabajo al aire libre con frío, lluvia o calor.","Cursos grandes y manejo de grupos con energía alta.","Además de lo práctico, hay planificación y evaluaciones escritas."],
+"Arquitectura":["Muchas horas de taller, maquetas y entregas, a veces de madrugada.","Las correcciones pueden ser duras y frecuentes.","Al inicio, los sueldos pueden ser bajos y el mercado depende de la construcción."],
+"Ingeniería Civil en Computación e Informática":["Muchas horas frente a la pantalla resolviendo errores.","La tecnología cambia rápido: vas a estudiar toda la vida.","Matemática y lógica exigentes en los primeros años."],
+"Técnico en Electricidad y Electricidad Industrial":["Trabajo en terreno: altura, frío, calor o faenas lejos de la ciudad.","Normas de seguridad muy estrictas: un descuido es peligroso.","Turnos rotativos en industria o minería."],
+"Técnico en Mecánica Automotriz":["Trabajo físico, con grasa, ruido y herramientas pesadas.","Diagnosticar fallas con clientes apurados.","Hay que actualizarse con autos eléctricos e híbridos."],
+"Ingeniería en Prevención de Riesgos":["Mucho trabajo en terreno, en obras, plantas o faenas.","Hacer cumplir normas a personas que no siempre quieren.","Bastante papeleo y documentación."],
+"Medicina Veterinaria":["Casos tristes: animales enfermos, eutanasias y dueños angustiados.","Trabajo físico y de campo, si te dedicas a animales grandes.","Los sueldos al inicio suelen ser más bajos de lo que la gente imagina."],
+"Odontología":["Trabajo de mucha precisión con las manos y la vista, por horas.","Los materiales y equipos pueden ser caros durante la carrera.","Pacientes con miedo o dolor."],
+"Nutrición y Dietética":["Bastante química, bioquímica y fisiología.","Acompañar cambios de hábitos que cuestan y no siempre resultan.","Muchos titulados en algunas regiones."],
+"Tecnología Médica":["Mucho laboratorio y trabajo técnico detallado.","Turnos en hospitales y clínicas.","Menos contacto directo con pacientes del que algunos imaginan, según la especialidad."],
+"Terapia Ocupacional":["Procesos lentos con pacientes: los avances pueden tardar.","Trabajo con personas con discapacidad o enfermedades complejas.","Es una profesión menos conocida y a veces hay que explicarla."],
+"Fonoaudiología":["Procesos terapéuticos largos y con avances pequeños.","Trabajo con niños, adultos mayores y familias.","Mucho trabajo de evaluación e informes."],
+"Obstetricia y Puericultura":["Turnos de noche y urgencias en partos.","Momentos de alta tensión cuando algo se complica.","Mucha responsabilidad clínica desde el inicio."],
+"Periodismo":["Horarios irregulares y presión por la noticia.","Mercado laboral competitivo y cambiante.","Exposición a críticas públicas."],
+"Diseño Gráfico":["Cambios de opinión de clientes: rehacer el mismo trabajo varias veces.","Sin un buen portafolio, el título solo no basta.","Competencia alta y trabajos por proyecto."]
+};
+function ladoB(c){return c?LADOB[c.n]:null}
+function ladoBHTML(c,ix){const L=ladoB(c);if(!L)return "";const k=c.n;const st=(T.ladoB||{})[k]||[];const nc=st.filter(v=>v===0).length;
+ return `<div class="oprow ladob"><span class="ok-s" aria-hidden="true">●</span><div style="flex:1"><b>El lado B: lo que pocos te cuentan</b><div class="small muted" style="margin:2px 0 6px">¿Lo tolerarías durante años?</div>
+ ${L.map((t,i)=>`<div class="lbrow"><span class="small">${t}</span><span class="lbbtns"><button class="lbb${st[i]===1?" on":""}" data-lb="${esc(k)}" data-i="${i}" data-v="1">Lo tolero</button><button class="lbb${st[i]===0?" on2":""}" data-lb="${esc(k)}" data-i="${i}" data-v="0">Me costaría</button></span></div>`).join("")}
+ <div class="small muted lbnote" style="margin-top:6px">${nc>=2?"Varias cosas del día a día de esta carrera te costarían. No significa descartarla: pregúntale a alguien que la estudie cómo lo maneja.":"Son rasgos generales del trabajo; cambian según el lugar y la especialidad."}</div></div></div>`}
+function ladoBBind(){document.querySelectorAll("[data-lb]").forEach(b=>b.onclick=()=>{T.ladoB=T.ladoB||{};const k=b.dataset.lb;const a=T.ladoB[k]||[null,null,null];const v=+b.dataset.v;a[+b.dataset.i]=a[+b.dataset.i]===v?null:v;T.ladoB[k]=a;tSave();
+ const row=b.closest(".ladob");const c=CARRERAS.find(x=>x.n===k);if(row&&c){row.outerHTML=ladoBHTML(c);ladoBBind()}})}
+
 function pensar(c,p,sc){const o=[];const val=T.val||[];
  if(c.ret!=null&&c.ret<80)o.push(`${100-c.ret} de cada 100 estudiantes no siguen en su institución al segundo año. Pregunta por qué y qué apoyos da la institución.`);
  if(val.slice(0,2).includes("VAL_CON")&&c.emp!=null&&c.emp<60)o.push(`Te importan la estabilidad y las condiciones, y su empleabilidad al primer año es ${c.emp}%: averigua cómo encuentran trabajo sus titulados.`);
@@ -923,6 +1109,7 @@ function opcionesHTML(p,rutas){if(!(T.op||[]).length)return "";const sc=bfScores
    ${c.ret!=null?`<div class="kv"><span>Siguen en su institución en 2° año</span><b>${c.ret}%</b></div>`:""}
    <div class="kv"><span>Arancel al año</span><b>${mill(c.ar)}</b></div>
    <div class="small muted" style="margin-top:4px">Antes de becas o Gratuidad. Con Gratuidad (60% de hogares de menores ingresos) no pagas arancel si la institución está adscrita: revísalo en gratuidad.cl.</div></div></div>
+  ${ladoBHTML(c,ix)}
   ${pz.length?`<div class="oprow"><span class="ok-s" aria-hidden="true">●</span><div><b>Para pensar</b>${pz.map(x=>`<div class="small">${x}</div>`).join("")}</div></div>`:""}</div>`}).join("");
  const op=opcionParecida(p,cs,rutas||{principal:[],otras:[],zoomR:[]});
  return `<h2 class="inf-h">Tus opciones, una al lado de la otra</h2>
@@ -946,7 +1133,7 @@ async function llenarPuntajes(){const cs=(T.op||[]).map(k=>CARRERAS.find(x=>x.n+
   if(prom==null){el.innerHTML=`${nP} Quienes entraron en 2025 tenían en promedio entre <b>${min}</b> y <b>${max}</b> puntos (promedio de Competencia Lectora y Matemática 1).${(okv("len")||okv("m1"))?" Para comparar el tuyo, ingresa Competencia Lectora y Matemática 1.":" Si quieres, ingresa tus puntajes en el paso de opciones para compararlo."}`;continue}
   const sobre=conP.filter(m=>prom>=Math.round(m.paes));const best=conP.slice().sort((a,b)=>Math.abs(prom-a.paes)-Math.abs(prom-b.paes))[0];const d=prom-Math.round(best.paes);
   el.innerHTML=`Tu promedio de Competencia Lectora y Matemática 1 es <b>${prom}</b>. Está sobre el promedio de quienes entraron en 2025 en <b>${sobre.length} de ${conP.length}</b> programas ${dondeTxt}. ${sobre.length?"":`El más cercano es ${esc(best.i)}: el promedio de quienes entraron fue ${-d} ${-d===1?"punto":"puntos"} más. Muchas personas entran con menos que el promedio, y hay otras vías: PACE, cupos de equidad, propedéuticos y rutas por IP o CFT con continuidad de estudios. `}<span class="muted">Para postular se usa el puntaje ponderado de cada carrera (con NEM y Ranking), y el puntaje de corte cambia cada año: esto es solo una referencia. Si usaste un ensayo, tu puntaje real llega el 4 de enero.</span>`}}
-const RENDER={2:runIP,3:renderRadar,4:renderZoomT,5:runBF,6:renderVal,7:runSen,8:runAut,9:renderDifs,10:renderOp,12:renderInforme};
+const RENDER={1:renderBloq,2:runIP,3:renderRadar,4:renderZoomT,5:runBF,6:renderVal,7:runSen,8:runAut,9:renderDifs,10:renderOp,12:renderInforme};
 
 /* ---- arranque y reanudación ---- */
 (function init(){const prev=tLoad();

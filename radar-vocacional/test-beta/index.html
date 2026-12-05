@@ -743,7 +743,7 @@ function tLoad(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(
 function tSave(){try{T.ip=S.acts;T.ne=[...NE];localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}}
 function show(n){T.step=n;document.querySelectorAll(".tstep").forEach(s=>s.classList.toggle("on",+s.dataset.t===n));
  $("prog").classList.toggle("hidden",n===0||n===12);$("progBar").style.width=Math.round((MIN_REST[1]-MIN_REST[n])/MIN_REST[1]*100)+"%";$("progBar").parentNode.setAttribute("aria-valuenow",PARTE[n]);$("progBar").parentNode.setAttribute("aria-valuemax",7);$("progTxt").textContent=`Parte ${PARTE[n]} de 7 · quedan ~${MIN_REST[n]} min`;
- tSave();window.scrollTo(0,0);RENDER[n]&&RENDER[n]();if(n>0)tEv("step_viewed",{paso:n,test:true},n);if(n===12)tEnviar()}
+ tSave();window.scrollTo(0,0);RENDER[n]&&RENDER[n]();if(n>0)tEv("step_viewed",{paso:n,test:true},n);if(n===12){tEnviar();contar("informe")}}
 document.querySelectorAll("[data-tback]").forEach(b=>b.onclick=()=>show(T.step-1));
 
 /* ---- 0 inicio ---- */
@@ -754,9 +754,11 @@ function chk0(){const e=$("edad").value;if(T.step>0||T.ayuda!=null){T.ayuda=pued
 $("heroRadar").innerHTML=radarSVG({R:45,I:72,A:58,S:86,E:40,C:30},"s");
 $("t0a").onclick=()=>{$("form0").classList.remove("hidden");$("t0a").classList.add("hidden");$("nivel").scrollIntoView({behavior:"smooth",block:"center"})};
 ["acepto","edad","nivel","region","ayudar"].forEach(id=>$(id).addEventListener("change",chk0));chk0();
-$("t0b").onclick=async()=>{T.nivel=$("nivel").value;T.region=$("region").value;T.edad=$("edad").value;T.ayuda=puedeAyudar()&&$("ayudar").checked;T.inicio=T.inicio||new Date().toISOString();T.codigo=T.codigo||codigo();
+$("t0b").onclick=async()=>{T.nivel=$("nivel").value;T.region=$("region").value;T.edad=$("edad").value;T.ayuda=puedeAyudar()&&$("ayudar").checked;T.inicio=T.inicio||new Date().toISOString();T.codigo=T.codigo||codigo();contar("inicio");
  if(T.ayuda){await tSesion();tEv("consent_accepted",{test:true,edad:T.edad})}show(1)};
 /* ---- envío anónimo opcional (solo con la casilla, 16+; nunca texto libre) ---- */
+/* Contador anónimo (5-dic): solo suma +1 a "inicio" e "informe" por día; sin sesión, código, respuestas ni edad. Una vez por dispositivo y test. */
+function contar(ev){const f="radar_cnt_"+ev+"_"+(T.codigo||"x");try{if(localStorage.getItem(f))return;localStorage.setItem(f,"1")}catch(e){}rpc("atlas_contar",{p_evento:ev,p_app_version:APP_V}).catch(()=>{})}
 async function tSesion(){if(!okEnvio())return null;if(T.ses&&T.sesT&&Date.now()-T.sesT<36e5*36)return T.ses;
  const r=await rpc("atlas_iniciar",{p_codigo:T.codigo,p_curso:null,p_app_version:APP_V,p_instrument_version:INST_V});
  if(r&&r.session_id){T.ses=r.session_id;T.sesT=Date.now();tSave()}return T.ses||null}
@@ -765,20 +767,20 @@ async function tEv(evento,props,paso){if(!okEnvio())return;const s=await tSesion
  rpc("atlas_evento",{p_session:s,p_evento:evento,p_props:props||null,p_step:paso!=null?"test-"+paso:null,p_duration_ms:null,p_ts_cliente:new Date().toISOString()})}
 /* Opinión obligatoria para ver el informe completo (decisión del fundador, 30-nov). Solo alternativas: nunca texto libre. */
 const FBQ=[["util","¿Qué tan útil te ha parecido hasta ahora?",[[1,"😩","Una pérdida de tiempo"],[2,"😕","Poco útil"],[3,"😐","Más o menos"],[4,"🙂","Útil"],[5,"🤩","Muy útil"]]],
+ ["sentido","¿Las rutas que te salieron tienen sentido para ti?",[[1,"✖️","Nada"],[2,"➖","Poco"],[3,"〰️","Más o menos"],[4,"✔️","Bastante"],[5,"🎯","Totalmente"]]],
  ["aprendi","¿Descubriste algo nuevo sobre ti o sobre las carreras?",[["si","💡","Sí"],["poco","🤏","Un poco"],["no","🤷","No"]]],
  ["recom","¿Se lo recomendarías a un amigo o amiga?",[["si","👍","Sí"],["talvez","🤔","Tal vez"],["no","👎","No"]]],
- ["sentido","¿Las rutas que te salieron tienen sentido para ti?",[[1,"✖️","Nada"],[2,"➖","Poco"],[3,"〰️","Más o menos"],[4,"✔️","Bastante"],[5,"🎯","Totalmente"]]],
  ["otro","¿Has hecho otro test vocacional? Comparado con ese, este fue…",[["mejor","⬆️","Mejor"],["igual","↔️","Igual"],["peor","⬇️","Peor"],["nunca","🆕","No he hecho otro"]]]];
 const FBM=[["largo","Es muy largo"],["confuso","Algunas preguntas no se entienden"],["noyo","Los resultados no me representan"],["faltan","Faltan carreras u opciones"],["info","Quiero más información de cada carrera"],["nada","Nada, está bien así"]];
-function fbListo(){const r=T.fbR||{};return FBQ.every(q=>r[q[0]]!=null)}
+const FBREQ=["util","sentido"];function fbListo(){const r=T.fbR||{};return FBREQ.every(k=>r[k]!=null)}
 function fbHTML(){const r=T.fbR||{};return `<div class="rc goldc noprint" id="fbBox"><div class="eyebrow">Para ver tu informe completo</div>
- <h3 style="margin:4px 0 6px">Cuéntanos qué te pareció (40 segundos)</h3>
+ <h3 style="margin:4px 0 6px">Cuéntanos qué te pareció (10 segundos)</h3>
  <p class="small muted" style="margin:0 0 10px">Abajo te esperan la comparación de tus opciones, tu plan para las próximas 2 semanas, tu radar completo y el PDF. Tu opinión nos dice si este test sirve de verdad.</p>
- ${FBQ.map(([k,q,ops])=>`<p class="q" style="font-size:1rem;margin:14px 0 8px">${q}</p><div class="fbops${ops.length===3?" f3":ops.length===4?" f4":""}">${ops.map(([v,e,t])=>`<button class="opt${r[k]===v?" sel":""}" data-fk="${k}" data-fv="${v}"><span class="e">${e}</span><span>${t}</span></button>`).join("")}</div>`).join("")}
+ ${FBQ.map(([k,q,ops],qi)=>`${qi===2?`<p class="small muted" style="margin:16px 0 0">Opcionales: nos ayudan mucho, pero puedes saltarlas.</p>`:""}<p class="q" style="font-size:1rem;margin:14px 0 8px">${q}</p><div class="fbops${ops.length===3?" f3":ops.length===4?" f4":""}">${ops.map(([v,e,t])=>`<button class="opt${r[k]===v?" sel":""}" data-fk="${k}" data-fv="${v}"><span class="e">${e}</span><span>${t}</span></button>`).join("")}</div>`).join("")}
  <p class="q" style="font-size:1rem;margin:14px 0 8px">¿Qué mejorarías? <span class="small muted">(opcional, puedes marcar varias)</span></p>
  <div class="fbchips">${FBM.map(([v,t])=>`<button class="chip${(r.mejorar||[]).includes(v)?" sel":""}" data-fm="${v}">${t}</button>`).join("")}</div>
  <button class="btn gold block" id="fbGo" style="margin-top:16px" ${fbListo()?"":"disabled"}>Ver mi informe completo</button>
- ${fbListo()?"":`<p class="small muted" style="text-align:center;margin:6px 0 0">Responde las 5 preguntas para continuar.</p>`}</div>`}
+ ${fbListo()?"":`<p class="small muted" style="text-align:center;margin:6px 0 0">Responde las 2 primeras preguntas para continuar.</p>`}</div>`}
 function fbBind(){document.querySelectorAll("#fbBox [data-fk]").forEach(b=>b.onclick=()=>{T.fbR=T.fbR||{};const v=b.dataset.fv;T.fbR[b.dataset.fk]=isNaN(+v)?v:+v;tSave();fbRe()});
  document.querySelectorAll("#fbBox [data-fm]").forEach(b=>b.onclick=()=>{T.fbR=T.fbR||{};const m=new Set(T.fbR.mejorar||[]);const v=b.dataset.fm;
   if(m.has(v))m.delete(v);else{if(v==="nada")m.clear();else m.delete("nada");m.add(v)}T.fbR.mejorar=[...m];tSave();fbRe()});
